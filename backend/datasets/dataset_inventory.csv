@@ -1,0 +1,4 @@
+﻿dataset_name,filename,records,columns,label_column,label_mapping,missing_cells,duplicate_rows,source
+CEAS_08 Email,CEAS_08.csv,39154,7,label,"0=Legitimate;1=Phishing",490,0,Zenodo
+SMS Spam Collection,SMSSpamCollection,5572,2,label,"ham=Legitimate;spam=Spam",0,403,UCI Machine Learning Repository
+PhiUSIIL URL,PhiUSIIL_Phishing_URL_Dataset.csv,235795,56,label,"0=Phishing;1=Legitimate",0,0,UCI Machine Learning Repository
