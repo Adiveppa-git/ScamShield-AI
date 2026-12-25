@@ -136,7 +136,7 @@ ScamShield-AI/
 └── README.md
 ```
 
-Application source files, ML models, API endpoints, and database connections are **not yet implemented**. Empty backend package folders contain only `__init__.py` markers. See [docs/project-structure.md](docs/project-structure.md) for the complete planned module layout and responsibilities.
+Preprocessing and feature-extraction scripts are implemented under `backend/app/ml/`. Trained ML models, FastAPI endpoints, frontend feature pages, and MongoDB connections are **not yet implemented**. Empty backend package folders contain only `__init__.py` markers. See [docs/project-structure.md](docs/project-structure.md) for the complete planned module layout and responsibilities.
 
 ## 📚 Technical Documentation
 
@@ -144,7 +144,9 @@ Application source files, ML models, API endpoints, and database connections are
 - [Database Design](docs/database-design.md) — MongoDB `scamshield_ai` schema (`users`, `analysis_history`), indexes, validation, and user-isolation security.
 - [API Endpoint Design](docs/api-design.md) — All 15 planned `/api/v1` and `/health` endpoints, JWT auth flow, payloads, error format, and upload/pagination rules.
 - [Project Folder Structure](docs/project-structure.md) — Full backend and frontend directory layout and module responsibilities.
+- [Milestone 1–4 Completion Audit](PROJECT_MILESTONE_COMPLETION_AUDIT.md) — Evidence-based audit across all 19 tasks in Milestones 1–4.
 - [Dataset Documentation](backend/datasets/README.md) — Raw dataset details, label mappings, quality observations, and verification script.
+- [Final Preprocessing Report](backend/datasets/processed/final/final_preprocessing_report.md) — Label encoding, group-aware splits, training-only TF-IDF evidence, and regeneration command.
 
 ---
 
@@ -203,10 +205,10 @@ The application will use MongoDB with two primary collections.
 
 | Milestone | Description | Status |
 |---|---|---|
-| 1 | Project Initialization | Mostly Completed (Task 1.2 partial: `backend/app/` package skeleton added; FastAPI app/health pending Milestone 6) |
-| 2 | System Architecture and Database Design | Completed (Documentation & package skeleton; application code pending Milestones 6–7) |
-| 3 | Dataset Collection | Completed (3 original datasets collected & verified; cleaning notes recorded for Milestone 4) |
-| 4 | Data Cleaning and Preprocessing | Pending |
+| 1 | Project Initialization | Completed (5/5) *(FastAPI app & `/health` endpoint pending Milestone 6)* |
+| 2 | System Architecture and Database Design | Completed (4/4) *(Design & package skeleton; app code pending Milestones 6–7)* |
+| 3 | Dataset Collection | Completed (4/4) *(3 original raw datasets collected & verified)* |
+| 4 | Data Cleaning and Preprocessing | Completed (6/6) *(Scripts, reports & metadata pushed; large generated CSV/NPZ/joblib artifacts kept local)* |
 | 5 | ML Model Training and Evaluation | Pending |
 | 6 | Backend Development | Pending |
 | 7 | Frontend Development | Pending |
@@ -289,14 +291,14 @@ http://localhost:5173/
 ## 📌 Current Development Progress
 
 **Completed:**
-- **Milestone 1 (Project Initialization — 4/5 verified, Task 1.2 now has package skeleton):** Created project repository, Python `3.10.11` venv with backend dependencies, React/Vite + Tailwind CSS v4 frontend scaffold (production build & Oxlint verified), Git/GitHub sync, and root `.gitignore`. *(Note: FastAPI application implementation and `/health` endpoint are pending Milestone 6.)*
-- **Milestone 2 (System Architecture and Database Design):** Finalized technical documentation in `docs/` (`architecture.md`, `database-design.md`, `api-design.md`, `project-structure.md`) and created the approved empty backend package skeleton (`__init__.py` markers) and empty frontend feature directories. *(Design only — no app code, APIs, database connections, or trained models yet.)*
-- **Milestone 3 (Dataset Collection):** Collected, verified, and documented all three original raw datasets in `backend/datasets/` (`CEAS_08.csv`, `SMSSpamCollection`, `PhiUSIIL_Phishing_URL_Dataset.csv`).
+- **Milestone 1 — Project Initialization (5/5):** Created project repository, `frontend/` and `backend/` directory structure, Python `3.10.11` virtual environment with backend dependencies, React/Vite + Tailwind CSS v4 frontend scaffold (lint, build & dev server verified), Git/GitHub sync, and root `.gitignore`. *(Note: FastAPI application implementation and `/health` endpoint are pending Milestone 6.)*
+- **Milestone 2 — System Architecture and Database Design (4/4):** Finalized technical documentation in `docs/` (`architecture.md`, `database-design.md`, `api-design.md`, `project-structure.md`) and created the approved empty backend package skeleton (`__init__.py` markers) and empty frontend feature directories. *(Design only — no app code, APIs, database connections, or trained models yet.)*
+- **Milestone 3 — Dataset Collection (4/4):** Collected, verified, and documented all three original raw datasets in `backend/datasets/` (`CEAS_08.csv`, `SMSSpamCollection`, `PhiUSIIL_Phishing_URL_Dataset.csv`).
+- **Milestone 4 — Data Cleaning and Preprocessing (6/6):** Implemented reproducible cleaning, normalization, static URL feature extraction, unified label encoding, leakage-free `StratifiedGroupKFold` splitting (seed `42`), and training-only TF-IDF vectorization under `backend/app/ml/`. *(Large generated CSV/NPZ/joblib files are kept locally and excluded from GitHub; run `backend\venv\Scripts\python.exe backend\app\ml\prepare_final_datasets.py` to regenerate final splits.)*
 
 **Currently Planned (Next):**
-- Milestone 4: Data cleaning and preprocessing (including SMS `quoting=3` loading, PhiUSIIL feature leakage removal, URL deduplication, and `IsHTTPS` scheme verification).
-- Milestone 5: Independent ML model training and evaluation.
-- Milestones 6–8: FastAPI backend implementation, React frontend development, and integration.
+- **Milestone 5 (Pending):** Independent ML model training and evaluation (Logistic Regression, Multinomial Naive Bayes, Random Forest).
+- **Milestones 6–8:** FastAPI backend implementation (including MongoDB `scamshield_ai` integration and API endpoints), React frontend development, and integration.
 
 ---
 
