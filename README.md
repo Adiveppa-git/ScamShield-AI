@@ -276,7 +276,7 @@ http://localhost:5173/
 **Project Name:** ScamShield AI  
 **Organization:** SURE Trust  
 **Project Domain:** Artificial Intelligence, Machine Learning and Cybersecurity  
-**Developer:** Adiveppa Mamadapur
+**Developer:** Adiveppa Dundappa Mamadapur
 
 **GitHub Repository:**  
 https://github.com/Adiveppa-git/ScamShield-AI
