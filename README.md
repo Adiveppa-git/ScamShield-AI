@@ -84,7 +84,30 @@ Allow users to view and manage their profile information.
 ```text
 ScamShield-AI/
 │
+├── docs/
+│   ├── architecture.md
+│   ├── database-design.md
+│   ├── api-design.md
+│   └── project-structure.md
+│
 ├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── core/               (__init__.py)
+│   │   ├── database/           (__init__.py)
+│   │   ├── models/             (__init__.py)
+│   │   ├── schemas/            (__init__.py)
+│   │   ├── api/                (__init__.py, endpoints/__init__.py)
+│   │   ├── services/           (__init__.py)
+│   │   ├── ml/                 (common/, email_detection/, message_detection/, url_detection/, saved_models/)
+│   │   ├── utils/
+│   │   └── tests/
+│   ├── datasets/
+│   │   ├── raw/                (email/, message/, url/)
+│   │   ├── processed/          (email/, message/, url/)
+│   │   ├── README.md
+│   │   ├── dataset_inventory.csv
+│   │   └── verify_datasets.py
 │   ├── venv/
 │   └── requirements.txt
 │
@@ -92,6 +115,13 @@ ScamShield-AI/
 │   ├── public/
 │   ├── src/
 │   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/              (Login, Register, Dashboard, EmailDetection, MessageDetection, URLDetection, History, Profile)
+│   │   ├── services/
+│   │   ├── utils/
 │   │   ├── App.css
 │   │   ├── App.jsx
 │   │   ├── index.css
@@ -106,7 +136,15 @@ ScamShield-AI/
 └── README.md
 ```
 
-The backend and frontend directories will be expanded as development progresses.
+Application source files, ML models, API endpoints, and database connections are **not yet implemented**. Empty backend package folders contain only `__init__.py` markers. See [docs/project-structure.md](docs/project-structure.md) for the complete planned module layout and responsibilities.
+
+## 📚 Technical Documentation
+
+- [System Architecture](docs/architecture.md) — Technology stack, high-level flow, three independent ML modules, risk-score ranges, and Mermaid diagrams.
+- [Database Design](docs/database-design.md) — MongoDB `scamshield_ai` schema (`users`, `analysis_history`), indexes, validation, and user-isolation security.
+- [API Endpoint Design](docs/api-design.md) — All 15 planned `/api/v1` and `/health` endpoints, JWT auth flow, payloads, error format, and upload/pagination rules.
+- [Project Folder Structure](docs/project-structure.md) — Full backend and frontend directory layout and module responsibilities.
+- [Dataset Documentation](backend/datasets/README.md) — Raw dataset details, label mappings, quality observations, and verification script.
 
 ---
 
@@ -165,9 +203,9 @@ The application will use MongoDB with two primary collections.
 
 | Milestone | Description | Status |
 |---|---|---|
-| 1 | Project Initialization | Completed |
-| 2 | System Architecture and Database Design | Pending |
-| 3 | Dataset Collection | Pending |
+| 1 | Project Initialization | Mostly Completed (Task 1.2 partial: `backend/app/` package skeleton added; FastAPI app/health pending Milestone 6) |
+| 2 | System Architecture and Database Design | Completed (Documentation & package skeleton; application code pending Milestones 6–7) |
+| 3 | Dataset Collection | Completed (3 original datasets collected & verified; cleaning notes recorded for Milestone 4) |
 | 4 | Data Cleaning and Preprocessing | Pending |
 | 5 | ML Model Training and Evaluation | Pending |
 | 6 | Backend Development | Pending |
@@ -251,23 +289,14 @@ http://localhost:5173/
 ## 📌 Current Development Progress
 
 **Completed:**
-- Created the ScamShield-AI project repository.
-- Established frontend and backend directories.
-- Configured Python 3.10.11 virtual environment.
-- Installed backend dependencies.
-- Initialized React using Vite.
-- Installed and configured Tailwind CSS v4.
-- Verified the frontend and Tailwind CSS in the browser.
-- Configured Git and root-level `.gitignore`.
-- Created the initial Git commit.
-- Pushed the initial project setup to GitHub.
+- **Milestone 1 (Project Initialization — 4/5 verified, Task 1.2 now has package skeleton):** Created project repository, Python `3.10.11` venv with backend dependencies, React/Vite + Tailwind CSS v4 frontend scaffold (production build & Oxlint verified), Git/GitHub sync, and root `.gitignore`. *(Note: FastAPI application implementation and `/health` endpoint are pending Milestone 6.)*
+- **Milestone 2 (System Architecture and Database Design):** Finalized technical documentation in `docs/` (`architecture.md`, `database-design.md`, `api-design.md`, `project-structure.md`) and created the approved empty backend package skeleton (`__init__.py` markers) and empty frontend feature directories. *(Design only — no app code, APIs, database connections, or trained models yet.)*
+- **Milestone 3 (Dataset Collection):** Collected, verified, and documented all three original raw datasets in `backend/datasets/` (`CEAS_08.csv`, `SMSSpamCollection`, `PhiUSIIL_Phishing_URL_Dataset.csv`).
 
-**Currently Planned:**
-- Finalize system architecture.
-- Design MongoDB collections.
-- Define API endpoints.
-- Finalize the complete backend folder structure.
-- Begin dataset collection and machine learning development.
+**Currently Planned (Next):**
+- Milestone 4: Data cleaning and preprocessing (including SMS `quoting=3` loading, PhiUSIIL feature leakage removal, URL deduplication, and `IsHTTPS` scheme verification).
+- Milestone 5: Independent ML model training and evaluation.
+- Milestones 6–8: FastAPI backend implementation, React frontend development, and integration.
 
 ---
 
