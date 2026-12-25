@@ -1,0 +1,445 @@
+{
+  "project": "ScamShield AI",
+  "task": "Milestone 4 - Task 4.6",
+  "random_seed": 42,
+  "split_method": "StratifiedGroupKFold(n_splits=20, shuffle=True, random_state=42)",
+  "split_folds": {
+    "train": "6..19 (14/20 ~70%)",
+    "validation": "3..5 (3/20 ~15%)",
+    "test": "0..2 (3/20 ~15%)"
+  },
+  "target_label_convention": {
+    "0": "Legitimate",
+    "1": "Phishing/Spam"
+  },
+  "label_mappings": {
+    "email": {
+      "0": 0,
+      "1": 1
+    },
+    "message": {
+      "ham": 0,
+      "spam": 1
+    },
+    "url": {
+      "1": 0,
+      "0": 1
+    }
+  },
+  "scikit_learn_version": "1.7.2",
+  "input_checksums_md5": {
+    "email_raw": "1F0D59191EEC892A709995D48CD8DECB",
+    "message_raw": "1949B64A224790D01335C2BF8A0E48B2",
+    "url_raw": "769BA530B3629C4C2F9896ABF642AEFA",
+    "email": "8306815EF02AD086C3C9B26CF58EECF5",
+    "message": "482F0D70EE97C5A24FD196122966A44C",
+    "url": "C2A8D576DF283F03410B312CFC836D88"
+  },
+  "datasets": {
+    "email": {
+      "input_file": "datasets\\processed\\email\\email_dedup_normalized.csv",
+      "total_rows": 38964,
+      "total_groups": 38964,
+      "max_group_size": 1,
+      "case_insensitive_dupes": 0,
+      "body_only_dupes_audit": 604,
+      "original_label_dist": {
+        "counts": {
+          "0": 17290,
+          "1": 21674
+        },
+        "percentages": {
+          "0": 44.37,
+          "1": 55.63
+        }
+      },
+      "final_label_dist": {
+        "counts": {
+          "0": 17290,
+          "1": 21674
+        },
+        "percentages": {
+          "0": 44.37,
+          "1": 55.63
+        }
+      },
+      "group_leakage": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "splits": {
+        "train": {
+          "rows": 27273,
+          "pct_of_total": 70.0,
+          "groups": 27273,
+          "label_dist": {
+            "counts": {
+              "0": 12131,
+              "1": 15142
+            },
+            "percentages": {
+              "0": 44.48,
+              "1": 55.52
+            }
+          },
+          "row_id_sha256": "31afa6268277186098c999b6518255256f794d411587da550c092d814dd22805",
+          "csv_bytes": 84748989,
+          "tfidf_shape": [
+            27273,
+            20000
+          ],
+          "tfidf_nnz": 5100143,
+          "tfidf_bytes": 19932673
+        },
+        "validation": {
+          "rows": 5844,
+          "pct_of_total": 15.0,
+          "groups": 5844,
+          "label_dist": {
+            "counts": {
+              "0": 2560,
+              "1": 3284
+            },
+            "percentages": {
+              "0": 43.81,
+              "1": 56.19
+            }
+          },
+          "row_id_sha256": "63c0311b807f7732d8d871524d953f6bd3145be5b3cfac241147ac435abd8265",
+          "csv_bytes": 18999976,
+          "tfidf_shape": [
+            5844,
+            20000
+          ],
+          "tfidf_nnz": 1122478,
+          "tfidf_bytes": 4162779
+        },
+        "test": {
+          "rows": 5847,
+          "pct_of_total": 15.01,
+          "groups": 5847,
+          "label_dist": {
+            "counts": {
+              "0": 2599,
+              "1": 3248
+            },
+            "percentages": {
+              "0": 44.45,
+              "1": 55.55
+            }
+          },
+          "row_id_sha256": "ed975b0c687387b774c5aff12fd2db2c96b940cb99e8fc208a49402bab7f4e7b",
+          "csv_bytes": 18317217,
+          "tfidf_shape": [
+            5847,
+            20000
+          ],
+          "tfidf_nnz": 1104025,
+          "tfidf_bytes": 4279865
+        }
+      },
+      "tfidf": {
+        "mode": "word",
+        "config": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_df": 0.95,
+          "max_features": 20000,
+          "lowercase": true,
+          "strip_accents": null,
+          "stop_words": null,
+          "token_pattern": "(?u)\\b\\w+\\b",
+          "sublinear_tf": true,
+          "norm": "l2",
+          "use_idf": true,
+          "smooth_idf": true,
+          "dtype": "float32"
+        },
+        "vectorizer_file": "email/email_vectorizer.joblib",
+        "vectorizer_bytes": 687119,
+        "vocab_size": 20000,
+        "sample_oov_val_test_token_absent_from_vocab": true,
+        "sample_oov_token": "subject"
+      }
+    },
+    "message": {
+      "input_file": "datasets\\processed\\message\\messages_dedup_normalized.csv",
+      "total_rows": 5160,
+      "total_groups": 5159,
+      "max_group_size": 2,
+      "case_sensitive_dupes": 0,
+      "case_insensitive_dupes_grouped": 1,
+      "original_label_dist": {
+        "counts": {
+          "ham": 4518,
+          "spam": 642
+        },
+        "percentages": {
+          "ham": 87.56,
+          "spam": 12.44
+        }
+      },
+      "final_label_dist": {
+        "counts": {
+          "0": 4518,
+          "1": 642
+        },
+        "percentages": {
+          "0": 87.56,
+          "1": 12.44
+        }
+      },
+      "group_leakage": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "splits": {
+        "train": {
+          "rows": 3611,
+          "pct_of_total": 69.98,
+          "groups": 3611,
+          "label_dist": {
+            "counts": {
+              "0": 3171,
+              "1": 440
+            },
+            "percentages": {
+              "0": 87.82,
+              "1": 12.18
+            }
+          },
+          "row_id_sha256": "41333e960502c4790bad16b850cc4884e684f781468c7621f8845f00f703cc17",
+          "csv_bytes": 905791,
+          "tfidf_shape": [
+            3611,
+            9502
+          ],
+          "tfidf_nnz": 75632,
+          "tfidf_bytes": 377683
+        },
+        "validation": {
+          "rows": 775,
+          "pct_of_total": 15.02,
+          "groups": 774,
+          "label_dist": {
+            "counts": {
+              "0": 672,
+              "1": 103
+            },
+            "percentages": {
+              "0": 86.71,
+              "1": 13.29
+            }
+          },
+          "row_id_sha256": "0ee8979d419b456fc94c0600cb719fad7988ef2fc21c6b0f66dfd7973dbc57b2",
+          "csv_bytes": 202715,
+          "tfidf_shape": [
+            775,
+            9502
+          ],
+          "tfidf_nnz": 14925,
+          "tfidf_bytes": 76274
+        },
+        "test": {
+          "rows": 774,
+          "pct_of_total": 15.0,
+          "groups": 774,
+          "label_dist": {
+            "counts": {
+              "0": 675,
+              "1": 99
+            },
+            "percentages": {
+              "0": 87.21,
+              "1": 12.79
+            }
+          },
+          "row_id_sha256": "d81fca487931a5677fb30d5e83ea73f253b6a1895770b414d88167d91d3e278d",
+          "csv_bytes": 198308,
+          "tfidf_shape": [
+            774,
+            9502
+          ],
+          "tfidf_nnz": 14418,
+          "tfidf_bytes": 74221
+        }
+      },
+      "tfidf": {
+        "mode": "word",
+        "config": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_df": 0.95,
+          "max_features": 10000,
+          "lowercase": true,
+          "strip_accents": null,
+          "stop_words": null,
+          "token_pattern": "(?u)\\b\\w+\\b",
+          "sublinear_tf": true,
+          "norm": "l2",
+          "use_idf": true,
+          "smooth_idf": true,
+          "dtype": "float32"
+        },
+        "vectorizer_file": "message/message_vectorizer.joblib",
+        "vectorizer_bytes": 316946,
+        "vocab_size": 9502,
+        "sample_oov_val_test_token_absent_from_vocab": true,
+        "sample_oov_token": "jurong"
+      }
+    },
+    "url": {
+      "input_file": "datasets\\processed\\url\\urls_dedup_features_validated.csv",
+      "total_rows": 235370,
+      "total_groups": 235370,
+      "max_group_size": 1,
+      "case_trim_dupes": 0,
+      "original_label_dist": {
+        "counts": {
+          "0": 100520,
+          "1": 134850
+        },
+        "percentages": {
+          "0": 42.71,
+          "1": 57.29
+        }
+      },
+      "final_label_dist": {
+        "counts": {
+          "0": 134850,
+          "1": 100520
+        },
+        "percentages": {
+          "0": 57.29,
+          "1": 42.71
+        }
+      },
+      "reversed_mapping_verified": true,
+      "group_leakage": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "splits": {
+        "train": {
+          "rows": 164756,
+          "pct_of_total": 70.0,
+          "groups": 164756,
+          "label_dist": {
+            "counts": {
+              "0": 94467,
+              "1": 70289
+            },
+            "percentages": {
+              "0": 57.34,
+              "1": 42.66
+            }
+          },
+          "row_id_sha256": "194f3cbb705f1640d0539239f4d266d6bda7437bda822526897b2bcb6d4e722e",
+          "csv_bytes": 13350010,
+          "feature_matrix_shape": [
+            164756,
+            16
+          ],
+          "nan_count": 0,
+          "inf_count": 0
+        },
+        "validation": {
+          "rows": 35307,
+          "pct_of_total": 15.0,
+          "groups": 35307,
+          "label_dist": {
+            "counts": {
+              "0": 20188,
+              "1": 15119
+            },
+            "percentages": {
+              "0": 57.18,
+              "1": 42.82
+            }
+          },
+          "row_id_sha256": "baca6ca43a0d7c965224abf79eb065010bbfa02b633a7ca2f35342f4b7a82a79",
+          "csv_bytes": 2874093,
+          "feature_matrix_shape": [
+            35307,
+            16
+          ],
+          "nan_count": 0,
+          "inf_count": 0
+        },
+        "test": {
+          "rows": 35307,
+          "pct_of_total": 15.0,
+          "groups": 35307,
+          "label_dist": {
+            "counts": {
+              "0": 20195,
+              "1": 15112
+            },
+            "percentages": {
+              "0": 57.2,
+              "1": 42.8
+            }
+          },
+          "row_id_sha256": "b82a585641400ac24e69a14538b94ce4338d0e68310d05adaeaf33dfb60da41e",
+          "csv_bytes": 2863105,
+          "feature_matrix_shape": [
+            35307,
+            16
+          ],
+          "nan_count": 0,
+          "inf_count": 0
+        }
+      },
+      "features": {
+        "feature_columns": [
+          "url_length",
+          "domain_length",
+          "num_dots",
+          "num_hyphens",
+          "num_digits",
+          "num_special_chars",
+          "num_subdomains",
+          "has_ip_address",
+          "has_at_symbol",
+          "has_suspicious_pattern",
+          "is_https",
+          "is_http",
+          "path_length",
+          "num_query_params",
+          "has_url_encoding",
+          "has_punycode"
+        ],
+        "binary_columns": [
+          "has_ip_address",
+          "has_at_symbol",
+          "has_suspicious_pattern",
+          "is_https",
+          "is_http",
+          "has_url_encoding",
+          "has_punycode"
+        ],
+        "count": 16,
+        "excluded_non_feature_columns": [
+          "row_id",
+          "URL",
+          "original_label",
+          "label"
+        ],
+        "scaler_fitted": false,
+        "scaling_note": "No scaler fitted during Task 4.6. If using linear/distance-based models (e.g., Logistic Regression) in Milestone 5, fit StandardScaler on train.csv feature columns ONLY inside the training pipeline."
+      }
+    }
+  },
+  "checksums_all_unchanged": true
+}

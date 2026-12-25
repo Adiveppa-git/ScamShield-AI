@@ -1,0 +1,38 @@
+{
+  "feature_columns": [
+    "url_length",
+    "domain_length",
+    "num_dots",
+    "num_hyphens",
+    "num_digits",
+    "num_special_chars",
+    "num_subdomains",
+    "has_ip_address",
+    "has_at_symbol",
+    "has_suspicious_pattern",
+    "is_https",
+    "is_http",
+    "path_length",
+    "num_query_params",
+    "has_url_encoding",
+    "has_punycode"
+  ],
+  "binary_columns": [
+    "has_ip_address",
+    "has_at_symbol",
+    "has_suspicious_pattern",
+    "is_https",
+    "is_http",
+    "has_url_encoding",
+    "has_punycode"
+  ],
+  "count": 16,
+  "excluded_non_feature_columns": [
+    "row_id",
+    "URL",
+    "original_label",
+    "label"
+  ],
+  "scaler_fitted": false,
+  "scaling_note": "No scaler fitted during Task 4.6. If using linear/distance-based models (e.g., Logistic Regression) in Milestone 5, fit StandardScaler on train.csv feature columns ONLY inside the training pipeline."
+}
