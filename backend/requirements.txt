@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+pymongo
+pydantic-settings
+PyJWT[crypto]
+pwdlib[argon2]
+python-multipart
+email-validator
+scikit-learn
+pandas
+numpy
+joblib
