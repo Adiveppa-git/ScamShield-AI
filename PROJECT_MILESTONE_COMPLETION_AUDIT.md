@@ -3,7 +3,7 @@
 **Project Root:** `C:\Users\ADIVEPPA D MAMADAPUR\Downloads\ScamShield-AI`  
 **GitHub Repository:** `https://github.com/Adiveppa-git/ScamShield-AI`  
 **Audit Date:** 2026-12-26  
-**Status:** Evidence-based audit covering all **25 tasks** across Milestones 1–5 (Milestones 1–4 committed through `a9b8288`; Milestone 5 scripts, metadata, reports, and SVG plots staged for local commit).
+**Status:** Evidence-based audit covering all **30 tasks** across Milestones 1–6 (**`30 / 30` `COMPLETED`**, Milestones 1–4 committed through `a9b8288`; Milestone 5 committed locally at `05e71c9`; Milestone 6 verified locally, uncommitted).
 
 ---
 
@@ -18,9 +18,10 @@
 - **Overall task completion percentage:** **`100.0%` (`25 / 25`)**
 
 > **Important Distinction — Task Completion vs. Application Implementation:**  
-> All **25** defined tasks across Milestones 1–5 are verified `COMPLETED`. However:
-> - **Milestone 1's expected runtime result** (*"both frontend and backend can run"*) is **partially met** because `backend/app/main.py` and `GET /health` are intentionally deferred to **Milestone 6 (Backend Development)**. The frontend builds, lints, and serves HTTP `200` cleanly.
-> - **Milestone 2** delivers complete technical design & empty package scaffolding only — FastAPI endpoints, MongoDB `scamshield_ai` collections, and React feature pages are **not yet implemented** (Milestones 6–7).
+> All **30** defined tasks across Milestones 1–6 (**including the full FastAPI backend: Tasks 6.1–6.5**) are verified **`COMPLETED`**. However:
+> - **Frontend feature pages, routing, and API integration** belong to **Milestones 7–8** (not yet started).
+> - **Optional future backend endpoints** documented in `docs/api-design.md` (`.txt` message upload, `DELETE /api/v1/history/{id}`, dashboard summary/recent, and `PATCH /api/v1/users/me`) remain deferred.
+> - **Milestone 2** delivers complete technical design & empty package scaffolding for the remaining unbuilt modules — React feature pages are **not yet implemented** (Milestones 7–8).
 > - **Generated data & model binaries** (`*.joblib`, processed CSV/NPZ datasets, and the two `>100 MB` email CSVs blocked via `.git/info/exclude`) remain local and are **not** committed to standard Git.
 
 ---
@@ -87,6 +88,16 @@
 
 *(Validation metrics used solely for selection: Email F1 `0.9965` / Rec `0.9963` · Message F1 `0.9854` / Rec `0.9806` · URL F1 `0.9945` / Rec `0.9899`.)*
 
+### Milestone 6 — Backend Development (5 / 5 `COMPLETED`)
+
+| Task | Description | Status | Files Inspected / Evidence | Missing Requirements |
+|---|---|---|---|---|
+| **6.1** | Create FastAPI backend application | **COMPLETED** | `backend/app/main.py`, `backend/app/core/config.py`, `backend/app/api/v1/__init__.py`, `backend/.env.example`, `backend/README.md`; `py_compile` `PASS`; verification suite **`13 / 13` `PASS`** | None *(Task 6.1 only)* |
+| **6.2** | MongoDB integration & collections | **COMPLETED** | `backend/app/database/mongodb.py` (`AsyncMongoClient`, `pymongo==4.18.3`), `backend/app/core/config.py`, `backend/app/main.py` (`lifespan` + `GET /health/database`), `backend/.env.example`, `backend/requirements.txt`, `backend/tests/test_database.py`, `backend/README.md`; unit tests **`11/11` `PASS`**, live integration tests **`12/12` `PASS`**, live Uvicorn suite **`11/11` `PASS`**; live `ping: {'ok': 1.0}`, `scamshield_ai` collections `users` (`2` indexes) & `analysis_history` (`3` indexes), `0` docs | None *(Task 6.2 only)* |
+| **6.3** | Authentication, Argon2 & JWT | **COMPLETED** | `backend/app/core/security.py` (`pwdlib[argon2]==0.3.1`, `PyJWT[crypto]==2.15.1`), `backend/app/schemas/auth.py`, `backend/app/services/auth_service.py`, `backend/app/api/dependencies.py`, `backend/app/api/v1/auth.py`, `backend/tests/test_auth.py`; combined unit suite **`19/19` `PASS`** (`2` live skipped), combined live suite **`21/21` `PASS`**, live Uvicorn auth HTTP smoke test **`12/12` `PASS`**; synthetic test users deleted (`users` count = `0`) | None *(Task 6.3 only)* |
+| **6.4** | ML detection API endpoints | **COMPLETED** | `backend/app/services/model_loader.py`, `backend/app/schemas/detection.py`, `backend/app/services/detection_service.py`, `backend/app/api/v1/detection.py`, `backend/tests/test_detection.py`; all 3 models loaded once at startup (`0.32s`); full live unittest suite **`27/27` `PASS`**, live Uvicorn HTTP smoke test **`17/17` `PASS`**; all `7` artifact MD5s unchanged; `analysis_history` count = `0` | None *(Task 6.4 only)* |
+| **6.5** | Risk scoring, explanations & analysis history APIs | **COMPLETED** | `backend/app/services/risk_scoring_service.py`, `backend/app/schemas/history.py`, `backend/app/services/history_service.py`, `backend/app/api/v1/history.py`, updated `detection.py` schema/service/router, `backend/tests/test_risk_and_history.py`; unit suite **`29/29` `PASS`** (`3` live skipped), full live suite **`32/32` `PASS`**, live Uvicorn HTTP smoke test **`13/13` `PASS`**; cross-user isolation verified (`B list=0`, `B detail=404`), privacy-minimal summaries verified, all `7` artifact MD5s unchanged, DB clean (`users=0`, `analysis_history=0`) | None *(Task 6.5 only)* |
+
 ---
 
 ## 3. Runtime Verification
@@ -99,8 +110,12 @@
 | **Frontend dependencies** | **PASS** | Node `v24.18.0`, npm `11.16.0`; `npm ls --depth=0` clean (React `19.3.1`, Vite `8.4.6`, Tailwind CSS `4.3.5`, `@tailwindcss/vite 4.3.5`, Oxlint `1.99.0`) |
 | **Frontend lint & production build** | **PASS** | `oxlint`: `0` warnings/`0` errors; `vite build --outDir <external_scratch_dir>`: `exit 0` (`256ms`) |
 | **Frontend dev server startup** | **PASS** | Existing project Vite dev server confirmed running at `http://localhost:5173/` (PID `24400`), returning HTTP **`200`** with `id="root"` (`615` B). Temp probe server exited cleanly; zero extra servers left running. |
-| **Backend startup** | **NOT IMPLEMENTED** | `backend/app/main.py` does not exist yet (scheduled for Milestone 6). |
-| **Health endpoint (`GET /health`)** | **NOT IMPLEMENTED** | Designed in `docs/api-design.md`, not yet coded (Milestone 6). |
+| **Backend startup** | **PASS (Tasks 6.1–6.2)** | `uvicorn app.main:app --host 127.0.0.1 --port 8019` connected to local MongoDB `scamshield_ai`, ensured collections/indexes idempotently, served requests, and terminated cleanly. Fails clearly (exit `3`) if `MONGODB_URL` is missing. |
+| **Health endpoint (`GET /health`)** | **PASS (Task 6.1)** | HTTP **`200`**: `{"status":"healthy","application":"ScamShield AI","version":"0.1.0"}` (independent of MongoDB, auth, and ML loading). |
+| **Database health (`GET /health/database`)** | **PASS (Task 6.2)** | HTTP **`200`**: `{"status":"healthy","database":"connected"}` on live ping; HTTP **`503`** `unavailable` when uninitialized/unreachable without leaking credentials or URIs. |
+| **Authentication (`/api/v1/auth/*`)** | **PASS (Task 6.3)** | Live Uvicorn + MongoDB verified `POST /register` (`201`, Argon2id hash, `409` dup & concurrent race), `POST /login` (`200` Bearer JWT, `401` generic error), `GET /me` (`200` valid JWT, `401` missing/expired/invalid, `403` inactive). |
+| **ML detection APIs (`/api/v1/detect/*`)** | **PASS (Tasks 6.4–6.5)** | Live Uvicorn verified `POST /email`, `POST /message`, and `POST /url` (all JWT-protected, finite probabilities, separate explainable `risk_score`/`risk_level`/`reasons`/`explanation`/`recommended_action`, grounded indicators, zero network calls for URLs, privacy-minimal DB persistence). |
+| **Risk & History APIs (`/api/v1/history`)** | **PASS (Task 6.5)** | Live Uvicorn + MongoDB verified `GET /history` (pagination, newest-first sort, channel filter) and `GET /history/{id}` (`200` owner, `400` invalid ObjectId, `404` missing or cross-user, `401` unauth). |
 | **Git & GitHub connection** | **PASS** | Branch `main` synced with `origin/main` at `a9b8288` prior to Milestone 5 local commit. Generated datasets and `*.joblib` models/vectorizers remain local. |
 | **Saved ML models & verification** | **PASS** | `backend/app/ml/verify_saved_models.py` exited `0`: Email (`20,000`), Message (`9,502`), and URL (`16`) all loaded, MD5-verified, deterministic, and valid probability outputs. |
 
@@ -139,7 +154,7 @@
    - `backend/datasets/processed/email/email_dedup_normalized.csv` (**`178.10 MB`**)
    - Also exceeding the `50 MB` warning threshold: `final/email/train.csv` (`80.82 MB`), `processed/email/email_cleaned.csv` (`62.26 MB`), `quality/email_dedup_candidate.csv` (`62.12 MB`), plus previously tracked raw `CEAS_08.csv` (`64.76 MB`) and `PhiUSIIL_Phishing_URL_Dataset.csv` (`54.00 MB`).
    - *Recommendation:* Keep large generated CSVs/NPZs local (update `.gitignore` only when approved) and commit only the reproducible Python scripts, JSON metadata, and Markdown reports.
-2. **Backend Runtime Not Yet Built (Expected Until Milestone 6):** No `backend/app/main.py` or `/health` endpoint exists yet.
+2. **Frontend & Optional Extra Endpoints Pending:** All Milestone 6 core backend tasks (6.1–6.5) are complete and verified. Frontend pages/integration belong to Milestones 7–8; optional endpoints from `docs/api-design.md` (`.txt` file upload, history delete, dashboard summary/recent, profile update) are not yet implemented.
 
 ### Known Dataset & Model Limitations (Important Before Production)
 3. **URL `100%`-HTTPS root-homepage bias (PhiUSIIL):** `100.00%` of legitimate training URLs follow `https://www.<domain>` (`is_https=1`, `path_length=0`, `num_query_params=0`). Verified false positive: `https://github.com/python/cpython` → predicted `1` (Phishing) `[0.0, 1.0]`. Supplement with diverse benign deep-link URLs before production use.
@@ -159,12 +174,12 @@
 3. **Are all four Milestone 3 tasks completed?** **Yes — 4/4 `COMPLETED`.**
 4. **Are all six Milestone 4 tasks completed?** **Yes — 6/6 `COMPLETED`.**
 5. **Are all six Milestone 5 tasks completed?** **Yes — 6/6 `COMPLETED`.** All 3 models, comparisons, evaluations, 9 SVG plots, standardized metadata, `model_inventory.json`, and `verify_saved_models.py` are verified.
-6. **Can all five milestones officially be marked COMPLETE?** **Yes for task completion (25/25 = 100.0%)**, with explicit scope caveats:
-   - FastAPI backend implementation, `GET /health`, all 14 `/api/v1/*` endpoints, and MongoDB `scamshield_ai` integration belong to **Milestone 6**.
-   - React frontend feature pages, routing, and API integration belong to **Milestones 7–8**.
+6. **Can Milestones 1–6 officially be marked COMPLETE?** **Yes — `30 / 30` (`100.0%`) tasks verified `COMPLETED`**, with explicit scope caveats:
+   - **React frontend feature pages, routing, and API integration** belong to **Milestones 7–8**.
+   - **Optional endpoints** in `docs/api-design.md` (`.txt` file upload, history delete, dashboard summary/recent, profile update) are deferred.
    - Binary `*.joblib` model/vectorizer artifacts and large generated CSV/NPZ datasets remain local (not pushed to standard Git).
 7. **What exact tasks remain?**
-   - **Zero** incomplete tasks remain inside Milestones 1–5.
-   - **Next milestone (not started):** **Milestone 6 — Backend Development.**
+   - **Zero** incomplete tasks remain inside Milestones 1–6.
+   - **Next milestone (not started):** **Milestone 7 — Frontend Development.**
 
-*Audit updated for Milestones 1–5. Milestone 6 has NOT been started.*
+*Audit updated for Milestone 6 completion (Tasks 6.1–6.5). Nothing committed or pushed for Milestone 6 yet.*
