@@ -1,0 +1,99 @@
+{
+  "model_name": "email_phishing_detection",
+  "selected_candidate": "logreg_C5.0_cw_none",
+  "algorithm": "LogisticRegression",
+  "params": {
+    "C": 5.0,
+    "class_weight": null,
+    "solver": "liblinear",
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "label_mapping": {
+    "0": "Legitimate",
+    "1": "Phishing"
+  },
+  "positive_class": 1,
+  "n_features": 20000,
+  "training_date_utc": "2026-12-26T04:27:02Z",
+  "random_seed": 42,
+  "validation_metrics": {
+    "accuracy": 0.996064,
+    "precision": 0.996649,
+    "recall": 0.996346,
+    "f1": 0.996498,
+    "roc_auc": 0.999915,
+    "pr_auc": 0.999935,
+    "confusion_matrix": {
+      "tn": 2549,
+      "fp": 11,
+      "fn": 12,
+      "tp": 3272,
+      "matrix": [
+        [
+          2549,
+          11
+        ],
+        [
+          12,
+          3272
+        ]
+      ]
+    },
+    "inference_time_ms": 6.66,
+    "ms_per_sample": 0.00114
+  },
+  "test_metrics": {
+    "accuracy": 0.997777,
+    "precision": 0.997845,
+    "recall": 0.998153,
+    "f1": 0.997999,
+    "roc_auc": 0.999957,
+    "pr_auc": 0.999966,
+    "confusion_matrix": {
+      "tn": 2592,
+      "fp": 7,
+      "fn": 6,
+      "tp": 3242,
+      "matrix": [
+        [
+          2592,
+          7
+        ],
+        [
+          6,
+          3242
+        ]
+      ]
+    },
+    "inference_time_ms": 6.88,
+    "ms_per_sample": 0.00118
+  },
+  "model_file": "email_phishing_model.joblib",
+  "model_size_bytes": 160891,
+  "vectorizer_file": "backend/datasets/processed/final/email/email_vectorizer.joblib",
+  "vectorizer_md5": "A9D0F6ED8A8850DB4ED13E61DD83B288",
+  "package_versions": {
+    "python": "3.10.11",
+    "scikit_learn": "1.7.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0"
+  },
+  "project_name": "ScamShield AI",
+  "detection_domain": "email",
+  "model_path": "app/ml/saved_models/email/email_phishing_model.joblib",
+  "preprocessing_component": "datasets/processed/final/email/email_vectorizer.joblib",
+  "vocabulary_size": 20000,
+  "split_sizes": {
+    "train": 27273,
+    "validation": 5844,
+    "test": 5847,
+    "total": 38964
+  },
+  "known_dataset_limitations": "CEAS_08 is a 2008 benchmark corpus; 604 rows share identical body text with distinct subjects, and receiver missingness skew (459 legit vs 3 phish) was excluded from modeling.",
+  "verification_status": "VERIFIED_PASS",
+  "model_md5": "2FD0AC45117A51EE3EE8DCA1EA49D45B",
+  "preprocessing_md5": "A9D0F6ED8A8850DB4ED13E61DD83B288"
+}

@@ -1,0 +1,91 @@
+{
+  "project_name": "ScamShield AI",
+  "milestone": "Milestone 5 - Task 5.6 (Finalized Model Inventory)",
+  "generated_utc": "2026-12-26T04:53:39Z",
+  "path_base": "backend/",
+  "models": [
+    {
+      "name": "email_phishing_detection",
+      "domain": "email",
+      "selected_candidate": "logreg_C5.0_cw_none",
+      "algorithm": "LogisticRegression",
+      "model_path": "app/ml/saved_models/email/email_phishing_model.joblib",
+      "model_size_bytes": 160891,
+      "model_md5": "2FD0AC45117A51EE3EE8DCA1EA49D45B",
+      "metadata_path": "app/ml/saved_models/email/email_model_metadata.json",
+      "preprocessing": {
+        "path": "datasets/processed/final/email/email_vectorizer.joblib",
+        "size_bytes": 687119,
+        "md5": "A9D0F6ED8A8850DB4ED13E61DD83B288",
+        "description": "TfidfVectorizer (reused via relative path; not duplicated)"
+      },
+      "input_dimensions": 20000,
+      "label_mapping": {
+        "0": "Legitimate",
+        "1": "Phishing"
+      },
+      "positive_class": 1,
+      "evaluation_report_json": "app/ml/saved_models/email/email_model_evaluation.json",
+      "evaluation_report_md": "app/ml/saved_models/email/email_model_evaluation_report.md",
+      "verification_status": "VERIFIED_PASS"
+    },
+    {
+      "name": "message_scam_detection",
+      "domain": "message",
+      "selected_candidate": "mnb_alpha_0.01",
+      "algorithm": "MultinomialNB",
+      "model_path": "app/ml/saved_models/message/message_scam_model.joblib",
+      "model_size_bytes": 304855,
+      "model_md5": "6231EE48CB46E4E2889B6788EB761DF8",
+      "metadata_path": "app/ml/saved_models/message/message_model_metadata.json",
+      "preprocessing": {
+        "path": "datasets/processed/final/message/message_vectorizer.joblib",
+        "size_bytes": 316946,
+        "md5": "04371053DBFD690280FD9122950D748D",
+        "description": "TfidfVectorizer (reused via relative path; not duplicated)"
+      },
+      "input_dimensions": 9502,
+      "label_mapping": {
+        "0": "Legitimate / Ham",
+        "1": "Spam / Scam"
+      },
+      "positive_class": 1,
+      "evaluation_report_json": "app/ml/saved_models/message/message_model_evaluation.json",
+      "evaluation_report_md": "app/ml/saved_models/message/message_model_evaluation_report.md",
+      "verification_status": "VERIFIED_PASS"
+    },
+    {
+      "name": "url_phishing_detection",
+      "domain": "url",
+      "selected_candidate": "rf_est100_depth20_bal_njobs1",
+      "algorithm": "RandomForestClassifier",
+      "model_path": "app/ml/saved_models/url/url_phishing_model.joblib",
+      "model_size_bytes": 4691193,
+      "model_md5": "40997FE5A8310FC3D1F6A268846C293F",
+      "metadata_path": "app/ml/saved_models/url/url_model_metadata.json",
+      "preprocessing": {
+        "path": "datasets/processed/final/url/url_feature_columns.json",
+        "size_bytes": 931,
+        "md5": "C16D89A2C71E07885A71710C423DA5A9",
+        "description": "Static URL feature schema (app/ml/url_detection/feature_extraction.py; no scaler required)"
+      },
+      "input_dimensions": 16,
+      "label_mapping": {
+        "0": "Legitimate",
+        "1": "Phishing"
+      },
+      "positive_class": 1,
+      "evaluation_report_json": "app/ml/saved_models/url/url_model_evaluation.json",
+      "evaluation_report_md": "app/ml/saved_models/url/url_model_evaluation_report.md",
+      "verification_status": "VERIFIED_PASS"
+    }
+  ],
+  "shared_reports": {
+    "model_comparison_json": "app/ml/saved_models/model_comparison.json",
+    "model_comparison_md": "app/ml/saved_models/model_comparison_report.md",
+    "comprehensive_evaluation_json": "app/ml/saved_models/comprehensive_evaluation.json",
+    "comprehensive_evaluation_md": "app/ml/saved_models/comprehensive_evaluation_report.md",
+    "evaluation_plots_dir": "app/ml/saved_models/evaluation_plots/"
+  },
+  "verification_script": "app/ml/verify_saved_models.py"
+}

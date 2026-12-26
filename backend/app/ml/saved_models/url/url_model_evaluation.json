@@ -1,0 +1,740 @@
+{
+  "project": "ScamShield AI",
+  "task": "Milestone 5 - Task 5.3 (Malicious URL Detection)",
+  "timestamp_utc": "2026-12-26T04:42:23Z",
+  "random_seed": 42,
+  "selection_rule": "validation-only: (f1 desc, recall desc, pr_auc desc, inference_time_ms asc)",
+  "feature_columns": [
+    "url_length",
+    "domain_length",
+    "num_dots",
+    "num_hyphens",
+    "num_digits",
+    "num_special_chars",
+    "num_subdomains",
+    "has_ip_address",
+    "has_at_symbol",
+    "has_suspicious_pattern",
+    "is_https",
+    "is_http",
+    "path_length",
+    "num_query_params",
+    "has_url_encoding",
+    "has_punycode"
+  ],
+  "split_sizes": {
+    "train": 164756,
+    "validation": 35307,
+    "test": 35307,
+    "total": 235370
+  },
+  "feature_leakage_audit": {
+    "per_feature": [
+      {
+        "feature": "url_length",
+        "pearson_corr_with_phishing": 0.2482,
+        "single_feature_auc_eff": 0.7216,
+        "mean_legit_0": 27.2273,
+        "mean_phish_1": 46.0935
+      },
+      {
+        "feature": "domain_length",
+        "pearson_corr_with_phishing": 0.2818,
+        "single_feature_auc_eff": 0.6236,
+        "mean_legit_0": 19.2273,
+        "mean_phish_1": 24.4233
+      },
+      {
+        "feature": "num_dots",
+        "pearson_corr_with_phishing": 0.1243,
+        "single_feature_auc_eff": 0.5363,
+        "mean_legit_0": 2.1622,
+        "mean_phish_1": 2.3837
+      },
+      {
+        "feature": "num_hyphens",
+        "pearson_corr_with_phishing": 0.2348,
+        "single_feature_auc_eff": 0.6482,
+        "mean_legit_0": 0.0839,
+        "mean_phish_1": 0.6993
+      },
+      {
+        "feature": "num_digits",
+        "pearson_corr_with_phishing": 0.2101,
+        "single_feature_auc_eff": 0.7284,
+        "mean_legit_0": 0.0503,
+        "mean_phish_1": 4.2641
+      },
+      {
+        "feature": "num_special_chars",
+        "pearson_corr_with_phishing": 0.2733,
+        "single_feature_auc_eff": 0.7912,
+        "mean_legit_0": 5.2462,
+        "mean_phish_1": 7.6451
+      },
+      {
+        "feature": "num_subdomains",
+        "pearson_corr_with_phishing": -0.0046,
+        "single_feature_auc_eff": 0.5205,
+        "mean_legit_0": 1.1622,
+        "mean_phish_1": 1.1567
+      },
+      {
+        "feature": "has_ip_address",
+        "pearson_corr_with_phishing": 0.0593,
+        "single_feature_auc_eff": 0.5031,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 0.0061
+      },
+      {
+        "feature": "has_at_symbol",
+        "pearson_corr_with_phishing": 0.0938,
+        "single_feature_auc_eff": 0.5076,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 0.0152
+      },
+      {
+        "feature": "has_suspicious_pattern",
+        "pearson_corr_with_phishing": 0.1632,
+        "single_feature_auc_eff": 0.5228,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 0.0456
+      },
+      {
+        "feature": "is_https",
+        "pearson_corr_with_phishing": -0.6141,
+        "single_feature_auc_eff": 0.7568,
+        "mean_legit_0": 1.0,
+        "mean_phish_1": 0.4865
+      },
+      {
+        "feature": "is_http",
+        "pearson_corr_with_phishing": 0.6141,
+        "single_feature_auc_eff": 0.7568,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 0.5135
+      },
+      {
+        "feature": "path_length",
+        "pearson_corr_with_phishing": 0.2173,
+        "single_feature_auc_eff": 0.7985,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 8.6415
+      },
+      {
+        "feature": "num_query_params",
+        "pearson_corr_with_phishing": 0.134,
+        "single_feature_auc_eff": 0.5306,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 0.1404
+      },
+      {
+        "feature": "has_url_encoding",
+        "pearson_corr_with_phishing": 0.0711,
+        "single_feature_auc_eff": 0.5044,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 0.0088
+      },
+      {
+        "feature": "has_punycode",
+        "pearson_corr_with_phishing": 0.0301,
+        "single_feature_auc_eff": 0.5008,
+        "mean_legit_0": 0.0,
+        "mean_phish_1": 0.0016
+      }
+    ],
+    "target_or_raw_url_included": false,
+    "url_similarity_index_included": false,
+    "webpage_features_included": false,
+    "is_https_is_http_collinear_sum_1": true,
+    "legit_pct_https": 100.0,
+    "legit_pct_path_length_zero": 100.0,
+    "legit_pct_query_params_zero": 100.0,
+    "dataset_bias_note": "PhiUSIIL contains NO forbidden target/webpage leakage in these 16 static features, but exhibits strong dataset-construction bias: 100.00% of legitimate URLs in training are bare HTTPS root homepages (is_https=1, path_length=0, num_query_params=0). See validation ablation results."
+  },
+  "selected_model": {
+    "name": "rf_est100_depth20_bal_njobs1",
+    "family": "RandomForestClassifier",
+    "uses_scaler": false,
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 20,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "fit_time_s": 5.716,
+    "ram_before_mb": 908.9,
+    "ram_after_mb": 783.3,
+    "validation_metrics": {
+      "accuracy": 0.99527,
+      "precision": 0.998999,
+      "recall": 0.989946,
+      "f1": 0.994452,
+      "roc_auc": 0.997213,
+      "pr_auc": 0.997845,
+      "confusion_matrix": {
+        "tn": 20173,
+        "fp": 15,
+        "fn": 152,
+        "tp": 14967,
+        "matrix": [
+          [
+            20173,
+            15
+          ],
+          [
+            152,
+            14967
+          ]
+        ]
+      },
+      "inference_time_ms": 202.9,
+      "ms_per_sample": 0.00575
+    }
+  },
+  "validation_results": [
+    {
+      "name": "rf_est100_depth20_bal_njobs1",
+      "family": "RandomForestClassifier",
+      "uses_scaler": false,
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "fit_time_s": 5.716,
+      "ram_before_mb": 908.9,
+      "ram_after_mb": 783.3,
+      "validation_metrics": {
+        "accuracy": 0.99527,
+        "precision": 0.998999,
+        "recall": 0.989946,
+        "f1": 0.994452,
+        "roc_auc": 0.997213,
+        "pr_auc": 0.997845,
+        "confusion_matrix": {
+          "tn": 20173,
+          "fp": 15,
+          "fn": 152,
+          "tp": 14967,
+          "matrix": [
+            [
+              20173,
+              15
+            ],
+            [
+              152,
+              14967
+            ]
+          ]
+        },
+        "inference_time_ms": 202.9,
+        "ms_per_sample": 0.00575
+      }
+    },
+    {
+      "name": "hgb_iter200_depth8_lr0.1",
+      "family": "HistGradientBoostingClassifier",
+      "uses_scaler": false,
+      "params": {
+        "max_iter": 200,
+        "max_depth": 8,
+        "learning_rate": 0.1,
+        "min_samples_leaf": 20,
+        "random_state": 42
+      },
+      "fit_time_s": 1.428,
+      "ram_before_mb": 785.6,
+      "ram_after_mb": 862.5,
+      "validation_metrics": {
+        "accuracy": 0.99527,
+        "precision": 0.999132,
+        "recall": 0.989814,
+        "f1": 0.994451,
+        "roc_auc": 0.997527,
+        "pr_auc": 0.998047,
+        "confusion_matrix": {
+          "tn": 20175,
+          "fp": 13,
+          "fn": 154,
+          "tp": 14965,
+          "matrix": [
+            [
+              20175,
+              13
+            ],
+            [
+              154,
+              14965
+            ]
+          ]
+        },
+        "inference_time_ms": 86.94,
+        "ms_per_sample": 0.00246
+      }
+    },
+    {
+      "name": "logreg_scaled_C5.0_cw_none",
+      "family": "Pipeline(StandardScaler + LogisticRegression)",
+      "uses_scaler": true,
+      "params": {
+        "C": 5.0,
+        "class_weight": null,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "fit_time_s": 0.262,
+      "ram_before_mb": 907.1,
+      "ram_after_mb": 907.4,
+      "validation_metrics": {
+        "accuracy": 0.992863,
+        "precision": 0.999462,
+        "recall": 0.983861,
+        "f1": 0.991601,
+        "roc_auc": 0.996245,
+        "pr_auc": 0.996905,
+        "confusion_matrix": {
+          "tn": 20180,
+          "fp": 8,
+          "fn": 244,
+          "tp": 14875,
+          "matrix": [
+            [
+              20180,
+              8
+            ],
+            [
+              244,
+              14875
+            ]
+          ]
+        },
+        "inference_time_ms": 8.03,
+        "ms_per_sample": 0.00023
+      }
+    },
+    {
+      "name": "logreg_scaled_C5.0_cw_balanced",
+      "family": "Pipeline(StandardScaler + LogisticRegression)",
+      "uses_scaler": true,
+      "params": {
+        "C": 5.0,
+        "class_weight": "balanced",
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "fit_time_s": 0.301,
+      "ram_before_mb": 907.7,
+      "ram_after_mb": 908.9,
+      "validation_metrics": {
+        "accuracy": 0.992834,
+        "precision": 0.999127,
+        "recall": 0.984126,
+        "f1": 0.99157,
+        "roc_auc": 0.996303,
+        "pr_auc": 0.996937,
+        "confusion_matrix": {
+          "tn": 20175,
+          "fp": 13,
+          "fn": 240,
+          "tp": 14879,
+          "matrix": [
+            [
+              20175,
+              13
+            ],
+            [
+              240,
+              14879
+            ]
+          ]
+        },
+        "inference_time_ms": 6.92,
+        "ms_per_sample": 0.0002
+      }
+    },
+    {
+      "name": "logreg_scaled_C1.0_cw_none",
+      "family": "Pipeline(StandardScaler + LogisticRegression)",
+      "uses_scaler": true,
+      "params": {
+        "C": 1.0,
+        "class_weight": null,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "fit_time_s": 0.262,
+      "ram_before_mb": 883.8,
+      "ram_after_mb": 908.3,
+      "validation_metrics": {
+        "accuracy": 0.992778,
+        "precision": 0.99953,
+        "recall": 0.983597,
+        "f1": 0.991499,
+        "roc_auc": 0.996396,
+        "pr_auc": 0.99698,
+        "confusion_matrix": {
+          "tn": 20181,
+          "fp": 7,
+          "fn": 248,
+          "tp": 14871,
+          "matrix": [
+            [
+              20181,
+              7
+            ],
+            [
+              248,
+              14871
+            ]
+          ]
+        },
+        "inference_time_ms": 5.71,
+        "ms_per_sample": 0.00016
+      }
+    },
+    {
+      "name": "logreg_scaled_C1.0_cw_balanced",
+      "family": "Pipeline(StandardScaler + LogisticRegression)",
+      "uses_scaler": true,
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "fit_time_s": 0.302,
+      "ram_before_mb": 908.3,
+      "ram_after_mb": 907.1,
+      "validation_metrics": {
+        "accuracy": 0.992721,
+        "precision": 0.999127,
+        "recall": 0.983861,
+        "f1": 0.991435,
+        "roc_auc": 0.996401,
+        "pr_auc": 0.996985,
+        "confusion_matrix": {
+          "tn": 20175,
+          "fp": 13,
+          "fn": 244,
+          "tp": 14875,
+          "matrix": [
+            [
+              20175,
+              13
+            ],
+            [
+              244,
+              14875
+            ]
+          ]
+        },
+        "inference_time_ms": 7.22,
+        "ms_per_sample": 0.0002
+      }
+    },
+    {
+      "name": "logreg_scaled_C0.1_cw_none",
+      "family": "Pipeline(StandardScaler + LogisticRegression)",
+      "uses_scaler": true,
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "fit_time_s": 0.536,
+      "ram_before_mb": 841.7,
+      "ram_after_mb": 847.3,
+      "validation_metrics": {
+        "accuracy": 0.992608,
+        "precision": 0.999395,
+        "recall": 0.983332,
+        "f1": 0.991299,
+        "roc_auc": 0.996494,
+        "pr_auc": 0.997031,
+        "confusion_matrix": {
+          "tn": 20179,
+          "fp": 9,
+          "fn": 252,
+          "tp": 14867,
+          "matrix": [
+            [
+              20179,
+              9
+            ],
+            [
+              252,
+              14867
+            ]
+          ]
+        },
+        "inference_time_ms": 6.28,
+        "ms_per_sample": 0.00018
+      }
+    },
+    {
+      "name": "logreg_scaled_C0.1_cw_balanced",
+      "family": "Pipeline(StandardScaler + LogisticRegression)",
+      "uses_scaler": true,
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "fit_time_s": 0.466,
+      "ram_before_mb": 851.0,
+      "ram_after_mb": 879.8,
+      "validation_metrics": {
+        "accuracy": 0.992551,
+        "precision": 0.998858,
+        "recall": 0.983729,
+        "f1": 0.991236,
+        "roc_auc": 0.996478,
+        "pr_auc": 0.99702,
+        "confusion_matrix": {
+          "tn": 20171,
+          "fp": 17,
+          "fn": 246,
+          "tp": 14873,
+          "matrix": [
+            [
+              20171,
+              17
+            ],
+            [
+              246,
+              14873
+            ]
+          ]
+        },
+        "inference_time_ms": 7.93,
+        "ms_per_sample": 0.00022
+      }
+    }
+  ],
+  "bias_ablation": [
+    {
+      "ablation": "all_16_features",
+      "feature_count": 16,
+      "dropped_features": [],
+      "fit_time_s": 5.973,
+      "validation_metrics": {
+        "accuracy": 0.99527,
+        "precision": 0.998999,
+        "recall": 0.989946,
+        "f1": 0.994452,
+        "roc_auc": 0.997213,
+        "pr_auc": 0.997845,
+        "confusion_matrix": {
+          "tn": 20173,
+          "fp": 15,
+          "fn": 152,
+          "tp": 14967,
+          "matrix": [
+            [
+              20173,
+              15
+            ],
+            [
+              152,
+              14967
+            ]
+          ]
+        },
+        "inference_time_ms": 206.81,
+        "ms_per_sample": 0.00586
+      }
+    },
+    {
+      "ablation": "no_scheme_14_features",
+      "feature_count": 14,
+      "dropped_features": [
+        "is_https",
+        "is_http"
+      ],
+      "fit_time_s": 5.638,
+      "validation_metrics": {
+        "accuracy": 0.994279,
+        "precision": 0.997399,
+        "recall": 0.989219,
+        "f1": 0.993292,
+        "roc_auc": 0.997324,
+        "pr_auc": 0.997866,
+        "confusion_matrix": {
+          "tn": 20149,
+          "fp": 39,
+          "fn": 163,
+          "tp": 14956,
+          "matrix": [
+            [
+              20149,
+              39
+            ],
+            [
+              163,
+              14956
+            ]
+          ]
+        },
+        "inference_time_ms": 260.17,
+        "ms_per_sample": 0.00737
+      }
+    },
+    {
+      "ablation": "no_scheme_path_query_12_features",
+      "feature_count": 12,
+      "dropped_features": [
+        "is_https",
+        "is_http",
+        "path_length",
+        "num_query_params"
+      ],
+      "fit_time_s": 6.185,
+      "validation_metrics": {
+        "accuracy": 0.994194,
+        "precision": 0.99667,
+        "recall": 0.989748,
+        "f1": 0.993197,
+        "roc_auc": 0.997265,
+        "pr_auc": 0.99782,
+        "confusion_matrix": {
+          "tn": 20138,
+          "fp": 50,
+          "fn": 155,
+          "tp": 14964,
+          "matrix": [
+            [
+              20138,
+              50
+            ],
+            [
+              155,
+              14964
+            ]
+          ]
+        },
+        "inference_time_ms": 285.79,
+        "ms_per_sample": 0.00809
+      }
+    }
+  ],
+  "skipped_experiments": [],
+  "test_metrics": {
+    "accuracy": 0.994845,
+    "precision": 0.998398,
+    "recall": 0.989545,
+    "f1": 0.993951,
+    "roc_auc": 0.997688,
+    "pr_auc": 0.998134,
+    "confusion_matrix": {
+      "tn": 20171,
+      "fp": 24,
+      "fn": 158,
+      "tp": 14954,
+      "matrix": [
+        [
+          20171,
+          24
+        ],
+        [
+          158,
+          14954
+        ]
+      ]
+    },
+    "inference_time_ms": 210.4,
+    "ms_per_sample": 0.00596
+  },
+  "validation_checks": {
+    "model_loaded_ok": true,
+    "n_features_in": 16,
+    "feature_order_matches": true,
+    "predictions_only_0_1": true,
+    "no_nan_or_inf": true,
+    "deterministic": true,
+    "probabilities_valid": true,
+    "max_proba_sum_error": 0.0,
+    "single_sample_checks": [
+      {
+        "sample": "legitimate_sample",
+        "test_index": 0,
+        "true_label": 0,
+        "predicted_label": 0,
+        "probabilities_0_1": [
+          0.993637,
+          0.006363
+        ]
+      },
+      {
+        "sample": "phishing_sample",
+        "test_index": 3,
+        "true_label": 1,
+        "predicted_label": 1,
+        "probabilities_0_1": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "synthetic_live_extraction_checks": [
+      {
+        "case": "bare_https_root",
+        "url": "https://www.example.com",
+        "predicted_label": 0,
+        "probabilities_0_1": [
+          0.995174,
+          0.004826
+        ]
+      },
+      {
+        "case": "ip_http_login_query",
+        "url": "http://198.51.100.42/login/verify?account=update",
+        "predicted_label": 1,
+        "probabilities_0_1": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "case": "deep_https_benign_style",
+        "url": "https://github.com/python/cpython",
+        "predicted_label": 1,
+        "probabilities_0_1": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "model_path": "C:\\Users\\ADIVEPPA D MAMADAPUR\\Downloads\\ScamShield-AI\\backend\\app\\ml\\saved_models\\url\\url_phishing_model.joblib",
+  "model_size_bytes": 4691193,
+  "hardware": {
+    "total_ram_mb": 7832.5,
+    "initial_free_ram_mb": 769.2
+  },
+  "versions": {
+    "python": "3.10.11",
+    "scikit_learn": "1.7.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0"
+  }
+}

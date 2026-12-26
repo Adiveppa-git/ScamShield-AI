@@ -1,0 +1,1038 @@
+{
+  "project": "ScamShield AI",
+  "task": "Milestone 5 - Task 5.4 (Cross-Model Comparison)",
+  "generated_utc": "2026-12-26T04:46:02Z",
+  "note": "Read-only consolidation of Task 5.1, 5.2, and 5.3 results. No models were retrained or overwritten, and no hyperparameters were changed based on test metrics. Raw metrics across domains are NOT directly comparable as single scores because dataset sizes, feature spaces, and class balances differ.",
+  "domains": {
+    "email": {
+      "selected_candidate": "logreg_C5.0_cw_none",
+      "selected_algorithm": "LogisticRegression",
+      "selected_params": {
+        "C": 5.0,
+        "class_weight": null,
+        "solver": "liblinear",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "selection_rationale": "LogisticRegression (`logreg_C5.0_cw_none`) achieved the highest validation F1 (0.996498), recall (0.996346), and PR-AUC (0.999935) on 20,000-dim sparse TF-IDF email vectors. Linear L2 models excel on high-dimensional bag-of-words text and run ~43x faster at inference than Random Forest (6.66 ms vs 289.60 ms).",
+      "model_file": "email_phishing_model.joblib",
+      "model_size_bytes": 160891,
+      "n_features": 20000,
+      "validation_metrics": {
+        "accuracy": 0.996064,
+        "precision": 0.996649,
+        "recall": 0.996346,
+        "f1": 0.996498,
+        "roc_auc": 0.999915,
+        "pr_auc": 0.999935,
+        "confusion_matrix": {
+          "tn": 2549,
+          "fp": 11,
+          "fn": 12,
+          "tp": 3272,
+          "matrix": [
+            [
+              2549,
+              11
+            ],
+            [
+              12,
+              3272
+            ]
+          ]
+        },
+        "inference_time_ms": 6.66,
+        "ms_per_sample": 0.00114
+      },
+      "validation_fit_time_s": 1.09,
+      "test_metrics": {
+        "accuracy": 0.997777,
+        "precision": 0.997845,
+        "recall": 0.998153,
+        "f1": 0.997999,
+        "roc_auc": 0.999957,
+        "pr_auc": 0.999966,
+        "confusion_matrix": {
+          "tn": 2592,
+          "fp": 7,
+          "fn": 6,
+          "tp": 3242,
+          "matrix": [
+            [
+              2592,
+              7
+            ],
+            [
+              6,
+              3242
+            ]
+          ]
+        },
+        "inference_time_ms": 6.88,
+        "ms_per_sample": 0.00118
+      },
+      "best_per_algorithm_validation": [
+        {
+          "model_name": "logreg_C5.0_cw_none",
+          "algorithm": "LogisticRegression",
+          "fit_time_s": 1.09,
+          "selected": true,
+          "accuracy": 0.996064,
+          "precision": 0.996649,
+          "recall": 0.996346,
+          "f1": 0.996498,
+          "roc_auc": 0.999915,
+          "pr_auc": 0.999935,
+          "confusion_matrix": {
+            "tn": 2549,
+            "fp": 11,
+            "fn": 12,
+            "tp": 3272,
+            "matrix": [
+              [
+                2549,
+                11
+              ],
+              [
+                12,
+                3272
+              ]
+            ]
+          },
+          "inference_time_ms": 6.66,
+          "ms_per_sample": 0.00114
+        },
+        {
+          "model_name": "rf_est100_depth20_njobs1",
+          "algorithm": "RandomForestClassifier",
+          "fit_time_s": 9.829,
+          "selected": false,
+          "accuracy": 0.984771,
+          "precision": 0.979586,
+          "recall": 0.993605,
+          "f1": 0.986546,
+          "roc_auc": 0.998764,
+          "pr_auc": 0.999028,
+          "confusion_matrix": {
+            "tn": 2492,
+            "fp": 68,
+            "fn": 21,
+            "tp": 3263,
+            "matrix": [
+              [
+                2492,
+                68
+              ],
+              [
+                21,
+                3263
+              ]
+            ]
+          },
+          "inference_time_ms": 289.6,
+          "ms_per_sample": 0.04955
+        },
+        {
+          "model_name": "mnb_alpha_0.01",
+          "algorithm": "MultinomialNB",
+          "fit_time_s": 0.035,
+          "selected": false,
+          "accuracy": 0.976386,
+          "precision": 0.999048,
+          "recall": 0.958892,
+          "f1": 0.978558,
+          "roc_auc": 0.999248,
+          "pr_auc": 0.999229,
+          "confusion_matrix": {
+            "tn": 2557,
+            "fp": 3,
+            "fn": 135,
+            "tp": 3149,
+            "matrix": [
+              [
+                2557,
+                3
+              ],
+              [
+                135,
+                3149
+              ]
+            ]
+          },
+          "inference_time_ms": 6.51,
+          "ms_per_sample": 0.00111
+        }
+      ],
+      "total_candidates_tested": 11,
+      "skipped_experiments": [],
+      "source_eval_md5": "C496958C489D7DA3E0BE1E356ADAED7B",
+      "source_meta_md5": "1A730CC6FE13B5F5E0E5DCD763F0E89A"
+    },
+    "message": {
+      "selected_candidate": "mnb_alpha_0.01",
+      "selected_algorithm": "MultinomialNB",
+      "selected_params": {
+        "alpha": 0.01,
+        "fit_prior": true
+      },
+      "selection_rationale": "MultinomialNB (`mnb_alpha_0.01`) achieved the highest validation F1 (0.985366), recall (0.980583), ROC-AUC (0.999870), and PR-AUC (0.999159) on 9,502-dim sparse short-text SMS TF-IDF vectors, with minimal training time (0.015s) and fast inference (1.06 ms).",
+      "model_file": "message_scam_model.joblib",
+      "model_size_bytes": 304855,
+      "n_features": 9502,
+      "validation_metrics": {
+        "accuracy": 0.996129,
+        "precision": 0.990196,
+        "recall": 0.980583,
+        "f1": 0.985366,
+        "roc_auc": 0.99987,
+        "pr_auc": 0.999159,
+        "confusion_matrix": {
+          "tn": 671,
+          "fp": 1,
+          "fn": 2,
+          "tp": 101,
+          "matrix": [
+            [
+              671,
+              1
+            ],
+            [
+              2,
+              101
+            ]
+          ]
+        },
+        "inference_time_ms": 1.06,
+        "ms_per_sample": 0.00136
+      },
+      "validation_fit_time_s": 0.015,
+      "test_metrics": {
+        "accuracy": 0.98062,
+        "precision": 0.988372,
+        "recall": 0.858586,
+        "f1": 0.918919,
+        "roc_auc": 0.973438,
+        "pr_auc": 0.94063,
+        "confusion_matrix": {
+          "tn": 674,
+          "fp": 1,
+          "fn": 14,
+          "tp": 85,
+          "matrix": [
+            [
+              674,
+              1
+            ],
+            [
+              14,
+              85
+            ]
+          ]
+        },
+        "inference_time_ms": 0.45,
+        "ms_per_sample": 0.00058
+      },
+      "best_per_algorithm_validation": [
+        {
+          "model_name": "mnb_alpha_0.01",
+          "algorithm": "MultinomialNB",
+          "fit_time_s": 0.015,
+          "selected": true,
+          "accuracy": 0.996129,
+          "precision": 0.990196,
+          "recall": 0.980583,
+          "f1": 0.985366,
+          "roc_auc": 0.99987,
+          "pr_auc": 0.999159,
+          "confusion_matrix": {
+            "tn": 671,
+            "fp": 1,
+            "fn": 2,
+            "tp": 101,
+            "matrix": [
+              [
+                671,
+                1
+              ],
+              [
+                2,
+                101
+              ]
+            ]
+          },
+          "inference_time_ms": 1.06,
+          "ms_per_sample": 0.00136
+        },
+        {
+          "model_name": "logreg_C5.0_cw_none",
+          "algorithm": "LogisticRegression",
+          "fit_time_s": 0.011,
+          "selected": false,
+          "accuracy": 0.994839,
+          "precision": 0.990099,
+          "recall": 0.970874,
+          "f1": 0.980392,
+          "roc_auc": 0.99961,
+          "pr_auc": 0.997776,
+          "confusion_matrix": {
+            "tn": 671,
+            "fp": 1,
+            "fn": 3,
+            "tp": 100,
+            "matrix": [
+              [
+                671,
+                1
+              ],
+              [
+                3,
+                100
+              ]
+            ]
+          },
+          "inference_time_ms": 0.53,
+          "ms_per_sample": 0.00069
+        },
+        {
+          "model_name": "rf_est100_depth20_njobs1",
+          "algorithm": "RandomForestClassifier",
+          "fit_time_s": 0.32,
+          "selected": false,
+          "accuracy": 0.950968,
+          "precision": 1.0,
+          "recall": 0.631068,
+          "f1": 0.77381,
+          "roc_auc": 0.993975,
+          "pr_auc": 0.977247,
+          "confusion_matrix": {
+            "tn": 672,
+            "fp": 0,
+            "fn": 38,
+            "tp": 65,
+            "matrix": [
+              [
+                672,
+                0
+              ],
+              [
+                38,
+                65
+              ]
+            ]
+          },
+          "inference_time_ms": 10.47,
+          "ms_per_sample": 0.01351
+        }
+      ],
+      "total_candidates_tested": 11,
+      "skipped_experiments": [],
+      "source_eval_md5": "28D39A8FF66FB1DC5204242393367FF8",
+      "source_meta_md5": "2CA39941E1B7EBA7C65B458F2C3F0DC6"
+    },
+    "url": {
+      "selected_candidate": "rf_est100_depth20_bal_njobs1",
+      "selected_algorithm": "RandomForestClassifier",
+      "selected_params": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "selection_rationale": "RandomForestClassifier (`rf_est100_depth20_bal_njobs1`) achieved the top validation F1 (0.994452) and recall (0.989946) on 16 mixed tabular URL features, edging out HistGradientBoostingClassifier by 0.000001 F1 (2 fewer validation FN). Tree ensembles capture non-linear thresholds across length/count/binary features better than linear Logistic Regression (0.9945 vs 0.9916 F1).",
+      "model_file": "url_phishing_model.joblib",
+      "model_size_bytes": 4691193,
+      "n_features": 16,
+      "validation_metrics": {
+        "accuracy": 0.99527,
+        "precision": 0.998999,
+        "recall": 0.989946,
+        "f1": 0.994452,
+        "roc_auc": 0.997213,
+        "pr_auc": 0.997845,
+        "confusion_matrix": {
+          "tn": 20173,
+          "fp": 15,
+          "fn": 152,
+          "tp": 14967,
+          "matrix": [
+            [
+              20173,
+              15
+            ],
+            [
+              152,
+              14967
+            ]
+          ]
+        },
+        "inference_time_ms": 202.9,
+        "ms_per_sample": 0.00575
+      },
+      "validation_fit_time_s": 5.716,
+      "test_metrics": {
+        "accuracy": 0.994845,
+        "precision": 0.998398,
+        "recall": 0.989545,
+        "f1": 0.993951,
+        "roc_auc": 0.997688,
+        "pr_auc": 0.998134,
+        "confusion_matrix": {
+          "tn": 20171,
+          "fp": 24,
+          "fn": 158,
+          "tp": 14954,
+          "matrix": [
+            [
+              20171,
+              24
+            ],
+            [
+              158,
+              14954
+            ]
+          ]
+        },
+        "inference_time_ms": 210.4,
+        "ms_per_sample": 0.00596
+      },
+      "best_per_algorithm_validation": [
+        {
+          "model_name": "rf_est100_depth20_bal_njobs1",
+          "algorithm": "RandomForestClassifier",
+          "fit_time_s": 5.716,
+          "selected": true,
+          "accuracy": 0.99527,
+          "precision": 0.998999,
+          "recall": 0.989946,
+          "f1": 0.994452,
+          "roc_auc": 0.997213,
+          "pr_auc": 0.997845,
+          "confusion_matrix": {
+            "tn": 20173,
+            "fp": 15,
+            "fn": 152,
+            "tp": 14967,
+            "matrix": [
+              [
+                20173,
+                15
+              ],
+              [
+                152,
+                14967
+              ]
+            ]
+          },
+          "inference_time_ms": 202.9,
+          "ms_per_sample": 0.00575
+        },
+        {
+          "model_name": "hgb_iter200_depth8_lr0.1",
+          "algorithm": "HistGradientBoostingClassifier",
+          "fit_time_s": 1.428,
+          "selected": false,
+          "accuracy": 0.99527,
+          "precision": 0.999132,
+          "recall": 0.989814,
+          "f1": 0.994451,
+          "roc_auc": 0.997527,
+          "pr_auc": 0.998047,
+          "confusion_matrix": {
+            "tn": 20175,
+            "fp": 13,
+            "fn": 154,
+            "tp": 14965,
+            "matrix": [
+              [
+                20175,
+                13
+              ],
+              [
+                154,
+                14965
+              ]
+            ]
+          },
+          "inference_time_ms": 86.94,
+          "ms_per_sample": 0.00246
+        },
+        {
+          "model_name": "logreg_scaled_C5.0_cw_none",
+          "algorithm": "Pipeline(StandardScaler + LogisticRegression)",
+          "fit_time_s": 0.262,
+          "selected": false,
+          "accuracy": 0.992863,
+          "precision": 0.999462,
+          "recall": 0.983861,
+          "f1": 0.991601,
+          "roc_auc": 0.996245,
+          "pr_auc": 0.996905,
+          "confusion_matrix": {
+            "tn": 20180,
+            "fp": 8,
+            "fn": 244,
+            "tp": 14875,
+            "matrix": [
+              [
+                20180,
+                8
+              ],
+              [
+                244,
+                14875
+              ]
+            ]
+          },
+          "inference_time_ms": 8.03,
+          "ms_per_sample": 0.00023
+        }
+      ],
+      "total_candidates_tested": 8,
+      "skipped_experiments": [],
+      "source_eval_md5": "95D0660D002058F4C498CEA864422870",
+      "source_meta_md5": "48F2042E7F2E23E83A5C2705DC4789EE"
+    }
+  },
+  "selected_models_summary": [
+    {
+      "domain": "email",
+      "selected_candidate": "logreg_C5.0_cw_none",
+      "algorithm": "LogisticRegression",
+      "n_features": 20000,
+      "model_size_bytes": 160891,
+      "fit_time_s": 1.09,
+      "val_f1": 0.996498,
+      "val_recall": 0.996346,
+      "val_ms_per_sample": 0.00114,
+      "test_f1": 0.997999,
+      "test_recall": 0.998153,
+      "test_precision": 0.997845,
+      "test_accuracy": 0.997777,
+      "test_roc_auc": 0.999957,
+      "test_pr_auc": 0.999966,
+      "test_ms_per_sample": 0.00118
+    },
+    {
+      "domain": "message",
+      "selected_candidate": "mnb_alpha_0.01",
+      "algorithm": "MultinomialNB",
+      "n_features": 9502,
+      "model_size_bytes": 304855,
+      "fit_time_s": 0.015,
+      "val_f1": 0.985366,
+      "val_recall": 0.980583,
+      "val_ms_per_sample": 0.00136,
+      "test_f1": 0.918919,
+      "test_recall": 0.858586,
+      "test_precision": 0.988372,
+      "test_accuracy": 0.98062,
+      "test_roc_auc": 0.973438,
+      "test_pr_auc": 0.94063,
+      "test_ms_per_sample": 0.00058
+    },
+    {
+      "domain": "url",
+      "selected_candidate": "rf_est100_depth20_bal_njobs1",
+      "algorithm": "RandomForestClassifier",
+      "n_features": 16,
+      "model_size_bytes": 4691193,
+      "fit_time_s": 5.716,
+      "val_f1": 0.994452,
+      "val_recall": 0.989946,
+      "val_ms_per_sample": 0.00575,
+      "test_f1": 0.993951,
+      "test_recall": 0.989545,
+      "test_precision": 0.998398,
+      "test_accuracy": 0.994845,
+      "test_roc_auc": 0.997688,
+      "test_pr_auc": 0.998134,
+      "test_ms_per_sample": 0.00596
+    }
+  ],
+  "highlights": {
+    "lowest_per_sample_test_latency": {
+      "domain": "message",
+      "model": "mnb_alpha_0.01",
+      "ms_per_sample": 0.00058
+    },
+    "highest_validation_recall": {
+      "domain": "email",
+      "model": "logreg_C5.0_cw_none",
+      "recall": 0.996346
+    },
+    "highest_test_recall": {
+      "domain": "email",
+      "model": "logreg_C5.0_cw_none",
+      "recall": 0.998153
+    }
+  },
+  "limitations": {
+    "email": "CEAS_08 is a 2008 benchmark corpus; 604 rows share identical body text with distinct subjects, and receiver missingness skew (459 legit vs 3 phish) was excluded from modeling.",
+    "message": "Validation spam recall (98.06%) dropped to 85.86% on the held-out test split (14 FN / 99 spam, 1 FP / 675 ham). Small alpha=0.01 reacts sharply to unseen rare tokens in short SMS messages. Corpus is English SMS only (WhatsApp/Instagram/Facebook styles may differ).",
+    "url": "PhiUSIIL legitimate URLs are 100.00% bare root-level https://www.<domain> homepages (is_https=1, path_length=0, num_query_params=0). Real-world legitimate deep links trigger false positives \u2014 verified example: {'case': 'deep_https_benign_style', 'url': 'https://github.com/python/cpython', 'predicted_label': 1, 'probabilities_0_1': [0.0, 1.0]}"
+  },
+  "all_validation_runs": [
+    {
+      "domain": "email",
+      "model_name": "logreg_C5.0_cw_none",
+      "algorithm": "LogisticRegression",
+      "selected": true,
+      "accuracy": 0.996064,
+      "precision": 0.996649,
+      "recall": 0.996346,
+      "f1": 0.996498,
+      "roc_auc": 0.999915,
+      "pr_auc": 0.999935,
+      "fit_time_s": 1.09,
+      "inference_time_ms": 6.66,
+      "ms_per_sample": 0.00114
+    },
+    {
+      "domain": "email",
+      "model_name": "logreg_C5.0_cw_balanced",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.996064,
+      "precision": 0.996649,
+      "recall": 0.996346,
+      "f1": 0.996498,
+      "roc_auc": 0.999913,
+      "pr_auc": 0.999933,
+      "fit_time_s": 1.228,
+      "inference_time_ms": 6.13,
+      "ms_per_sample": 0.00105
+    },
+    {
+      "domain": "email",
+      "model_name": "logreg_C1.0_cw_none",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.995209,
+      "precision": 0.995737,
+      "recall": 0.995737,
+      "f1": 0.995737,
+      "roc_auc": 0.999738,
+      "pr_auc": 0.999792,
+      "fit_time_s": 0.832,
+      "inference_time_ms": 5.81,
+      "ms_per_sample": 0.00099
+    },
+    {
+      "domain": "email",
+      "model_name": "logreg_C1.0_cw_balanced",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.995209,
+      "precision": 0.996039,
+      "recall": 0.995432,
+      "f1": 0.995736,
+      "roc_auc": 0.999749,
+      "pr_auc": 0.999804,
+      "fit_time_s": 0.888,
+      "inference_time_ms": 5.52,
+      "ms_per_sample": 0.00094
+    },
+    {
+      "domain": "email",
+      "model_name": "logreg_C0.1_cw_none",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.989049,
+      "precision": 0.992054,
+      "recall": 0.988429,
+      "f1": 0.990238,
+      "roc_auc": 0.998923,
+      "pr_auc": 0.999014,
+      "fit_time_s": 0.859,
+      "inference_time_ms": 16.67,
+      "ms_per_sample": 0.00285
+    },
+    {
+      "domain": "email",
+      "model_name": "logreg_C0.1_cw_balanced",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.989049,
+      "precision": 0.994168,
+      "recall": 0.986297,
+      "f1": 0.990217,
+      "roc_auc": 0.998907,
+      "pr_auc": 0.999008,
+      "fit_time_s": 0.627,
+      "inference_time_ms": 5.5,
+      "ms_per_sample": 0.00094
+    },
+    {
+      "domain": "email",
+      "model_name": "rf_est100_depth20_njobs1",
+      "algorithm": "RandomForestClassifier",
+      "selected": false,
+      "accuracy": 0.984771,
+      "precision": 0.979586,
+      "recall": 0.993605,
+      "f1": 0.986546,
+      "roc_auc": 0.998764,
+      "pr_auc": 0.999028,
+      "fit_time_s": 9.829,
+      "inference_time_ms": 289.6,
+      "ms_per_sample": 0.04955
+    },
+    {
+      "domain": "email",
+      "model_name": "mnb_alpha_0.01",
+      "algorithm": "MultinomialNB",
+      "selected": false,
+      "accuracy": 0.976386,
+      "precision": 0.999048,
+      "recall": 0.958892,
+      "f1": 0.978558,
+      "roc_auc": 0.999248,
+      "pr_auc": 0.999229,
+      "fit_time_s": 0.035,
+      "inference_time_ms": 6.51,
+      "ms_per_sample": 0.00111
+    },
+    {
+      "domain": "email",
+      "model_name": "mnb_alpha_0.1",
+      "algorithm": "MultinomialNB",
+      "selected": false,
+      "accuracy": 0.976044,
+      "precision": 0.999048,
+      "recall": 0.958283,
+      "f1": 0.978241,
+      "roc_auc": 0.999037,
+      "pr_auc": 0.998924,
+      "fit_time_s": 0.031,
+      "inference_time_ms": 9.02,
+      "ms_per_sample": 0.00154
+    },
+    {
+      "domain": "email",
+      "model_name": "mnb_alpha_0.5",
+      "algorithm": "MultinomialNB",
+      "selected": false,
+      "accuracy": 0.97553,
+      "precision": 0.99873,
+      "recall": 0.957674,
+      "f1": 0.977771,
+      "roc_auc": 0.998825,
+      "pr_auc": 0.998667,
+      "fit_time_s": 0.026,
+      "inference_time_ms": 6.4,
+      "ms_per_sample": 0.00109
+    },
+    {
+      "domain": "email",
+      "model_name": "mnb_alpha_1.0",
+      "algorithm": "MultinomialNB",
+      "selected": false,
+      "accuracy": 0.974675,
+      "precision": 0.998728,
+      "recall": 0.956151,
+      "f1": 0.976976,
+      "roc_auc": 0.998719,
+      "pr_auc": 0.998574,
+      "fit_time_s": 0.033,
+      "inference_time_ms": 10.06,
+      "ms_per_sample": 0.00172
+    },
+    {
+      "domain": "message",
+      "model_name": "mnb_alpha_0.01",
+      "algorithm": "MultinomialNB",
+      "selected": true,
+      "accuracy": 0.996129,
+      "precision": 0.990196,
+      "recall": 0.980583,
+      "f1": 0.985366,
+      "roc_auc": 0.99987,
+      "pr_auc": 0.999159,
+      "fit_time_s": 0.015,
+      "inference_time_ms": 1.06,
+      "ms_per_sample": 0.00136
+    },
+    {
+      "domain": "message",
+      "model_name": "logreg_C5.0_cw_none",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.994839,
+      "precision": 0.990099,
+      "recall": 0.970874,
+      "f1": 0.980392,
+      "roc_auc": 0.99961,
+      "pr_auc": 0.997776,
+      "fit_time_s": 0.011,
+      "inference_time_ms": 0.53,
+      "ms_per_sample": 0.00069
+    },
+    {
+      "domain": "message",
+      "model_name": "mnb_alpha_0.1",
+      "algorithm": "MultinomialNB",
+      "selected": false,
+      "accuracy": 0.993548,
+      "precision": 0.99,
+      "recall": 0.961165,
+      "f1": 0.975369,
+      "roc_auc": 0.999841,
+      "pr_auc": 0.998962,
+      "fit_time_s": 0.003,
+      "inference_time_ms": 0.26,
+      "ms_per_sample": 0.00033
+    },
+    {
+      "domain": "message",
+      "model_name": "logreg_C1.0_cw_balanced",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.989677,
+      "precision": 0.93578,
+      "recall": 0.990291,
+      "f1": 0.962264,
+      "roc_auc": 0.99974,
+      "pr_auc": 0.998325,
+      "fit_time_s": 0.01,
+      "inference_time_ms": 0.24,
+      "ms_per_sample": 0.00032
+    },
+    {
+      "domain": "message",
+      "model_name": "logreg_C5.0_cw_balanced",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.989677,
+      "precision": 0.93578,
+      "recall": 0.990291,
+      "f1": 0.962264,
+      "roc_auc": 0.999639,
+      "pr_auc": 0.997908,
+      "fit_time_s": 0.014,
+      "inference_time_ms": 0.25,
+      "ms_per_sample": 0.00032
+    },
+    {
+      "domain": "message",
+      "model_name": "logreg_C0.1_cw_balanced",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.984516,
+      "precision": 0.902655,
+      "recall": 0.990291,
+      "f1": 0.944444,
+      "roc_auc": 0.999538,
+      "pr_auc": 0.997065,
+      "fit_time_s": 0.008,
+      "inference_time_ms": 0.26,
+      "ms_per_sample": 0.00034
+    },
+    {
+      "domain": "message",
+      "model_name": "mnb_alpha_0.5",
+      "algorithm": "MultinomialNB",
+      "selected": false,
+      "accuracy": 0.980645,
+      "precision": 1.0,
+      "recall": 0.854369,
+      "f1": 0.921466,
+      "roc_auc": 0.999595,
+      "pr_auc": 0.997363,
+      "fit_time_s": 0.002,
+      "inference_time_ms": 0.38,
+      "ms_per_sample": 0.0005
+    },
+    {
+      "domain": "message",
+      "model_name": "logreg_C1.0_cw_none",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.976774,
+      "precision": 1.0,
+      "recall": 0.825243,
+      "f1": 0.904255,
+      "roc_auc": 0.999668,
+      "pr_auc": 0.997884,
+      "fit_time_s": 0.01,
+      "inference_time_ms": 0.5,
+      "ms_per_sample": 0.00065
+    },
+    {
+      "domain": "message",
+      "model_name": "mnb_alpha_1.0",
+      "algorithm": "MultinomialNB",
+      "selected": false,
+      "accuracy": 0.965161,
+      "precision": 1.0,
+      "recall": 0.737864,
+      "f1": 0.849162,
+      "roc_auc": 0.998324,
+      "pr_auc": 0.990163,
+      "fit_time_s": 0.002,
+      "inference_time_ms": 0.23,
+      "ms_per_sample": 0.00029
+    },
+    {
+      "domain": "message",
+      "model_name": "rf_est100_depth20_njobs1",
+      "algorithm": "RandomForestClassifier",
+      "selected": false,
+      "accuracy": 0.950968,
+      "precision": 1.0,
+      "recall": 0.631068,
+      "f1": 0.77381,
+      "roc_auc": 0.993975,
+      "pr_auc": 0.977247,
+      "fit_time_s": 0.32,
+      "inference_time_ms": 10.47,
+      "ms_per_sample": 0.01351
+    },
+    {
+      "domain": "message",
+      "model_name": "logreg_C0.1_cw_none",
+      "algorithm": "LogisticRegression",
+      "selected": false,
+      "accuracy": 0.867097,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.999307,
+      "pr_auc": 0.995667,
+      "fit_time_s": 0.017,
+      "inference_time_ms": 3.75,
+      "ms_per_sample": 0.00484
+    },
+    {
+      "domain": "url",
+      "model_name": "rf_est100_depth20_bal_njobs1",
+      "algorithm": "RandomForestClassifier",
+      "selected": true,
+      "accuracy": 0.99527,
+      "precision": 0.998999,
+      "recall": 0.989946,
+      "f1": 0.994452,
+      "roc_auc": 0.997213,
+      "pr_auc": 0.997845,
+      "fit_time_s": 5.716,
+      "inference_time_ms": 202.9,
+      "ms_per_sample": 0.00575
+    },
+    {
+      "domain": "url",
+      "model_name": "hgb_iter200_depth8_lr0.1",
+      "algorithm": "HistGradientBoostingClassifier",
+      "selected": false,
+      "accuracy": 0.99527,
+      "precision": 0.999132,
+      "recall": 0.989814,
+      "f1": 0.994451,
+      "roc_auc": 0.997527,
+      "pr_auc": 0.998047,
+      "fit_time_s": 1.428,
+      "inference_time_ms": 86.94,
+      "ms_per_sample": 0.00246
+    },
+    {
+      "domain": "url",
+      "model_name": "logreg_scaled_C5.0_cw_none",
+      "algorithm": "Pipeline(StandardScaler + LogisticRegression)",
+      "selected": false,
+      "accuracy": 0.992863,
+      "precision": 0.999462,
+      "recall": 0.983861,
+      "f1": 0.991601,
+      "roc_auc": 0.996245,
+      "pr_auc": 0.996905,
+      "fit_time_s": 0.262,
+      "inference_time_ms": 8.03,
+      "ms_per_sample": 0.00023
+    },
+    {
+      "domain": "url",
+      "model_name": "logreg_scaled_C5.0_cw_balanced",
+      "algorithm": "Pipeline(StandardScaler + LogisticRegression)",
+      "selected": false,
+      "accuracy": 0.992834,
+      "precision": 0.999127,
+      "recall": 0.984126,
+      "f1": 0.99157,
+      "roc_auc": 0.996303,
+      "pr_auc": 0.996937,
+      "fit_time_s": 0.301,
+      "inference_time_ms": 6.92,
+      "ms_per_sample": 0.0002
+    },
+    {
+      "domain": "url",
+      "model_name": "logreg_scaled_C1.0_cw_none",
+      "algorithm": "Pipeline(StandardScaler + LogisticRegression)",
+      "selected": false,
+      "accuracy": 0.992778,
+      "precision": 0.99953,
+      "recall": 0.983597,
+      "f1": 0.991499,
+      "roc_auc": 0.996396,
+      "pr_auc": 0.99698,
+      "fit_time_s": 0.262,
+      "inference_time_ms": 5.71,
+      "ms_per_sample": 0.00016
+    },
+    {
+      "domain": "url",
+      "model_name": "logreg_scaled_C1.0_cw_balanced",
+      "algorithm": "Pipeline(StandardScaler + LogisticRegression)",
+      "selected": false,
+      "accuracy": 0.992721,
+      "precision": 0.999127,
+      "recall": 0.983861,
+      "f1": 0.991435,
+      "roc_auc": 0.996401,
+      "pr_auc": 0.996985,
+      "fit_time_s": 0.302,
+      "inference_time_ms": 7.22,
+      "ms_per_sample": 0.0002
+    },
+    {
+      "domain": "url",
+      "model_name": "logreg_scaled_C0.1_cw_none",
+      "algorithm": "Pipeline(StandardScaler + LogisticRegression)",
+      "selected": false,
+      "accuracy": 0.992608,
+      "precision": 0.999395,
+      "recall": 0.983332,
+      "f1": 0.991299,
+      "roc_auc": 0.996494,
+      "pr_auc": 0.997031,
+      "fit_time_s": 0.536,
+      "inference_time_ms": 6.28,
+      "ms_per_sample": 0.00018
+    },
+    {
+      "domain": "url",
+      "model_name": "logreg_scaled_C0.1_cw_balanced",
+      "algorithm": "Pipeline(StandardScaler + LogisticRegression)",
+      "selected": false,
+      "accuracy": 0.992551,
+      "precision": 0.998858,
+      "recall": 0.983729,
+      "f1": 0.991236,
+      "roc_auc": 0.996478,
+      "pr_auc": 0.99702,
+      "fit_time_s": 0.466,
+      "inference_time_ms": 7.93,
+      "ms_per_sample": 0.00022
+    }
+  ],
+  "source_checksums_md5": {
+    "email_eval": "C496958C489D7DA3E0BE1E356ADAED7B",
+    "email_meta": "1A730CC6FE13B5F5E0E5DCD763F0E89A",
+    "message_eval": "28D39A8FF66FB1DC5204242393367FF8",
+    "message_meta": "2CA39941E1B7EBA7C65B458F2C3F0DC6",
+    "url_eval": "95D0660D002058F4C498CEA864422870",
+    "url_meta": "48F2042E7F2E23E83A5C2705DC4789EE"
+  }
+}

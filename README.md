@@ -136,7 +136,7 @@ ScamShield-AI/
 └── README.md
 ```
 
-Preprocessing and feature-extraction scripts are implemented under `backend/app/ml/`. Trained ML models, FastAPI endpoints, frontend feature pages, and MongoDB connections are **not yet implemented**. Empty backend package folders contain only `__init__.py` markers. See [docs/project-structure.md](docs/project-structure.md) for the complete planned module layout and responsibilities.
+Preprocessing, feature-extraction, ML training, evaluation, and model-verification scripts are implemented under `backend/app/ml/` (three trained `.joblib` models and two `.joblib` vectorizers are saved locally and ignored by `.gitignore`). FastAPI endpoints, MongoDB integration, and frontend feature pages belong to future milestones and are **not yet implemented**. Empty backend package folders contain only `__init__.py` markers. See [docs/project-structure.md](docs/project-structure.md) for the complete planned module layout and responsibilities.
 
 ## 📚 Technical Documentation
 
@@ -144,9 +144,12 @@ Preprocessing and feature-extraction scripts are implemented under `backend/app/
 - [Database Design](docs/database-design.md) — MongoDB `scamshield_ai` schema (`users`, `analysis_history`), indexes, validation, and user-isolation security.
 - [API Endpoint Design](docs/api-design.md) — All 15 planned `/api/v1` and `/health` endpoints, JWT auth flow, payloads, error format, and upload/pagination rules.
 - [Project Folder Structure](docs/project-structure.md) — Full backend and frontend directory layout and module responsibilities.
-- [Milestone 1–4 Completion Audit](PROJECT_MILESTONE_COMPLETION_AUDIT.md) — Evidence-based audit across all 19 tasks in Milestones 1–4.
+- [Milestone 1–5 Completion Audit](PROJECT_MILESTONE_COMPLETION_AUDIT.md) — Evidence-based audit across all 25 tasks in Milestones 1–5.
 - [Dataset Documentation](backend/datasets/README.md) — Raw dataset details, label mappings, quality observations, and verification script.
 - [Final Preprocessing Report](backend/datasets/processed/final/final_preprocessing_report.md) — Label encoding, group-aware splits, training-only TF-IDF evidence, and regeneration command.
+- [Model Inventory](backend/app/ml/saved_models/model_inventory.json) — Machine-readable inventory of all three finalized models, preprocessing paths, dimensions, and MD5 checksums.
+- [Model Comparison Report](backend/app/ml/saved_models/model_comparison_report.md) — Cross-domain algorithm comparison and selection rationales.
+- [Comprehensive Evaluation Report](backend/app/ml/saved_models/comprehensive_evaluation_report.md) — Full validation/test metrics, confusion matrices, SVG plots, and limitations.
 
 ---
 
@@ -209,7 +212,7 @@ The application will use MongoDB with two primary collections.
 | 2 | System Architecture and Database Design | Completed (4/4) *(Design & package skeleton; app code pending Milestones 6–7)* |
 | 3 | Dataset Collection | Completed (4/4) *(3 original raw datasets collected & verified)* |
 | 4 | Data Cleaning and Preprocessing | Completed (6/6) *(Scripts, reports & metadata pushed; large generated CSV/NPZ/joblib artifacts kept local)* |
-| 5 | ML Model Training and Evaluation | Pending |
+| 5 | ML Model Training and Evaluation | Completed (6/6) *(3 models trained, compared, evaluated & verified; `*.joblib` artifacts kept local)* |
 | 6 | Backend Development | Pending |
 | 7 | Frontend Development | Pending |
 | 8 | Frontend-Backend Integration | Pending |
@@ -295,10 +298,14 @@ http://localhost:5173/
 - **Milestone 2 — System Architecture and Database Design (4/4):** Finalized technical documentation in `docs/` (`architecture.md`, `database-design.md`, `api-design.md`, `project-structure.md`) and created the approved empty backend package skeleton (`__init__.py` markers) and empty frontend feature directories. *(Design only — no app code, APIs, database connections, or trained models yet.)*
 - **Milestone 3 — Dataset Collection (4/4):** Collected, verified, and documented all three original raw datasets in `backend/datasets/` (`CEAS_08.csv`, `SMSSpamCollection`, `PhiUSIIL_Phishing_URL_Dataset.csv`).
 - **Milestone 4 — Data Cleaning and Preprocessing (6/6):** Implemented reproducible cleaning, normalization, static URL feature extraction, unified label encoding, leakage-free `StratifiedGroupKFold` splitting (seed `42`), and training-only TF-IDF vectorization under `backend/app/ml/`. *(Large generated CSV/NPZ/joblib files are kept locally and excluded from GitHub; run `backend\venv\Scripts\python.exe backend\app\ml\prepare_final_datasets.py` to regenerate final splits.)*
+- **Milestone 5 — ML Model Training and Evaluation (6/6):** Trained, compared, evaluated, and verified three independent detection models (held-out test F1-scores shown; `*.joblib` model files remain local and gitignored):
+  - **Email Phishing Detection:** Logistic Regression (`C=5.0`, `liblinear`) — test F1 **`99.80%`** (recall `99.82%`, precision `99.78%`).
+  - **Scam Message Detection:** Multinomial Naive Bayes (`alpha=0.01`) — test F1 **`91.89%`** (recall `85.86%`, precision `98.84%`). *Known limitation:* recall dropped from `98.06%` on validation to `85.86%` on held-out test (`14` FN / `99` spam) due to low smoothing on rare unseen SMS tokens.
+  - **Malicious URL Detection:** Random Forest (`100` trees, `max_depth=20`, `class_weight='balanced'`) — test F1 **`99.40%`** (recall `98.95%`, precision `99.84%`). *Known limitation:* PhiUSIIL legitimate URLs are `100%` bare root-level `https://www.<domain>` homepages, causing false positives on legitimate deep links (e.g., `https://github.com/python/cpython`).
 
 **Currently Planned (Next):**
-- **Milestone 5 (Pending):** Independent ML model training and evaluation (Logistic Regression, Multinomial Naive Bayes, Random Forest).
-- **Milestones 6–8:** FastAPI backend implementation (including MongoDB `scamshield_ai` integration and API endpoints), React frontend development, and integration.
+- **Milestone 6 (Pending):** FastAPI backend implementation, API endpoints, authentication, and MongoDB `scamshield_ai` integration (not yet implemented).
+- **Milestones 7–8 (Pending):** React frontend feature pages and frontend-backend integration (not yet implemented).
 
 ---
 

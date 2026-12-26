@@ -1,0 +1,97 @@
+{
+  "model_name": "message_scam_detection",
+  "selected_candidate": "mnb_alpha_0.01",
+  "algorithm": "MultinomialNB",
+  "params": {
+    "alpha": 0.01,
+    "fit_prior": true
+  },
+  "label_mapping": {
+    "0": "Legitimate / Ham",
+    "1": "Spam / Scam"
+  },
+  "positive_class": 1,
+  "n_features": 9502,
+  "split_sizes": {
+    "train": 3611,
+    "validation": 775,
+    "test": 774,
+    "total": 5160
+  },
+  "training_date_utc": "2026-12-26T04:38:53Z",
+  "random_seed": 42,
+  "validation_metrics": {
+    "accuracy": 0.996129,
+    "precision": 0.990196,
+    "recall": 0.980583,
+    "f1": 0.985366,
+    "roc_auc": 0.99987,
+    "pr_auc": 0.999159,
+    "confusion_matrix": {
+      "tn": 671,
+      "fp": 1,
+      "fn": 2,
+      "tp": 101,
+      "matrix": [
+        [
+          671,
+          1
+        ],
+        [
+          2,
+          101
+        ]
+      ]
+    },
+    "inference_time_ms": 1.06,
+    "ms_per_sample": 0.00136
+  },
+  "test_metrics": {
+    "accuracy": 0.98062,
+    "precision": 0.988372,
+    "recall": 0.858586,
+    "f1": 0.918919,
+    "roc_auc": 0.973438,
+    "pr_auc": 0.94063,
+    "confusion_matrix": {
+      "tn": 674,
+      "fp": 1,
+      "fn": 14,
+      "tp": 85,
+      "matrix": [
+        [
+          674,
+          1
+        ],
+        [
+          14,
+          85
+        ]
+      ]
+    },
+    "inference_time_ms": 0.45,
+    "ms_per_sample": 0.00058
+  },
+  "fit_time_s": 0.015,
+  "model_file": "message_scam_model.joblib",
+  "model_size_bytes": 304855,
+  "vectorizer_file": "backend/datasets/processed/final/message/message_vectorizer.joblib",
+  "vectorizer_md5": "04371053DBFD690280FD9122950D748D",
+  "package_versions": {
+    "python": "3.10.11",
+    "scikit_learn": "1.7.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0"
+  },
+  "project_name": "ScamShield AI",
+  "detection_domain": "message",
+  "model_path": "app/ml/saved_models/message/message_scam_model.joblib",
+  "preprocessing_component": "datasets/processed/final/message/message_vectorizer.joblib",
+  "vocabulary_size": 9502,
+  "known_dataset_limitations": "Validation spam recall (98.06%) dropped to 85.86% on the held-out test split (14 FN / 99 spam, 1 FP / 675 ham). Small alpha=0.01 reacts sharply to unseen rare tokens in short SMS messages. Corpus is English SMS only (WhatsApp/Instagram/Facebook styles may differ).",
+  "verification_status": "VERIFIED_PASS",
+  "model_md5": "6231EE48CB46E4E2889B6788EB761DF8",
+  "preprocessing_md5": "04371053DBFD690280FD9122950D748D"
+}

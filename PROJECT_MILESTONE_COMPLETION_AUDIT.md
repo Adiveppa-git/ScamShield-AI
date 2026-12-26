@@ -1,24 +1,27 @@
-# ScamShield AI — Milestone 1 to Milestone 4 Completion Audit
+# ScamShield AI — Milestone 1 to Milestone 5 Completion Audit
 
 **Project Root:** `C:\Users\ADIVEPPA D MAMADAPUR\Downloads\ScamShield-AI`  
 **GitHub Repository:** `https://github.com/Adiveppa-git/ScamShield-AI`  
-**Audit Date:** 2026-12-25  
-**Audit Mode:** Strictly read-only inspection (only this requested audit file was created; zero source files, datasets, configs, documentation, or `.gitignore` rules were modified; nothing committed or pushed; Milestone 5 was not started).
+**Audit Date:** 2026-12-26  
+**Status:** Evidence-based audit covering all **25 tasks** across Milestones 1–5 (Milestones 1–4 committed through `a9b8288`; Milestone 5 scripts, metadata, reports, and SVG plots staged for local commit).
 
 ---
 
 ## 1. Executive Summary
 
-- **Total milestones audited:** `4` (Milestones 1, 2, 3, and 4)
-- **Total tasks audited:** `19` (`5 + 4 + 4 + 6`)
-- **Completed tasks:** **`19`**
+- **Total milestones audited:** `5` (Milestones 1, 2, 3, 4, and 5)
+- **Total tasks audited:** `25` (`5 + 4 + 4 + 6 + 6`)
+- **Completed tasks:** **`25`**
 - **Partially completed tasks:** **`0`**
 - **Pending / not completed tasks:** **`0`**
 - **Not verified tasks:** **`0`**
-- **Overall task completion percentage:** **`100.0%` (`19 / 19`)**
+- **Overall task completion percentage:** **`100.0%` (`25 / 25`)**
 
-> **Important Distinction — Task Completion vs. Expected Runtime Result:**  
-> All **19** defined tasks across Milestones 1–4 are verified `COMPLETED`. However, **Milestone 1's expected result** (*"both frontend and backend can run"*) is **partially met** because `backend/app/main.py` and `GET /health` are intentionally deferred to **Milestone 6 (Backend Development)**. The frontend builds, lints, and serves HTTP `200` live at `http://localhost:5173/`. Additionally, **Milestone 4's scripts and outputs are currently local (untracked)** and must **not** be pushed directly to GitHub because two intermediate email CSVs exceed GitHub's `100 MB` hard limit.
+> **Important Distinction — Task Completion vs. Application Implementation:**  
+> All **25** defined tasks across Milestones 1–5 are verified `COMPLETED`. However:
+> - **Milestone 1's expected runtime result** (*"both frontend and backend can run"*) is **partially met** because `backend/app/main.py` and `GET /health` are intentionally deferred to **Milestone 6 (Backend Development)**. The frontend builds, lints, and serves HTTP `200` cleanly.
+> - **Milestone 2** delivers complete technical design & empty package scaffolding only — FastAPI endpoints, MongoDB `scamshield_ai` collections, and React feature pages are **not yet implemented** (Milestones 6–7).
+> - **Generated data & model binaries** (`*.joblib`, processed CSV/NPZ datasets, and the two `>100 MB` email CSVs blocked via `.git/info/exclude`) remain local and are **not** committed to standard Git.
 
 ---
 
@@ -32,7 +35,7 @@
 | **1.2** | Create frontend and backend folders | **COMPLETED** | `frontend/` React+Vite scaffold with Tailwind v4; `backend/app/` package skeleton (`16` subdirs, `8` empty `__init__.py` markers matching `docs/project-structure.md`), `backend/datasets/`, `backend/requirements.txt` | None for folder structure *(note: `backend/app/main.py` is planned for Milestone 6)* |
 | **1.3** | Set up Python virtual environment | **COMPLETED** | `backend/venv/Scripts/python.exe` exists; `Python 3.10.11`; `sys.executable` resolves inside `backend\venv`; `pip check`: `No broken requirements found.` | None |
 | **1.4** | Install Python and React dependencies | **COMPLETED** | Python: all `15` checked packages import OK (`fastapi`, `uvicorn`, `pymongo`, `pydantic_settings`, `jwt`, `pwdlib`, `argon2`, `multipart`, `email_validator`, `sklearn`, `pandas`, `numpy`, `joblib`, `cryptography`, `scipy`). Frontend: `npm ls --depth=0` clean; `oxlint` `0` warnings/`0` errors; `vite build` `exit 0` (`256ms`); live Vite dev server HTTP `200` at `http://localhost:5173/` | Planned `Recharts` not yet installed (Milestone 7); backend runnable app deferred to Milestone 6 |
-| **1.5** | Initialize Git and GitHub repository | **COMPLETED** | Branch `main`; `origin` = `https://github.com/Adiveppa-git/ScamShield-AI.git`; `HEAD`, `origin/main`, and live `git ls-remote origin refs/heads/main` all equal `ecab5229eccc59ba14d18a03f330ffccb84165f6`; `.gitignore` verified for `venv`, `node_modules`, `dist`, `.env`, `*.joblib`, `__pycache__/` | None *(raw CSV >50 MB GitHub warning noted in Section 5)* |
+| **1.5** | Initialize Git and GitHub repository | **COMPLETED** | Branch `main`; `origin` = `https://github.com/Adiveppa-git/ScamShield-AI.git`; `HEAD`, `origin/main`, and live `git ls-remote origin refs/heads/main` matched at `a9b8288369a470286b3cc3a66704a79fcaa4ee2d` prior to Milestone 5 commit; `.gitignore` & `.git/info/exclude` verified | None *(raw CSV >50 MB GitHub warning noted in Section 5)* |
 
 ### Milestone 2 — System Architecture and Database Design (4 / 4 `COMPLETED`)
 
@@ -61,7 +64,28 @@
 | **4.3** | Clean URL dataset | **COMPLETED** | `backend/app/ml/url_detection/preprocess.py`, `processed/url/urls_cleaned.csv` (`235,795 × 18`), `urls_dedup_candidate.csv` (`235,370 × 18`), `url_cleaning_report.md`; all `56` original cols accounted for; `493` `IsHTTPS` mismatches fixed via `urlsplit()`; zero network calls | None |
 | **4.4** | Remove duplicates, missing values and invalid records | **COMPLETED** | `processed/quality/data_quality_report.md`, `email_dedup_candidate.csv` (`38,964`), `messages_dedup_candidate.csv` (`5,160`), `urls_dedup_candidate.csv` (`235,370`); `0` label conflicts; `100%` traceability; `0` missing required fields | None |
 | **4.5** | Normalize text and prepare URL features | **COMPLETED** | `app/ml/common/text_preprocessing.py`, `email_detection/normalize.py`, `message_detection/normalize.py`, `url_detection/feature_extraction.py`, `6` normalized/validated CSVs, `normalization_report.md`; NFC + idempotence verified; un-fitted TF-IDF factories; `0` URL feature mismatches across `471,165` rows | None |
-| **4.6** | Encode labels, split datasets and save processed data | **COMPLETED** | `app/ml/prepare_final_datasets.py`, `processed/final/dataset_metadata.json`, `final_preprocessing_report.md`, all `final/{email,message,url}/` CSVs, `.npz` matrices, `.joblib` vectorizers, `url_feature_columns.json` (`38/38` expected M4 files present); seed `42`, `StratifiedGroupKFold(20)`, zero group overlap, training-only TF-IDF verified | None *(Milestone 4 files are local/untracked due to GitHub size limits)* |
+| **4.6** | Encode labels, split datasets and save processed data | **COMPLETED** | `app/ml/prepare_final_datasets.py`, `processed/final/dataset_metadata.json`, `final_preprocessing_report.md`, `url_feature_columns.json` (tracked in `1987160`); all `final/{email,message,url}/` CSVs, `.npz` matrices & `.joblib` vectorizers local; seed `42`, `StratifiedGroupKFold(20)`, zero group overlap, training-only TF-IDF verified | None *(generated CSV/NPZ/joblib files kept local)* |
+
+### Milestone 5 — Machine Learning Model Development (6 / 6 `COMPLETED`)
+
+| Task | Description | Status | Files Inspected / Evidence | Missing Requirements |
+|---|---|---|---|---|
+| **5.1** | Build email phishing detection model | **COMPLETED** | `backend/app/ml/email_detection/train.py`, `saved_models/email/{email_phishing_model.joblib, email_model_metadata.json, email_model_evaluation.json, email_model_evaluation_report.md}`; `11` sequential runs (`LogReg`, `MNB`, `RF`); selected **`logreg_C5.0_cw_none`** (`LogisticRegression`, `C=5.0`, `liblinear`), test F1 **`0.9980`** | None *(binary `.joblib` gitignored locally)* |
+| **5.2** | Build scam message detection model | **COMPLETED** | `backend/app/ml/message_detection/train.py`, `saved_models/message/{message_scam_model.joblib, message_model_metadata.json, message_model_evaluation.json, message_model_evaluation_report.md}`; `11` sequential runs (`LogReg`, `MNB`, `RF`); selected **`mnb_alpha_0.01`** (`MultinomialNB`, `alpha=0.01`), test F1 **`0.9189`** | None *(binary `.joblib` gitignored locally)* |
+| **5.3** | Build malicious URL detection model | **COMPLETED** | `backend/app/ml/url_detection/train.py`, `saved_models/url/{url_phishing_model.joblib, url_model_metadata.json, url_model_evaluation.json, url_model_evaluation_report.md}`; `8` runs (`LogReg+StandardScaler`, `RF`, `HistGradientBoostingClassifier`) + `3` bias ablations; selected **`rf_est100_depth20_bal_njobs1`** (`RandomForestClassifier`), test F1 **`0.9940`** | None *(binary `.joblib` gitignored locally)* |
+| **5.4** | Train and compare suitable ML algorithms | **COMPLETED** | `backend/app/ml/model_comparison.py`, `saved_models/model_comparison.{json,md}`; cross-domain validation & test metrics separated, selection rationales documented | None |
+| **5.5** | Evaluate models using classification metrics | **COMPLETED** | `saved_models/comprehensive_evaluation.{json,md}`, **`9` SVG evaluation plots** in `saved_models/evaluation_plots/` (`3` confusion matrices, `3` ROC curves, `3` PR curves); exact reproduction verified on held-out test splits | None |
+| **5.6** | Save trained models and preprocessing components | **COMPLETED** | `saved_models/model_inventory.json`, standardized metadata JSONs, and `backend/app/ml/verify_saved_models.py` — executed cleanly (`VERIFY_MODELS_EXIT=0`, MD5s & deterministic predictions `PASS` for all 3 channels) | None *(push deferred until user approval)* |
+
+### Milestone 5 Selected Model Results (Held-Out Test Splits)
+
+| Channel | Selected Algorithm | Artifact Size | Features | Test Acc | Test Prec | Test Rec | Test F1 | ROC-AUC | PR-AUC | TN / FP / FN / TP |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Email** | `LogisticRegression` (`C=5.0`) | `157.1 KB` | `20,000` | `0.9978` | `0.9978` | `0.9982` | **`0.9980`** | `0.999957` | `0.999966` | `2,592 / 7 / 6 / 3,242` |
+| **Message** | `MultinomialNB` (`alpha=0.01`) | `297.7 KB` | `9,502` | `0.9806` | `0.9884` | `0.8586` | **`0.9189`** | `0.973438` | `0.940630` | `674 / 1 / 14 / 85` |
+| **URL** | `RandomForestClassifier` (`100`, depth `20`) | `4.47 MB` | `16` | `0.9948` | `0.9984` | `0.9895` | **`0.9940`** | `0.997688` | `0.998134` | `20,171 / 24 / 158 / 14,954` |
+
+*(Validation metrics used solely for selection: Email F1 `0.9965` / Rec `0.9963` · Message F1 `0.9854` / Rec `0.9806` · URL F1 `0.9945` / Rec `0.9899`.)*
 
 ---
 
@@ -77,7 +101,8 @@
 | **Frontend dev server startup** | **PASS** | Existing project Vite dev server confirmed running at `http://localhost:5173/` (PID `24400`), returning HTTP **`200`** with `id="root"` (`615` B). Temp probe server exited cleanly; zero extra servers left running. |
 | **Backend startup** | **NOT IMPLEMENTED** | `backend/app/main.py` does not exist yet (scheduled for Milestone 6). |
 | **Health endpoint (`GET /health`)** | **NOT IMPLEMENTED** | Designed in `docs/api-design.md`, not yet coded (Milestone 6). |
-| **Git & GitHub connection** | **PASS** | Branch `main` synced with `origin/main` and live `git ls-remote origin refs/heads/main` at `ecab522`. Tracked files clean; Milestone 4 scripts/outputs are currently untracked locally. |
+| **Git & GitHub connection** | **PASS** | Branch `main` synced with `origin/main` at `a9b8288` prior to Milestone 5 local commit. Generated datasets and `*.joblib` models/vectorizers remain local. |
+| **Saved ML models & verification** | **PASS** | `backend/app/ml/verify_saved_models.py` exited `0`: Email (`20,000`), Message (`9,502`), and URL (`16`) all loaded, MD5-verified, deterministic, and valid probability outputs. |
 
 ---
 
@@ -116,30 +141,30 @@
    - *Recommendation:* Keep large generated CSVs/NPZs local (update `.gitignore` only when approved) and commit only the reproducible Python scripts, JSON metadata, and Markdown reports.
 2. **Backend Runtime Not Yet Built (Expected Until Milestone 6):** No `backend/app/main.py` or `/health` endpoint exists yet.
 
-### Minor Improvements / Milestone 5 Considerations
-3. **URL `100%`-HTTPS legitimate bias:** Run Milestone 5 ablation tests with and without `is_https`/`is_http`.
-4. **SMS class imbalance (`12.44%` spam in final splits):** Evaluate precision, recall, F1, confusion matrix, and class weighting rather than accuracy alone.
-5. **Email `body`-only repeats (`604` rows) & `receiver` missingness skew (`459` legit vs `3` phish):** Already mitigated by excluding `receiver`; monitor body-only repeats during Milestone 5 error analysis.
+### Known Dataset & Model Limitations (Important Before Production)
+3. **URL `100%`-HTTPS root-homepage bias (PhiUSIIL):** `100.00%` of legitimate training URLs follow `https://www.<domain>` (`is_https=1`, `path_length=0`, `num_query_params=0`). Verified false positive: `https://github.com/python/cpython` → predicted `1` (Phishing) `[0.0, 1.0]`. Supplement with diverse benign deep-link URLs before production use.
+4. **Message recall gap (`98.06%` Val → `85.86%` Test):** `mnb_alpha_0.01` caught `85/99` spam messages on held-out test (`14` FN, `1` FP). Low smoothing (`alpha=0.01`) is sensitive to rare unseen tokens in short English SMS; WhatsApp/Instagram/Facebook scam styles differ.
+5. **Email corpus age & repeated bodies (`CEAS_08`):** Dates from 2008; `604` rows share identical body text with distinct subjects. `receiver` missingness skew (`459` legit vs `3` phish) was excluded from modeling.
 6. **`verify_datasets.py` SMS quoting:** Still uses default pandas quoting (`5,572` rows) instead of `quoting=csv.QUOTE_NONE` (`5,574` rows).
-7. **URL `StandardScaler`:** Not fitted yet; fit only on `final/url/train.csv` inside a Milestone 5 training `Pipeline` for linear models.
-8. **Planned frontend dependency `Recharts`:** Not yet installed (Milestone 7); `frontend/index.html` still has `<title>frontend</title>`.
-9. **Minor deprecation warning:** `argon2.__version__` emits a deprecation warning on Python import check.
-10. **Documentation update:** Root `README.md` roadmap still shows Milestone 4 as `Pending` (update when committing Milestone 4 code/reports).
+7. **Planned frontend dependency `Recharts`:** Not yet installed (Milestone 7); `frontend/index.html` still has `<title>frontend</title>`.
+8. **Minor deprecation warning:** `argon2.__version__` emits a deprecation warning on Python import check.
+9. **Local binary artifacts (`*.joblib`):** Ignored by `.gitignore`; deploy via artifact storage or deterministic local regeneration.
 
 ---
 
 ## 6. Final Decision
 
 1. **Are all five Milestone 1 tasks completed?** **Yes — 5/5 `COMPLETED`.** *(Note: Milestone 1's expected runtime result for the backend waits on Milestone 6.)*
-2. **Are all four Milestone 2 tasks completed?** **Yes — 4/4 `COMPLETED`.**
+2. **Are all four Milestone 2 tasks completed?** **Yes — 4/4 `COMPLETED`.** *(Design & empty skeleton only.)*
 3. **Are all four Milestone 3 tasks completed?** **Yes — 4/4 `COMPLETED`.**
 4. **Are all six Milestone 4 tasks completed?** **Yes — 6/6 `COMPLETED`.**
-5. **Can all four milestones officially be marked COMPLETE?** **Yes for task completion (19/19 = 100.0%)**, with two explicit footnotes:
-   - Backend FastAPI startup / `GET /health` is deferred to **Milestone 6**.
-   - Milestone 4's Python scripts and reports are still **untracked locally** (not yet committed/pushed; keep >50–100 MB generated CSVs out of standard Git).
-6. **What exact tasks, if any, remain?**
-   - **Zero** incomplete tasks remain inside Milestones 1–4.
-   - **Optional housekeeping before starting Milestone 5:** Approve committing the Milestone 4 scripts/metadata/reports (without pushing the 178 MB CSVs) and updating `README.md` to mark Milestone 4 complete.
-   - **Next milestone (not started):** **Milestone 5 — ML Model Training and Evaluation.**
+5. **Are all six Milestone 5 tasks completed?** **Yes — 6/6 `COMPLETED`.** All 3 models, comparisons, evaluations, 9 SVG plots, standardized metadata, `model_inventory.json`, and `verify_saved_models.py` are verified.
+6. **Can all five milestones officially be marked COMPLETE?** **Yes for task completion (25/25 = 100.0%)**, with explicit scope caveats:
+   - FastAPI backend implementation, `GET /health`, all 14 `/api/v1/*` endpoints, and MongoDB `scamshield_ai` integration belong to **Milestone 6**.
+   - React frontend feature pages, routing, and API integration belong to **Milestones 7–8**.
+   - Binary `*.joblib` model/vectorizer artifacts and large generated CSV/NPZ datasets remain local (not pushed to standard Git).
+7. **What exact tasks remain?**
+   - **Zero** incomplete tasks remain inside Milestones 1–5.
+   - **Next milestone (not started):** **Milestone 6 — Backend Development.**
 
-*Audit complete. Stopping here — Milestone 5 has NOT been started.*
+*Audit updated for Milestones 1–5. Milestone 6 has NOT been started.*
