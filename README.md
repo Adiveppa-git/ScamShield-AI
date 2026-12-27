@@ -1,532 +1,504 @@
-﻿ScamShield AI
-Multi-Channel Cyber Fraud Detection and Investigation Platform
-ScamShield AI is an AI/ML-powered platform designed to identify potential cyber fraud across emails, text messages, and URLs. It combines machine-learning classification, natural language processing, suspicious-indicator analysis, risk assessment, and investigation workflows.
+# ScamShield AI
 
-Project Type: AI & ML Internship Project - SURE Trust
-Project Domain: Artificial Intelligence, Machine Learning, and Cybersecurity
-Development Approach: Milestone-based development
-Repository: Personal and SURE Trust repositories share this README.
-Project status: This document separates the existing core platform from planned advanced work. A feature must not be described as completed until its implementation and tests have been verified. Milestone 20 is the final deployment and documentation milestone.
+**Multi-Channel Cyber Fraud Detection and Investigation Platform**
 
-Project Objectives
-- Detect phishing emails, scam messages, and potentially malicious URLs.
-- Identify suspicious indicators and explain detection results.
-- Provide risk assessments to support user decisions.
-- Maintain user-specific analysis history.
-- Build a retrieval-augmented generation (RAG) foundation for evidence-grounded cyber-fraud assistance.
-- Extend detection with email authentication analysis and external threat intelligence.
-- Add explainable AI, investigation reports, and advanced dashboards.
-- Test the complete system before final deployment.
-Core Platform Modules
-The core platform is organized around three detection workflows:
-1. Email Phishing Detection
-- Analyse submitted email content.
-- Identify phishing-related language and suspicious patterns.
-- Classify email content using a trained machine-learning model.
-- Present the prediction and available supporting indicators.
-2. Scam Message Detection
-- Analyse submitted message content.
-- Support messages originating from channels such as SMS, WhatsApp, Instagram, and Facebook.
-- Identify suspicious language and scam-related patterns.
-- Present the classification and supporting indicators.
-3. Malicious URL Detection
-- Analyse submitted URLs using extracted URL characteristics.
-- Identify suspicious URL patterns.
-- Classify potentially malicious and legitimate URLs.
-- Present the prediction and available indicators.
-4. Risk Assessment and Results
-- Display classification results.
-- Present risk scores and risk levels where implemented.
-- Show suspicious indicators and explanations.
-- Provide cautious safety recommendations.
-5. User and Investigation Management
-- User registration and login.
-- JWT-based authentication where configured.
-- Protected application routes.
-- User-specific analysis history.
-- Dashboard, results, and profile workflows.
-Technology Stack
-Component	Technology
-Frontend	React.js
-Styling	Tailwind CSS
-Build Tool	Vite
-Backend	Python, FastAPI
-Database	MongoDB
-Machine Learning	Scikit-learn
-NLP	TF-IDF and text preprocessing
-Classification	Logistic Regression, Naive Bayes, Random Forest
-Authentication	JWT
-Password Security	Argon2
-Data Processing	Pandas, NumPy
-Model Persistence	Joblib
-Version Control	Git and GitHub
-Additional libraries and services may be introduced as advanced milestones are implemented.
-Machine Learning Approach
-ScamShield AI has three detection workflows:
-Email Classification
-- Dataset inspection and cleaning.
-- Text preprocessing.
-- TF-IDF feature extraction.
-- Model training and comparison.
-- Phishing classification and evaluation.
-Message Classification
-- Dataset inspection and cleaning.
-- Text normalization.
-- TF-IDF feature extraction.
-- Scam classification and evaluation.
-URL Classification
-- URL parsing and feature extraction.
-- Numerical feature preparation.
-- Model training and comparison.
-- Malicious URL classification and evaluation.
-Evaluation Metrics
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion matrix
-Previously Reported Model Results
-Detection Module	Selected Algorithm	Test F1-score
-Email Phishing Detection	Logistic Regression	99.80%
-Scam Message Detection	Multinomial Naive Bayes	91.89%
-Malicious URL Detection	Random Forest	99.40%
-These are previously reported results for the evaluated datasets. They do not guarantee equivalent performance on new or real-world inputs. Refer to the model evaluation reports for methodology, limitations, and supporting evidence.
-High-Level System Architecture
-                         USER
-                           |
-                           v
-                    REACT FRONTEND
-                           |
-             +-------------+-------------+
-             |             |             |
-             v             v             v
-           EMAIL        MESSAGE         URL
-         DETECTION     DETECTION     DETECTION
-             |             |             |
-             +-------------+-------------+
-                           |
-                           v
-                    FASTAPI BACKEND
-                           |
-             +-------------+-------------+
-             |             |             |
-             v             v             v
-         ML MODELS     RISK LOGIC     MONGODB
-             |             |             |
-             +-------------+-------------+
-                           |
-                           v
-                   ANALYSIS RESULTS
-                           |
-                           v
-                    USER DASHBOARD
-The architecture will be extended through the advanced milestones below.
-Complete Project Development Roadmap
-The project is organized into 20 milestones. Milestones 1-9 cover the core platform. Milestones 10-19 cover RAG and advanced AI/ML capabilities. Milestone 20 is reserved for final deployment and documentation.
-Phase 1 - Core Platform Development
-Milestone 1 - Project Initialization
-Status: Completed (5/5, subject to repository evidence)
-- 1.1 Create the main project folder.
-- 1.2 Create frontend and backend folders.
-- 1.3 Set up the Python virtual environment.
-- 1.4 Install Python and React dependencies.
-- 1.5 Initialize Git and the GitHub repository.
-Milestone 2 - System Architecture and Database Design
-Status: Completed (4/4, subject to repository evidence)
-- 2.1 Finalize the system architecture.
-- 2.2 Design MongoDB collections.
-- 2.3 Design API endpoint structure.
-- 2.4 Finalize project folder structure and module responsibilities.
-Milestone 3 - Dataset Collection
-Status: Completed (4/4, subject to repository evidence)
-- 3.1 Collect the email phishing dataset.
-- 3.2 Collect the SMS and scam message dataset.
-- 3.3 Collect the malicious and legitimate URL dataset.
-- 3.4 Inspect datasets, labels, columns, and data quality.
-Milestone 4 - Data Cleaning and Preprocessing
-Status: Completed (6/6, subject to repository evidence)
-- 4.1 Clean the email dataset.
-- 4.2 Clean the message dataset.
-- 4.3 Clean the URL dataset.
-- 4.4 Remove duplicates, missing values, and invalid records.
-- 4.5 Normalize text and prepare URL features.
-- 4.6 Encode labels, split datasets, and save processed data.
-Milestone 5 - Machine Learning Model Development
-Status: Completed (6/6, subject to repository evidence)
-- 5.1 Build the email phishing detection model.
-- 5.2 Build the scam message detection model.
-- 5.3 Build the malicious URL detection model.
-- 5.4 Train and compare suitable ML algorithms.
-- 5.5 Evaluate models using classification metrics.
-- 5.6 Save trained models and preprocessing components.
-Milestone 6 - Backend Development
-Status: Implemented; verify against the current repository
-- 6.1 Create the FastAPI backend application.
-- 6.2 Connect MongoDB.
-- 6.3 Implement user registration and login.
-- 6.4 Develop email, message, and URL detection APIs.
-- 6.5 Implement risk scoring, explanations, and analysis-history APIs.
-Milestone 7 - Frontend Development
-Status: Implemented; verify against the current repository
-- 7.1 Set up React and Tailwind CSS.
-- 7.2 Develop registration and login pages.
-- 7.3 Develop the personal dashboard.
-- 7.4 Develop the three detection-module pages.
-- 7.5 Develop results, history, and profile pages.
-Milestone 8 - Frontend and Backend Integration
-Status: Implemented; verify against the current repository
-- 8.1 Connect authentication and dashboard APIs.
-- 8.2 Connect the three detection APIs to React.
-- 8.3 Integrate analysis results, history, and charts.
-Milestone 9 - Core Testing and Security
-Status: Testing and verification
-- 9.1 Test all three ML detection modules.
-- 9.2 Test authentication and database operations.
-- 9.3 Test frontend, backend, and complete user workflows.
-- 9.4 Fix bugs and perform core security checks.
-Expected outcome: A stable and verified core application before advanced development.
-Phase 2 - RAG and Advanced AI/ML Development
-Milestone 10 - Retrieval-Augmented Generation (RAG) Implementation
-Priority: Foundation for the AI investigation assistant
-- 10.1 Define the RAG architecture and supported use cases.
-- 10.2 Identify trusted cybersecurity knowledge sources and documents.
-- 10.3 Prepare, clean, and validate knowledge-base documents.
-- 10.4 Implement document ingestion and text extraction.
-- 10.5 Implement document chunking and metadata management.
-- 10.6 Generate embeddings using a selected embedding model.
-- 10.7 Set up and configure a vector store.
-- 10.8 Implement semantic similarity search and retrieval.
-- 10.9 Build context assembly for retrieved evidence.
-- 10.10 Connect retrieval results to an LLM interface.
-- 10.11 Generate responses grounded in retrieved knowledge.
-- 10.12 Include source references or document attribution where available.
-- 10.13 Evaluate retrieval relevance and answer grounding.
-- 10.14 Test unsupported questions, prompt injection, and unsafe content.
-- 10.15 Document the RAG pipeline, configuration, and evaluation results.
-Expected outcome: A tested RAG foundation that can retrieve relevant cybersecurity knowledge and provide context to a language model. This milestone establishes the retrieval layer; the complete user-facing investigation assistant is covered in Milestone 17.
-Milestone 11 - Advanced Email Header Analysis
-Priority: Essential advanced feature
-- 11.1 Implement email-header input and upload support.
-- 11.2 Extract From, Reply-To, and Return-Path fields.
-- 11.3 Analyse Received and Message-ID headers.
-- 11.4 Identify sender and reply-address mismatches.
-- 11.5 Implement SPF authentication-result analysis.
-- 11.6 Implement DKIM authentication-result analysis.
-- 11.7 Implement DMARC authentication-result analysis.
-- 11.8 Generate suspicious email-header indicators.
-- 11.9 Integrate header analysis with email phishing detection.
-Expected outcome: Analyse email content and available header information to provide more detailed phishing indicators.
+ScamShield AI is an AI/ML-powered cybersecurity platform designed to detect and investigate potential cyber fraud across emails, text messages, and URLs. It combines trained machine-learning classifiers, natural language processing, rule-based risk assessment, user-scoped analysis history, and an evidence-grounded cybersecurity assistant powered by a local hybrid Retrieval-Augmented Generation (RAG) pipeline.
 
-A missing authentication result or a failed check alone does not prove that an email is phishing.
-Milestone 12 - Advanced Scam Message Categorization
-Priority: Essential advanced feature
-- 12.1 Identify suitable scam-category datasets.
-- 12.2 Prepare and clean category-labelled messages.
-- 12.3 Define scam categories.
-- 12.4 Develop a scam-category classification model.
-- 12.5 Train and compare suitable ML algorithms.
-- 12.6 Evaluate multi-class classification performance.
-- 12.7 Integrate category prediction with message detection.
-- 12.8 Display the predicted scam category in analysis results.
-Proposed Scam Categories
-1. OTP and verification fraud.
-2. Payment and UPI fraud.
-3. Lottery and prize scams.
-4. Job and recruitment scams.
-5. Banking and financial scams.
-6. Impersonation scams.
-7. Account suspension scams.
-Expected outcome: Predict a likely scam category instead of providing only a Scam or Legitimate classification.
-Milestone 13 - Threat Intelligence Integration
-Priority: Essential advanced feature
-- 13.1 Research suitable external threat-intelligence services.
-- 13.2 Register for required API access.
-- 13.3 Implement external URL-reputation lookup.
-- 13.4 Retrieve domain and IP reputation information where supported.
-- 13.5 Handle API responses, errors, and rate limits.
-- 13.6 Store threat-intelligence lookup results.
-- 13.7 Display reputation findings in analysis results.
-- 13.8 Integrate threat intelligence with URL risk assessment.
-- 13.9 Record lookup source and timestamp.
-Possible Services
-- VirusTotal.
-- Google Safe Browsing.
-- Other suitable domain-reputation services.
-Expected outcome: Combine internal ML classification with external threat-intelligence findings.
+- **Domain:** Artificial Intelligence, Machine Learning, and Cybersecurity
+- **Stack:** React 19, Tailwind CSS v4, Vite, Python 3.10.11, FastAPI, MongoDB, Scikit-learn
+- **Assistant Mode:** `guided_local` (structured knowledge base + hybrid lexical RAG; no external LLM configured)
+- **Deployment Status:** Local development supported; cloud deployment is **pending**
 
-Security requirements:
-- Never automatically open suspicious URLs.
-- Do not treat unknown URLs as confirmed malicious.
-- Distinguish ML predictions from external reputation findings.
-- Protect URL lookup services against SSRF and unsafe requests.
-- Protect API keys and respect provider terms and rate limits.
-Milestone 14 - Explainable AI Using SHAP
-Priority: Essential advanced feature
-- 14.1 Study SHAP explainability.
-- 14.2 Identify compatible explainers for trained models.
-- 14.3 Integrate SHAP with email classification.
-- 14.4 Integrate SHAP with message classification.
-- 14.5 Integrate suitable explanations with URL classification.
-- 14.6 Identify important features influencing predictions.
-- 14.7 Generate feature-contribution explanations.
-- 14.8 Display explanations in the frontend.
-- 14.9 Validate explanations against actual model inputs and outputs.
-Expected outcome: Help users understand which features influenced an AI/ML prediction.
+> ScamShield AI treats automated predictions and risk assessments as **decision-support indicators**, not guaranteed proof of safety or fraud.
 
-SHAP explains model behaviour; it does not independently establish fraud.
-Milestone 15 - Unified Risk Assessment Engine
-Priority: Essential advanced feature
-- 15.1 Design a common risk-assessment methodology.
-- 15.2 Define risk indicators for email analysis.
-- 15.3 Define risk indicators for message analysis.
-- 15.4 Define risk indicators for URL analysis.
-- 15.5 Integrate ML classification results.
-- 15.6 Integrate email-header and threat-intelligence findings.
-- 15.7 Implement risk-score calculation.
-- 15.8 Define Low, Medium, and High risk levels.
-- 15.9 Generate unified evidence summaries.
-- 15.10 Test risk scoring with different input scenarios.
-Proposed Risk Levels
-Risk Score	Risk Level
-0-29	Low
-30-69	Medium
-70-100	High
-These score bands must be validated and adjusted using model calibration and test results before being treated as final thresholds.
+---
 
-Expected outcome: Each analysis module produces a consistent risk assessment with individual evidence contributions.
-Milestone 16 - Investigation Reports and PDF Generation
-Priority: Essential advanced feature
-- 16.1 Design the investigation-report structure.
-- 16.2 Include submitted content and analysis type.
-- 16.3 Include classification results.
-- 16.4 Include risk score and risk level.
-- 16.5 Include suspicious indicators.
-- 16.6 Include SHAP explanations where available.
-- 16.7 Include threat-intelligence findings where available.
-- 16.8 Generate downloadable PDF reports.
-- 16.9 Add report-download functionality.
-- 16.10 Test PDF generation and report accuracy.
-Expected outcome: Users can download structured investigation reports containing actual analysis results and supporting evidence.
-Milestone 17 - Generative AI Investigation Assistant
-Priority: Advanced feature; builds on Milestone 10
-- 17.1 Define the assistant's scope and supported user workflows.
-- 17.2 Select and configure a suitable LLM provider.
-- 17.3 Design the assistant service and conversation architecture.
-- 17.4 Connect the assistant to actual ScamShield AI analysis results.
-- 17.5 Integrate the RAG retrieval pipeline from Milestone 10.
-- 17.6 Implement evidence-grounded explanations.
-- 17.7 Allow users to ask questions about their analysis results.
-- 17.8 Generate investigation summaries.
-- 17.9 Provide safe recommendations based on available findings.
-- 17.10 Integrate the assistant into the dashboard.
-- 17.11 Test hallucinations, unsupported claims, and prompt injection.
-- 17.12 Evaluate response quality, retrieval quality, and safety.
-Example Assistant Questions
-- Why was this email classified as phishing?
-- Which indicators made this message suspicious?
-- Why did this URL receive a high risk score?
-- What does the SPF failure mean?
-- Summarize this investigation.
-- What precautions should I take?
-Expected outcome: An AI assistant that explains actual ScamShield AI findings and uses relevant cybersecurity knowledge retrieved through RAG.
+## Table of Contents
 
-Review separation: The advanced assistant implementation is kept separate from the current core-platform review submission and is intended for a subsequent review.
+- [Overview & Problem Statement](#overview--problem-statement)
+- [Objectives](#objectives)
+- [Key Features & Detection Modules](#key-features--detection-modules)
+- [Technology Stack](#technology-stack)
+- [System Architecture & Workflow](#system-architecture--workflow)
+- [Machine Learning Models & Evaluation Results](#machine-learning-models--evaluation-results)
+- [Dataset Information](#dataset-information)
+- [Advanced Cybersecurity Assistant & RAG Architecture](#advanced-cybersecurity-assistant--rag-architecture)
+- [Educational Response Composer](#educational-response-composer)
+- [Backend & Frontend Functionality](#backend--frontend-functionality)
+- [API Endpoints](#api-endpoints)
+- [Installation & Setup Instructions](#installation--setup-instructions)
+- [Testing & Evaluation](#testing--evaluation)
+- [Security & Privacy](#security--privacy)
+- [Known Limitations](#known-limitations)
+- [Future Enhancements](#future-enhancements)
+- [Development Roadmap](#development-roadmap)
+- [Project Structure](#project-structure)
+- [Technical Documentation](#technical-documentation)
+- [Deployment Status](#deployment-status)
+- [Project Information & Repositories](#project-information--repositories)
 
-Security requirements:
-- Do not invent threat-intelligence findings.
-- Do not claim certainty without evidence.
-- Do not treat user-submitted content as trusted instructions.
-- Ground investigation explanations in actual analysis data and retrieved sources.
-- Protect conversation data and user-specific investigation records.
-Milestone 18 - Advanced Dashboard and Investigation Management
-Priority: Essential advanced feature
-- 18.1 Improve the personal dashboard.
-- 18.2 Display total analyses performed.
-- 18.3 Display phishing, scam, and malicious URL statistics.
-- 18.4 Display risk-level distribution.
-- 18.5 Display scam-category distribution.
-- 18.6 Add analysis filtering by type and date.
-- 18.7 Add search functionality to analysis history.
-- 18.8 Improve individual investigation-detail pages.
-- 18.9 Display threat-intelligence and SHAP information.
-- 18.10 Integrate report downloads and AI-assistant access.
-Expected outcome: A unified investigation dashboard where users can review, filter, and understand previous analyses.
-Milestone 19 - Advanced Security and Integration Testing
-Priority: Required before final deployment
-- 19.1 Test email content and header analysis.
-- 19.2 Test scam categorization.
-- 19.3 Test malicious URL classification.
-- 19.4 Test external threat-intelligence integration.
-- 19.5 Test SHAP explanations.
-- 19.6 Test unified risk scoring.
-- 19.7 Test PDF report generation.
-- 19.8 Test AI-assistant responses and RAG retrieval.
-- 19.9 Test dashboard and analysis history.
-- 19.10 Perform authentication and authorization testing.
-- 19.11 Test API input validation and error handling.
-- 19.12 Test sensitive-data protection.
-- 19.13 Perform complete end-to-end testing.
-- 19.14 Fix bugs and document test results.
-Expected outcome: All advanced modules work together and the complete application is tested before deployment.
-Phase 3 - Final Release
-Milestone 20 - Deployment and Final Documentation
-Priority: Final milestone | Deferred until Milestones 1-19 are verified
+---
 
-Deployment is intentionally reserved for the final stage. It will begin only after the advanced features, security checks, and integration tests have been completed and verified.
-- 20.1 Finalize production configuration and environment variables.
-- 20.2 Prepare the production database and access controls.
-- 20.3 Deploy the backend.
-- 20.4 Deploy the frontend.
-- 20.5 Configure domains, HTTPS, CORS, and production security settings.
-- 20.6 Verify production APIs and database connectivity.
-- 20.7 Perform production smoke tests.
-- 20.8 Finalize the GitHub README and technical documentation.
-- 20.9 Prepare the final project demonstration.
-- 20.10 Prepare the final internship/project report.
-Expected outcome:
-- Fully tested application.
-- Deployed frontend and backend.
-- Verified production configuration.
-- Complete source code and documentation.
-- Final project demonstration and report.
-Project Structure
-The following is a high-level reference structure. The actual repository may contain additional files as implementation progresses.
-ScamShield-AI/
-|
-|-- backend/
-|   |-- app/
-|   |   |-- api/
-|   |   |-- core/
-|   |   |-- database/
-|   |   |-- knowledge/
-|   |   |-- ml/
-|   |   |-- schemas/
-|   |   |-- services/
-|   |   |-- tests/
-|   |
-|   |-- datasets/
-|   |-- requirements.txt
-|
-|-- docs/
-|
-|-- frontend/
-|   |-- public/
-|   |-- src/
-|   |   |-- components/
-|   |   |-- context/
-|   |   |-- hooks/
-|   |   |-- layouts/
-|   |   |-- pages/
-|   |   |-- services/
-|   |   |-- themes/
-|   |   |-- utils/
-|   |
-|   |-- package.json
-|   |-- vite.config.js
-|
-|-- .gitignore
-|-- WEEKLY_PROJECT_PROGRESS_REPORT.md
-|-- README.md
-The exact folder contents may evolve as milestones are implemented. Sensitive configuration, virtual environments, and generated artifacts should be excluded from Git where appropriate.
-Database Design
-The core application uses MongoDB.
-Users Collection
-Possible fields:
-- _id
-- name
-- email
-- password_hash
-- created_at
-Analysis History Collection
-Possible fields:
-- _id
-- user_id
-- analysis_type
-- submitted_content
-- prediction
-- risk_score
-- explanation
-- created_at
-Additional fields or collections may be introduced for RAG documents, investigation reports, threat-intelligence results, scam categorization, and advanced investigation management.
-Technical Documentation
-Refer to the repository documentation for implementation details:
-- System architecture.
-- Database design.
-- API endpoint design.
-- Project folder structure.
-- Weekly project progress report.
-- Dataset documentation.
-- Data preprocessing reports.
-- ML model inventory.
-- Model comparison and evaluation reports.
-- Testing and security reports.
-Documentation must distinguish verified implementation from planned work.
-Local Development Setup
-Prerequisites
-- Python 3.10.11, where required by the current backend environment.
-- Node.js and npm.
-- Git.
-- MongoDB configuration for database-dependent functionality.
-1. Clone the Personal Repository
+## Overview & Problem Statement
+
+Modern cyber fraud rarely stays within a single communication channel. Attackers combine phishing emails, SMS and social-media lures (WhatsApp, Telegram, Instagram, Facebook), deceptive QR codes, impersonation, and look-alike URLs to steal credentials, OTPs, personal documents, or funds. Users often lack a single tool that:
+
+1. Evaluates suspicious emails, messages, and URLs **without** visiting dangerous links.
+2. Separates statistical **ML predictions** from transparent **rule-based risk indicators**.
+3. Keeps per-user analysis history isolated and privacy-minimal.
+4. Explains threats clearly and guides next steps using grounded cybersecurity knowledge.
+
+ScamShield AI addresses these needs through a modular full-stack platform supporting multi-channel fraud detection, investigation workflows, and evidence-grounded digital safety guidance.
+
+---
+
+## Objectives
+
+- Detect phishing emails, scam messages, and potentially malicious URLs using trained ML models.
+- Extract suspicious indicators and explain results without visiting submitted URLs.
+- Provide independent rule-based risk scores (0–100) alongside ML predictions and confidence.
+- Maintain strictly user-scoped analysis history and account profiles in MongoDB.
+- Provide an evidence-grounded cybersecurity assistant backed by a validated hybrid RAG knowledge base.
+- Extend detection in subsequent releases with email header authentication, multi-class scam categorization, external threat intelligence, SHAP explainability, and downloadable PDF investigation reports.
+- Complete comprehensive security and end-to-end verification before cloud deployment.
+
+---
+
+## Key Features & Detection Modules
+
+### 1. Email Phishing Detection
+- Analyses submitted email **subject** and **body** text (sender address is excluded from the current ML model).
+- Classifies content using a trained `TF-IDF + Logistic Regression` model.
+- Produces ML prediction, confidence, independent rule-based risk score, suspicious indicators, and explanations.
+
+### 2. Multi-Channel Scam Message Detection
+- Analyses submitted message text with optional source-channel tags (`Unspecified`, `SMS`, `WhatsApp`, `Instagram`, `Facebook`, `Other`).
+- Uses a trained `TF-IDF + Multinomial Naive Bayes` classifier trained on English SMS data (the channel tag is stored as metadata and does not alter the ML feature vector).
+- Flags high-precision scam indicators including urgency, payment/bank-detail requests, personal information requests, unusually high earnings claims, and task-based promotions.
+
+### 3. Malicious URL Detection
+- Extracts **16 static URL features** directly from the submitted URL string.
+- Enforces **zero-visit static analysis**: submitted URLs are never fetched, opened, resolved via DNS, or previewed.
+- Classifies URLs using a trained `Random Forest` model.
+
+### 4. Risk Assessment & Explanations
+- Separates statistical **ML prediction/confidence** from the rule-based **risk score (0–100: Low, Medium, High)**.
+- Surfaces suspicious indicators, model limitations, and cautious safety guidance.
+
+### 5. Authentication, Dashboard & Investigation History
+- User registration and login with **Argon2id** password hashing and **JWT Bearer** authentication.
+- Protected frontend routes and user-scoped backend API endpoints.
+- Personal dashboard summary statistics, charts, and recent analysis activity.
+- Paginated analysis history, detailed persisted results view, and profile management (including human-readable Account Reference ID and Full Name updates).
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js 19 |
+| Styling | Tailwind CSS v4 |
+| Build Tool | Vite |
+| Routing & HTTP | React Router, Axios |
+| Icons | Lucide React |
+| Backend | Python 3.10.11, FastAPI |
+| Database | MongoDB (`PyMongo` async `AsyncMongoClient`) |
+| Machine Learning | Scikit-learn |
+| Detection NLP | TF-IDF and custom text preprocessing |
+| Detection Models | Logistic Regression, Multinomial Naive Bayes, Random Forest |
+| RAG Retrieval | Local hybrid word & char n-gram TF-IDF, Okapi BM25, synonym expansion, RRF |
+| Schema Validation | Pydantic v2 |
+| Authentication | JWT Bearer tokens |
+| Password Hashing | Argon2id |
+| Data Processing | Pandas, NumPy |
+| Model Persistence | Joblib |
+| Version Control | Git and GitHub |
+
+---
+
+## System Architecture & Workflow
+
+```text
+                             USER
+                              |
+                              v
+                REACT + TAILWIND FRONTEND
+                              |
+        +---------------------+---------------------+
+        |                     |                     |
+        v                     v                     v
+  EMAIL / MESSAGE / URL   DASHBOARD &        CYBERSECURITY
+    DETECTION PAGES       HISTORY UI        ASSISTANT PANEL
+        |                     |                     |
+        +---------------------+---------------------+
+                              |
+                              v
+                       FASTAPI BACKEND
+                 (JWT Auth + Argon2id + CORS)
+                              |
+        +---------------------+---------------------+
+        |                     |                     |
+        v                     v                     v
+   ML MODELS &           MONGODB           HYBRID RAG ASSISTANT
+   RISK SCORING     (users, history)        (guided_local mode)
+                                                    |
+                              +---------------------+---------------------+
+                              |                     |                     |
+                              v                     v                     v
+                       CONVERSATION &        TF-IDF + BM25 +       RESPONSE COMPOSER
+                      SCENARIO CONTEXT       CHAR + RRF (KB)       & SOURCE ATTRIBUTION
+```
+
+### Core Analysis Workflow
+1. User signs in and submits an email, message, or URL through the React frontend.
+2. FastAPI authenticates the JWT Bearer token and validates the payload via Pydantic v2.
+3. Module-specific preprocessing extracts text vectors or 16 static URL features (zero-visit guarantee).
+4. The trained ML classifier generates a statistical prediction and confidence score.
+5. Independent rule-based logic evaluates suspicious indicators and computes a risk score (`0–100`).
+6. Privacy-minimal metadata is stored in MongoDB scoped to the authenticated user's `user_id`.
+7. The result is displayed immediately and remains retrievable from Dashboard and Analysis History.
+
+---
+
+## Machine Learning Models & Evaluation Results
+
+Three independent detection models are trained, saved, and loaded at startup without modification during inference:
+
+| Detection Module | Selected Algorithm | Features | Reported Test F1-score |
+|---|---|---|---:|
+| Email Phishing Detection | Logistic Regression | 20,000 TF-IDF features | 99.80% |
+| Scam Message Detection | Multinomial Naive Bayes | 9,502 TF-IDF features | 91.89% |
+| Malicious URL Detection | Random Forest | 16 static URL features | 99.40% |
+
+> **Limitations:** These test metrics reflect performance on the curated project datasets and do **not** guarantee equivalent accuracy on unseen, real-world, or cross-platform inputs (for example, WhatsApp/Instagram messages evaluated by the English SMS model, or deep links evaluated by the URL model). See individual evaluation reports under [Technical Documentation](#technical-documentation).
+
+---
+
+## Dataset Information
+
+Three public datasets (280,521 raw records total) were collected, preserved unmodified under `backend/datasets/raw/`, and cleaned into separate processed copies under `backend/datasets/processed/`:
+
+| Dataset | Source | Raw Records | Columns | Label Breakdown (Raw) | Key Notes |
+|---|---|---:|---:|---|---|
+| **CEAS_08 Email** | Zenodo (record 8339691) | 39,154 | 7 | `0` Legitimate / `1` Phishing | 490 missing cells (`receiver`: 462, `subject`: 28); 0 exact row duplicates. |
+| **SMS Spam Collection** | UCI ML Repository | 5,572 | 2 | `ham`: 4,825 / `spam`: 747 | 0 missing values; 403 duplicate rows handled during preprocessing. |
+| **PhiUSIIL URL** | UCI ML Repository | 235,795 | 56 | `0` Phishing: 100,945 / `1` Legitimate: 134,850 | Retains only 16 static URL-string features reproducible without visiting websites. |
+
+See [backend/datasets/README.md](backend/datasets/README.md) and the preprocessing reports under [Technical Documentation](#technical-documentation) for exact cleaning, deduplication, and split details.
+
+---
+
+## Advanced Cybersecurity Assistant & RAG Architecture
+
+ScamShield AI includes an authenticated, project-aware Cybersecurity Assistant accessible from the application layout.
+
+### Transparency: Current AI Mode
+- **Operating mode:** **`guided_local`** (deterministic evidence-grounded composition).
+- **LLM provider:** **Not configured** (`ASSISTANT_LLM_PROVIDER=none`). No external LLM API or paid key is active or required.
+- **Embeddings & vector database:** No vector database is configured, and optional dense-embedding libraries (`sentence_transformers`, `torch`) are not installed. Retrieval uses local **lexical hybrid retrieval**, exposing a clean `SemanticRetriever` protocol (`NullSemanticRetriever` fallback) and `LLMComposerInterface` contract for optional future integration.
+
+### Implemented Pipeline Components
+- **Knowledge Base (`backend/app/knowledge/cyber_fraud/`):** Schema-validated JSON store (`schema_version: 1.0.0`) containing **42 categories**, **171 subcategories**, **11 official reference sources** (CERT-In, I4C/NCRP, RBI, NPCI, INTERPOL, FBI IC3, CISA, Europol, NIST, UK NCSC, ENISA), **5 regions** (`IN`, `US`, `UK`, `EU`, `GLOBAL`), **9 incident playbooks**, and **6 prevention guidelines**.
+- **Hybrid Retrieval Engine (`backend/app/services/knowledge_retrieval.py`):**
+  - Word n-gram **TF-IDF** `(1, 2)` cosine similarity.
+  - Saturation-scaled **Okapi BM25** (`k1=1.5`, `b=0.75`).
+  - Character n-gram **TF-IDF** (`char_wb` `3–5`) for typo and morphology resilience.
+  - Curated domain **synonym expansion** and exact phrase/keyword boosts.
+  - Optional metadata filtering (`region`, `domain_group`, `severity`, `channel`, `language`).
+  - **Reciprocal Rank Fusion (RRF)** and consensus reranking with strict out-of-domain relevance gating.
+  - Latency instrumentation (`elapsed_ms`) and KB text sanitization.
+- **Scenario Understanding (`backend/app/services/scenario_understanding.py`):** Extracts structured `ScenarioContext` (question mode, multi-incident types, threat categories, affected platforms, exposed info, attacker actions, negation-safe money/data loss, ongoing threat, minor/child-safety flag, region, urgency, missing info, contradictions).
+- **Multi-Turn Context (`backend/app/services/conversation_context.py`):** Builds a bounded, redacted `ConversationState` (max 8 turns), resolves anaphoric references (`"it"`, `"that account"`, `"the link"`), avoids repeating answered questions, and handles explicit topic shifts.
+- **Response Composition (`backend/app/services/response_composer.py`):** Grounded composition separating `educational`, `hypothetical`, `incident`, `emergency_help`, `account_history`, `project_info`, and `testing` modes, with HTTPS-only source attribution and honest insufficient-evidence fallback.
+- **Regional Guidance:** Word-boundary detection for `IN`, `US`, `UK`, `EU`, and `GLOBAL`. For India, accurately distinguishes helpline **1930** for **financial cyber fraud** (not general cybercrime) and **https://cybercrime.gov.in/**.
+
+### Specialized Threat Guidance
+- Phishing emails, fake websites, and suspicious links.
+- Banking, UPI, and payment fraud (distinguishing `no_debit`, `pending`, `debited`, `multiple_debits`, and `unsure` statuses).
+- OTP, UPI PIN, ATM PIN, card/CVV/expiry, net-banking credentials, suspicious banking apps/websites, and remote-access apps.
+- QR-code payment and collect-request scams.
+- Hacked account recovery (Instagram, Facebook, WhatsApp, and email).
+- Leaked personal photographs, non-consensual intimate imagery, deepfakes, impersonation, extortion/sextortion, and dedicated child-safety routing (Take It Down — NCMEC for under-18 cases, without substituting adult StopNCII).
+- Fake job offers, internship scams, and 35+ additional cyber-fraud categories.
+
+---
+
+## Educational Response Composer
+
+Educational answers use a generalized, adaptive structure across all 42 knowledge-base categories:
+
+1. **Direct answer** — Immediately answers the user's question and distinguishes *exposure* from *confirmed harm* (e.g., scanning a QR code vs. authorizing a debit, clicking a link vs. submitting credentials, downloading a file vs. executing it, receiving an OTP vs. sharing it).
+2. **Explanation** — Concise threat mechanism grounded in the retrieved record.
+3. **Example** — Realistic illustrative scenario when helpful.
+4. **Warning signs** — Key indicators to recognize the threat.
+5. **How to protect yourself (Prevention)** — Numbered practical steps.
+6. **If affected** — Conditional recovery and supported regional reporting (without assuming an incident occurred).
+7. **Key takeaway** — Concise summary of the core safety principle.
+
+Simple definition questions (such as `"What is phishing?"`) omit verbose example blocks to stay concise, while complex, platform-specific, or regional questions include full structured guidance with cross-section deduplication and HTTPS source attribution.
+
+---
+
+## Backend & Frontend Functionality
+
+### Backend (`backend/app/`)
+- **FastAPI app factory** with lifecycle-managed `AsyncMongoClient` connection and unique index setup.
+- **Auth & Security:** Argon2id password hashing, JWT generation/verification, Account Reference ID generation, Full Name profile updates.
+- **Detection & Risk:** Startup-cached ML model loading (`model_loader.py`), zero-visit static URL feature extraction, separate rule-based risk scoring (`risk_scoring_service.py`).
+- **Assistant & RAG:** Modular services for KB validation, hybrid retrieval, scenario extraction, multi-turn context, response composition, redaction/prompt-injection defense, and per-user rate limiting.
+
+### Frontend (`frontend/src/`)
+- **Theme:** Dark obsidian navy Cybersecurity Operations Console (SOC) theme with emerald primary accents and blue supporting highlights (`src/themes/soc-console.css`).
+- **Pages:** Login (with conditional, dismissible session-expired alert and open-redirect protection), Register, Dashboard, Email Detection, Message Detection, URL Detection, Results, History, and Profile.
+- **Assistant Panel:** Floating launcher and slide-over chat panel (`ScamShieldAssistant.jsx`) with compact Quick Help incident chips, safe allowlisted HTTPS link rendering, and scroll-to-top answer positioning.
+- **State & API:** Centralized Axios client with automatic JWT header attachment and safe unauthorized-session handling (`AuthContext.jsx`, `authSession.js`).
+
+---
+
+## API Endpoints
+
+### Health
+| Method | Endpoint | Auth | Purpose |
+|---|---|---|---|
+| `GET` | `/health` | Public | Service health check |
+| `GET` | `/health/database` | Public | MongoDB connectivity check |
+
+### Authentication
+| Method | Endpoint | Auth | Purpose |
+|---|---|---|---|
+| `POST` | `/api/v1/auth/register` | Public | Register a new user account |
+| `POST` | `/api/v1/auth/login` | Public | Authenticate and receive JWT Bearer token |
+| `GET` | `/api/v1/auth/me` | Bearer JWT | Fetch current user profile |
+| `PATCH` | `/api/v1/auth/me` | Bearer JWT | Update allowed profile field (Full Name) |
+
+### Detection, Dashboard & History
+| Method | Endpoint | Auth | Purpose |
+|---|---|---|---|
+| `POST` | `/api/v1/detect/email` | Bearer JWT | Classify email phishing and compute risk score |
+| `POST` | `/api/v1/detect/message` | Bearer JWT | Classify scam message and compute risk score |
+| `POST` | `/api/v1/detect/url` | Bearer JWT | Classify URL via 16 static features (zero-visit) |
+| `GET` | `/api/v1/dashboard/summary` | Bearer JWT | User-scoped dashboard aggregate statistics |
+| `GET` | `/api/v1/dashboard/recent` | Bearer JWT | Recent analyses for the authenticated user |
+| `GET` | `/api/v1/history` | Bearer JWT | Paginated user-scoped analysis history |
+| `GET` | `/api/v1/history/{analysis_id}` | Bearer JWT | Retrieve a single saved analysis record |
+
+### Cybersecurity Assistant
+| Method | Endpoint | Auth | Purpose |
+|---|---|---|---|
+| `GET` | `/api/v1/assistant/context` | Bearer JWT | Privacy-minimal user context & provider status |
+| `POST` | `/api/v1/assistant/chat` | Bearer JWT | Rate-limited, grounded assistant chat |
+| `GET` | `/api/v1/assistant/knowledge/coverage` | Bearer JWT | Validated knowledge-base coverage summary |
+
+---
+
+## Installation & Setup Instructions
+
+### Prerequisites
+- Python **3.10.11**
+- Node.js and npm
+- Git
+- Local MongoDB instance (or compatible MongoDB URI configured via `.env`)
+
+### 1. Clone the Repository
+```bash
 git clone https://github.com/Adiveppa-git/ScamShield-AI.git
 cd ScamShield-AI
-2. Backend Setup
+```
+
+### 2. Backend Setup (FastAPI)
+```powershell
 cd backend
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-Configure environment variables using the provided .env.example file. Do not commit real credentials or secret keys.
+```
 
-Start the backend using the command configured for the current application. For a standard FastAPI application:
-uvicorn app.main:app --reload
-3. Frontend Setup
-  Open another terminal:
-  cd frontend
-  npm install
-  npm run dev
-  Open the local URL printed by Vite, commonly:
-  http://localhost:5173/
-Security Considerations
-- Use secure password hashing.
-- Protect authenticated routes and user-specific records.
-- Store secrets in environment variables.
-- Validate and sanitize user inputs.
-- Handle uploaded content safely.
-- Protect URL-analysis functionality against SSRF and unsafe requests.
-- Validate external threat-intelligence responses.
-- Protect API keys and respect provider rate limits.
-- Ground RAG and assistant responses in available evidence.
-- Protect against prompt injection and data leakage.
-- Treat automated classifications as decision-support indicators, not definitive proof of fraud.
-Development Progress and Review Scope
-Core Platform
-Milestones 1-8 cover project setup, architecture, dataset preparation, ML model development, backend, frontend, and integration.
+Copy `backend/.env.example` to `backend/.env` and configure environment variables locally. **Never commit `.env`, real JWT secrets, or database credentials.**
 
-Milestone 9 covers core testing and security verification. Its completion status should be updated only after the relevant tests and checks have been verified.
-Advanced Development
-The next development sequence is:
-- Milestone 10: Retrieval-Augmented Generation (RAG) Implementation.
-- Milestone 11: Advanced Email Header Analysis.
-- Milestone 12: Advanced Scam Message Categorization.
-- Milestone 13: Threat Intelligence Integration.
-- Milestone 14: Explainable AI Using SHAP.
-- Milestone 15: Unified Risk Assessment Engine.
-- Milestone 16: Investigation Reports and PDF Generation.
-- Milestone 17: Generative AI Investigation Assistant.
-- Milestone 18: Advanced Dashboard and Investigation Management.
-- Milestone 19: Advanced Security and Integration Testing.
-Final Release
-- Milestone 20: Deployment and Final Documentation.
-Deployment will remain deferred until the preceding milestones have been completed and verified.
-Project Information
-Project Name: ScamShield AI
-Organization: SURE Trust
-Project Domain: Artificial Intelligence, Machine Learning, and Cybersecurity
-Developer: Adiveppa Dundappa Mamadapur
-GitHub Repositories
-Personal Repository:
-https://github.com/Adiveppa-git/ScamShield-AI
+Start the backend:
+```powershell
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
 
-SURE Trust Repository:
-https://github.com/sure-trust/adiveppa-dundappa-mamadapur-ai-ml-g41
-ScamShield AI aims to evolve into a comprehensive multi-channel cyber-fraud detection and investigation platform through machine learning, retrieval-augmented generation, explainable AI, threat intelligence, and evidence-grounded investigation capabilities.
+### 3. Frontend Setup (React + Vite)
+In a separate terminal:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite (commonly `http://localhost:5173/`).
+
+---
+
+## Testing & Evaluation
+
+### Verified Local Test Runs
+| Test Suite / Benchmark | Result | Notes |
+|---|---|---|
+| Backend Assistant, KB, RAG & Educational Suites (`test_assistant.py`, `test_knowledge_base.py`, `test_rag_evaluation.py`, `test_educational_composer.py`, `RUN_LIVE_MONGO_TESTS=1`) | **37 / 37 passed** (`7.686s`) | Functional behavior, safety playbooks, mode separation, redaction, prompt injection, multi-turn context, and API validation. |
+| Educational Quality Evaluation (`[EDU_QUALITY_EVAL]`, `n=12` unrelated categories) | **12 / 12** across 7 dimensions | *Synthetic/curated checks:* `relevance`, `completeness`, `factual_grounding`, `technical_accuracy`, `actionability`, `no_repetition`, `mode_preserved`. |
+| KB Subcategory Retrieval (`[KB_EVAL]`, `n=171` subcategories) | **171 / 171 (100.0%)** Top-1/Top-3 · mean score **`0.725`** | *Synthetic prompts derived from KB entries* (verifies indexing consistency, not real-world accuracy). |
+| Paraphrase & OOD Queries (`[PARAPHRASE_EVAL]` / `[OOD_EVAL]`) | Paraphrase: **13/14 (92.9%)** Top-1, **14/14 (100.0%)** Top-3 · OOD rejected: **8/8 (100.0%)** | *Curated queries* testing paraphrased retrieval and unrelated query rejection. |
+| Held-Out Generalization RAG Eval (`[HELD_OUT_RAG_EVAL]`, `n=16`, `k=3`) | `P@3=0.396` · `R@3=0.802` · `MRR=0.906` · `NDCG@3=0.809` · `OOD=6/6 (100.0%)` | *Curated unseen conversational, typo, indirect & multi-incident queries — not real-world accuracy.* |
+| Hybrid Retrieval Latency (CPU, cached) | `p50=11.234 ms` · `p95=15.362 ms` | Local single-machine measurement during test execution. |
+| Frontend Unit Tests (`node --test src/utils/authSession.test.js`) | **8 / 8 passed** (`219.22ms`) | Session-expired alert gating, router-state stripping, and open-redirect protection. |
+| Frontend Lint & Build (`npm run lint` / `npm run build`) | **0 warnings, 0 errors** (50 files) · build **passed** (`1.02s`) | Verified via `oxlint` and `vite build`. |
+| Live MongoDB User Isolation | **Passed** | Confirms User A cannot access User B's analysis history. |
+| ML Artifact Integrity | **7 / 7 SHA-256 hashes unchanged** | Models, vectorizers, feature schema, and inventory verified intact. |
+| MongoDB Baseline | **Intact** (`users=1`, `analysis_history=8`) | Confirms tests preserved existing local records. |
+| Browser End-to-End Visual Testing | **Not Verified (Blocked)** | Chrome `DevToolsActivePort` was unavailable in this environment. |
+
+---
+
+## Security & Privacy
+
+- **Password & Token Security:** Argon2id password hashing and signed JWT Bearer tokens loaded from environment variables.
+- **Per-User Data Isolation:** All protected history, dashboard, and assistant queries enforce authenticated `user_id` scoping in MongoDB.
+- **Zero-Visit URL Inspection:** Submitted URLs are parsed statically for 16 features without HTTP fetching, DNS resolution, or previewing.
+- **Privacy-Minimal Storage:** Raw email bodies, full message contents, and URL query strings/tokens are not retained in `analysis_history`.
+- **Assistant Safeguards:** Automatic sensitive-data redaction (OTPs, UPI/ATM PINs, CVVs, card numbers, expiry dates, passwords, PAN/Aadhaar/account numbers, JWTs, API keys, URL query strings), prompt-injection blocking, untrusted KB tag sanitization, HTTPS-only KB URL validation, and per-user rate limiting.
+- **Safe Logging:** Structured assistant logs emit metadata only (intent, mode, urgency, region, category, confidence, latency) — never raw messages, credentials, tokens, or emails.
+- **Non-Guarantee Principle:** ScamShield AI does not claim to block accounts, contact banks, remove online content, or guarantee fund recovery.
+
+---
+
+## Known Limitations
+
+- **No live LLM configured:** Assistant runs in deterministic `guided_local` mode (`ASSISTANT_LLM_PROVIDER=none`) without unrestricted generative AI reasoning.
+- **No dense embedding / vector store:** Optional `SemanticRetriever` currently falls back to lexical hybrid retrieval (`sentence_transformers` and `torch` are not installed).
+- **Dataset domain limits:** The email classifier excludes sender headers (`CEAS_08` baseline); the message classifier is trained on English SMS data; the URL classifier relies solely on 16 static features without live threat intelligence.
+- **English-first knowledge base:** Schema supports a `language` field, but the current 171 records are in English.
+- **Browser E2E checks:** Automated browser screenshot and viewport verification remains pending in an environment with Chrome DevTools enabled.
+- **Cloud deployment:** Production hosting is not yet deployed.
+
+---
+
+## Future Enhancements
+
+- Optional local CPU embedding model (`SemanticRetriever`) and configurable LLM provider (`LLMComposerInterface`).
+- Email header parsing and SPF/DKIM/DMARC authentication checks.
+- Multi-class scam category prediction integrated into message detection.
+- External URL/domain/IP reputation lookups (e.g., VirusTotal, Google Safe Browsing) with SSRF protection.
+- SHAP feature-contribution explanations across trained ML models.
+- Downloadable PDF investigation reports and expanded investigation filtering/search.
+- Cloud deployment with HTTPS, production CORS, secret management, and smoke testing.
+
+---
+
+## Development Roadmap
+
+The project follows a 20-milestone roadmap organized into three phases.
+
+**Status legend:** `Completed` · `Implemented` · `Partially Implemented` · `In Progress` · `Planned` · `Deferred`
+
+### Phase 1 – Core Platform Development
+| Milestone | Title | Status | Scope |
+|---|---|---|---|
+| **1** | Project Initialization | Completed | Project folders, Python venv, dependencies, Git/GitHub setup. |
+| **2** | System Architecture & Database Design | Completed | Architecture, MongoDB collections, API & folder specs. |
+| **3** | Dataset Collection | Completed | Email, SMS/scam message, and URL datasets collected & inspected. |
+| **4** | Data Cleaning & Preprocessing | Completed | Cleaning, deduplication, normalization, feature prep, splits. |
+| **5** | Machine Learning Model Development | Completed | Trained, compared, evaluated & saved 3 ML classifiers. |
+| **6** | Backend Development | Completed | FastAPI app, MongoDB, JWT/Argon2id auth, detection/risk/history APIs. |
+| **7** | Frontend Development | Implemented | React + Tailwind UI (auth, dashboard, detection, results, history, profile). Browser visual verification pending. |
+| **8** | Frontend & Backend Integration | Implemented | Auth, dashboard, detection, results, history & chart integration. Full browser E2E re-verification pending. |
+| **9** | Core Testing & Security | In Progress | ML, auth, DB, regression & security testing ongoing against full scope. |
+
+### Phase 2 – RAG and Advanced AI/ML Development
+| Milestone | Title | Status | Scope |
+|---|---|---|---|
+| **10** | Retrieval-Augmented Generation (RAG) | Partially Implemented | Structured KB, lexical hybrid TF-IDF/BM25/char/RRF retrieval, attribution & eval done; embeddings, vector store & live LLM pending. |
+| **11** | Advanced Email Header Analysis | Planned | Header parsing, mismatches, SPF/DKIM/DMARC analysis. |
+| **12** | Advanced Scam Message Categorization | Planned | Multi-class scam category model and UI integration. |
+| **13** | Threat Intelligence Integration | Planned | External URL/domain/IP reputation with SSRF protection. |
+| **14** | Explainable AI Using SHAP | Planned | Feature-contribution explanations for all three models. |
+| **15** | Unified Risk Assessment Engine | Planned | Calibrated multi-signal scoring combining ML, headers & threat intel (baseline rule scoring exists). |
+| **16** | Investigation Reports & PDF Generation | Planned | Structured downloadable PDF investigation reports. |
+| **17** | Generative AI Investigation Assistant | Partially Implemented | Authenticated `guided_local` assistant UI/API, RAG, multi-turn context & safety done; live LLM provider pending. |
+| **18** | Advanced Dashboard & Investigation Mgmt | Planned | Extended analytics, filtering/search, SHAP, threat intel & report downloads. |
+| **19** | Advanced Security & Integration Testing | Planned | End-to-end testing across all advanced modules prior to release. |
+
+### Phase 3 – Final Release
+| Milestone | Title | Status | Scope |
+|---|---|---|---|
+| **20** | Deployment & Final Documentation | Deferred | Cloud deployment, HTTPS/CORS, smoke tests & final docs pending completion of preceding milestones. |
+
+---
+
+## Project Structure
+
+```text
+ScamShield-AI/
+├── backend/
+│   ├── app/
+│   │   ├── api/                 # Versioned FastAPI routers (auth, detect, history, dashboard, assistant)
+│   │   ├── core/                # Config, Argon2id/JWT security
+│   │   ├── database/            # AsyncMongoClient connection & indexes
+│   │   ├── knowledge/
+│   │   │   └── cyber_fraud/     # 10 JSON files (42 categories, 171 subcategories, 11 sources)
+│   │   ├── ml/                  # Preprocessing, training scripts & saved models
+│   │   ├── schemas/             # Pydantic v2 schemas
+│   │   └── services/            # Detection, risk, history, dashboard, assistant, RAG & evaluation
+│   ├── datasets/                # Raw & processed email, message, and URL datasets
+│   ├── tests/                   # Unit, API, regression, KB, RAG, educational & live MongoDB tests
+│   └── requirements.txt
+├── docs/                        # Architecture, database, API & structure specifications
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/          # Shared UI, detection cards & ScamShieldAssistant
+│   │   ├── context/             # AuthContext & session state
+│   │   ├── hooks/               # useAuth
+│   │   ├── layouts/             # AppLayout & AuthLayout
+│   │   ├── pages/               # Login, Register, Dashboard, Detection, Results, History, Profile
+│   │   ├── services/            # Axios client & API services
+│   │   ├── themes/              # SOC console theme tokens
+│   │   └── utils/               # Validation, formatting, auth-session helpers & unit tests
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+├── EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md
+└── README.md
+```
+
+---
+
+## Technical Documentation
+
+- [docs/architecture.md](docs/architecture.md) — System architecture
+- [docs/database-design.md](docs/database-design.md) — MongoDB collections and index design
+- [docs/api-design.md](docs/api-design.md) — API endpoint specifications
+- [docs/project-structure.md](docs/project-structure.md) — Folder structure and module responsibilities
+- [EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md](EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md) — Generalized educational RAG composer report & verification metrics
+- [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md) · [backend/datasets/README.md](backend/datasets/README.md)
+- [backend/datasets/processed/quality/data_quality_report.md](backend/datasets/processed/quality/data_quality_report.md)
+- [backend/datasets/processed/normalization_report.md](backend/datasets/processed/normalization_report.md)
+- [backend/datasets/processed/final/final_preprocessing_report.md](backend/datasets/processed/final/final_preprocessing_report.md)
+- [backend/app/ml/saved_models/model_inventory.json](backend/app/ml/saved_models/model_inventory.json)
+- [backend/app/ml/saved_models/model_comparison_report.md](backend/app/ml/saved_models/model_comparison_report.md)
+- [backend/app/ml/saved_models/comprehensive_evaluation_report.md](backend/app/ml/saved_models/comprehensive_evaluation_report.md)
+- [backend/app/ml/saved_models/email/email_model_evaluation_report.md](backend/app/ml/saved_models/email/email_model_evaluation_report.md)
+- [backend/app/ml/saved_models/message/message_model_evaluation_report.md](backend/app/ml/saved_models/message/message_model_evaluation_report.md)
+- [backend/app/ml/saved_models/url/url_model_evaluation_report.md](backend/app/ml/saved_models/url/url_model_evaluation_report.md)
+
+---
+
+## Deployment Status
+
+- **Local Development:** Supported (`http://127.0.0.1:8000` backend, `http://localhost:5173/` frontend).
+- **Cloud Deployment:** **Pending** — not yet completed and deferred until the remaining milestones, browser verification, and final security checks are finished. No production URL is currently active.
+
+---
+
+## Project Information & Repositories
+
+- **Project Name:** ScamShield AI
+- **Domain:** Artificial Intelligence, Machine Learning, and Cybersecurity
+- **Developer:** Adiveppa Dundappa Mamadapur
+
+**GitHub Repositories:**
+- Personal Repository: https://github.com/Adiveppa-git/ScamShield-AI
+- SURE Trust Repository: https://github.com/sure-trust/adiveppa-dundappa-mamadapur-ai-ml-g41
