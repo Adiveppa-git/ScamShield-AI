@@ -40,3 +40,52 @@ npm-debug.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+# ==========================================
+# Locally generated processed datasets
+# ==========================================
+backend/datasets/processed/email/
+backend/datasets/processed/message/
+backend/datasets/processed/url/
+backend/datasets/processed/quality/
+
+# Keep finalized deployment artifacts
+!backend/datasets/processed/final/
+!backend/datasets/processed/final/email/
+!backend/datasets/processed/final/message/
+
+# ==========================================
+# Local-only reports
+# ==========================================
+EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md
+
+# ==========================================
+# Pending review - backend tests
+# ==========================================
+backend/tests/test_account_reference_id.py
+backend/tests/test_educational_composer.py
+backend/tests/test_profile_update.py
+
+# ==========================================
+# Pending review - frontend files
+# ==========================================
+frontend/src/themes/soc-console.css
+frontend/src/utils/authSession.js
+frontend/src/utils/authSession.test.js
+frontend/vercel.json
+
+# ==========================================
+# Local deployment configuration
+# ==========================================
+render.yaml
+
+
+# Ignore generated final dataset splits and TF-IDF matrices
+backend/datasets/processed/final/email/*.csv
+backend/datasets/processed/final/email/*.npz
+
+backend/datasets/processed/final/message/*.csv
+backend/datasets/processed/final/message/*.npz
+
+backend/datasets/processed/final/url/*.csv
+backend/datasets/processed/final/url/*.npz
