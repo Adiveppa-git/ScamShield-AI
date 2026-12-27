@@ -1,12 +1,12 @@
-
-# 🛡️ ScamShield AI
+﻿
+# ðŸ›¡ï¸ ScamShield AI
 ### Multi-Channel Cyber Fraud Detection and Investigation Platform
 
 ScamShield AI is an AI/ML-powered web application designed to identify potential cyber fraud across emails, text messages, and URLs using Machine Learning and Natural Language Processing (NLP).
 
 The platform combines machine-learning classification, suspicious indicator analysis, risk scoring, authentication, investigation history, and explainable detection results.
 
-**Project Type:** AI & ML Internship Project – SURE Trust  
+**Project Type:** AI & ML Internship Project â€“ SURE Trust  
 **Project Domain:** Artificial Intelligence, Machine Learning and Cybersecurity  
 **Project Status:** Core Platform Developed | Advanced Development Roadmap  
 **Development Approach:** Milestone-Based Development
@@ -15,7 +15,7 @@ The platform combines machine-learning classification, suspicious indicator anal
 
 ---
 
-## 🎯 Project Objectives
+## ðŸŽ¯ Project Objectives
 
 - Detect phishing and fraudulent emails.
 - Identify scam messages from SMS, WhatsApp, Instagram, and Facebook.
@@ -31,7 +31,7 @@ The platform combines machine-learning classification, suspicious indicator anal
 
 ---
 
-## ✨ Core Platform Modules
+## âœ¨ Core Platform Modules
 
 ### 1. Email Phishing Detection
 
@@ -89,7 +89,7 @@ Maintain analysis records and provide access to previous detection results.
 
 ---
 
-## 🛠️ Technology Stack
+## ðŸ› ï¸ Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -113,7 +113,7 @@ Additional technologies and external services will be introduced as required by 
 
 ---
 
-## 🧠 Machine Learning Approach
+## ðŸ§  Machine Learning Approach
 
 ScamShield AI contains three independent detection workflows.
 
@@ -162,37 +162,37 @@ These results represent the previously evaluated models and datasets. They do no
 
 ---
 
-## 🏗️ High-Level System Architecture
+## ðŸ—ï¸ High-Level System Architecture
 
 ```text
                   USER
                    |
-                   ▼
+                   â–¼
           REACT FRONTEND
                    |
-       ┌───────────┼───────────┐
+       â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
        |           |           |
-       ▼           ▼           ▼
+       â–¼           â–¼           â–¼
      EMAIL      MESSAGE       URL
    DETECTION   DETECTION   DETECTION
        |           |           |
-       └───────────┼───────────┘
+       â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                    |
-                   ▼
+                   â–¼
              FASTAPI BACKEND
                    |
-       ┌───────────┼───────────┐
+       â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
        |           |           |
-       ▼           ▼           ▼
+       â–¼           â–¼           â–¼
       ML       RISK ENGINE   MONGODB
     MODELS     & INDICATORS  DATABASE
        |           |           |
-       └───────────┼───────────┘
+       â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                    |
-                   ▼
+                   â–¼
           ANALYSIS RESULTS
                    |
-                   ▼
+                   â–¼
              USER DASHBOARD
 ```
 
@@ -201,41 +201,41 @@ These results represent the previously evaluated models and datasets. They do no
 ```text
          EXISTING DETECTION PLATFORM
                     |
-          ┌─────────┼──────────┐
+          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
           |         |          |
-          ▼         ▼          ▼
+          â–¼         â–¼          â–¼
        HEADER    THREAT      SHAP
       ANALYSIS INTELLIGENCE EXPLANATION
           |         |          |
-          └─────────┼──────────┘
+          â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                     |
-                    ▼
+                    â–¼
            UNIFIED RISK ENGINE
                     |
-          ┌─────────┼──────────┐
+          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
           |         |          |
-          ▼         ▼          ▼
+          â–¼         â–¼          â–¼
        INVEST.   ADVANCED   GENERATIVE
        REPORTS   DASHBOARD  AI ASSISTANT
           |         |          |
-          └─────────┼──────────┘
+          â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                     |
-                    ▼
+                    â–¼
              INTEGRATION TESTING
                     |
-                    ▼
+                    â–¼
               FINAL DEPLOYMENT
 ```
 
 ---
 
-# 🗺️ Complete Project Development Roadmap
+# ðŸ—ºï¸ Complete Project Development Roadmap
 
 The project is organised into 19 milestones covering core development, advanced AI/ML capabilities, investigation features, security, testing, and final deployment.
 
-## Phase 1 – Core Platform Development
+## Phase 1 â€“ Core Platform Development
 
-### Milestone 1 – Project Initialization
+### Milestone 1 â€“ Project Initialization
 **Status: Completed (5/5)**
 
 - 1.1 Create main project folder.
@@ -244,7 +244,7 @@ The project is organised into 19 milestones covering core development, advanced 
 - 1.4 Install Python and React dependencies.
 - 1.5 Initialize Git and GitHub repository.
 
-### Milestone 2 – System Architecture and Database Design
+### Milestone 2 â€“ System Architecture and Database Design
 **Status: Completed (4/4)**
 
 - 2.1 Finalize complete system architecture.
@@ -252,7 +252,7 @@ The project is organised into 19 milestones covering core development, advanced 
 - 2.3 Design API endpoint structure.
 - 2.4 Finalize project folder structure and module responsibilities.
 
-### Milestone 3 – Dataset Collection
+### Milestone 3 â€“ Dataset Collection
 **Status: Completed (4/4)**
 
 - 3.1 Collect email phishing dataset.
@@ -260,7 +260,7 @@ The project is organised into 19 milestones covering core development, advanced 
 - 3.3 Collect malicious and legitimate URL dataset.
 - 3.4 Inspect datasets, labels, columns, and data quality.
 
-### Milestone 4 – Data Cleaning and Preprocessing
+### Milestone 4 â€“ Data Cleaning and Preprocessing
 **Status: Completed (6/6)**
 
 - 4.1 Clean email dataset.
@@ -270,7 +270,7 @@ The project is organised into 19 milestones covering core development, advanced 
 - 4.5 Normalize text and prepare URL features.
 - 4.6 Encode labels, split datasets, and save processed data.
 
-### Milestone 5 – Machine Learning Model Development
+### Milestone 5 â€“ Machine Learning Model Development
 **Status: Completed (6/6)**
 
 - 5.1 Build email phishing detection model.
@@ -280,7 +280,7 @@ The project is organised into 19 milestones covering core development, advanced 
 - 5.5 Evaluate models using classification metrics.
 - 5.6 Save trained models and preprocessing components.
 
-### Milestone 6 – Backend Development
+### Milestone 6 â€“ Backend Development
 **Status: Completed (5/5)**
 
 - 6.1 Create FastAPI backend application.
@@ -289,7 +289,7 @@ The project is organised into 19 milestones covering core development, advanced 
 - 6.4 Develop email, message, and URL detection APIs.
 - 6.5 Implement risk scoring, explanations, and analysis history APIs.
 
-### Milestone 7 – Frontend Development
+### Milestone 7 â€“ Frontend Development
 **Status: Implemented (5/5)**
 
 - 7.1 Set up React and Tailwind CSS.
@@ -298,14 +298,14 @@ The project is organised into 19 milestones covering core development, advanced 
 - 7.4 Develop three detection module pages.
 - 7.5 Develop results, history, and profile pages.
 
-### Milestone 8 – Frontend and Backend Integration
+### Milestone 8 â€“ Frontend and Backend Integration
 **Status: Completed (3/3)**
 
 - 8.1 Connect authentication and dashboard APIs.
 - 8.2 Connect three detection APIs to React.
 - 8.3 Integrate analysis results, history, and charts.
 
-### Milestone 9 – Testing and Security
+### Milestone 9 â€“ Testing and Security
 **Status: Testing and verification phase**
 
 - 9.1 Test all three ML detection modules.
@@ -317,9 +317,9 @@ Expected result: A stable and tested core application.
 
 ---
 
-# Phase 2 – Advanced AI/ML Development
+# Phase 2 â€“ Advanced AI/ML Development
 
-## Milestone 11 – Advanced Email Header Analysis
+## Milestone 11 â€“ Advanced Email Header Analysis
 **Priority: Essential Advanced Feature**
 
 - 11.1 Implement email header input and upload support.
@@ -336,7 +336,7 @@ Expected result: Analyse both email content and available header information to 
 
 Note: Missing authentication evidence or a failed check alone does not prove phishing.
 
-## Milestone 12 – Advanced Scam Message Categorization
+## Milestone 12 â€“ Advanced Scam Message Categorization
 **Priority: Essential Advanced Feature**
 
 - 12.1 Identify suitable scam category datasets.
@@ -360,7 +360,7 @@ Note: Missing authentication evidence or a failed check alone does not prove phi
 
 Expected result: Predict the likely scam category instead of providing only Scam or Legitimate classification.
 
-## Milestone 13 – Threat Intelligence Integration
+## Milestone 13 â€“ Threat Intelligence Integration
 **Priority: Essential Advanced Feature**
 
 - 13.1 Research suitable external threat intelligence services.
@@ -387,7 +387,7 @@ Security requirements:
 - Distinguish ML predictions from external reputation findings.
 - Protect against unsafe URL requests and SSRF.
 
-## Milestone 14 – Explainable AI Using SHAP
+## Milestone 14 â€“ Explainable AI Using SHAP
 **Priority: Essential Advanced Feature**
 
 - 14.1 Study SHAP explainability.
@@ -404,7 +404,7 @@ Expected result: Help users understand which features influenced an AI/ML predic
 
 SHAP explains model behaviour; it does not independently establish fraud.
 
-## Milestone 15 – Unified Risk Assessment Engine
+## Milestone 15 â€“ Unified Risk Assessment Engine
 **Priority: Essential Advanced Feature**
 
 - 15.1 Design a common risk assessment methodology.
@@ -422,15 +422,15 @@ SHAP explains model behaviour; it does not independently establish fraud.
 
 | Risk Score | Risk Level |
 |---|---|
-| 0–29 | Low |
-| 30–69 | Medium |
-| 70–100 | High |
+| 0â€“29 | Low |
+| 30â€“69 | Medium |
+| 70â€“100 | High |
 
 These score bands must be validated and adjusted using model calibration and test results.
 
 Expected result: Every analysis module produces a consistent risk assessment with individual evidence contributions.
 
-## Milestone 16 – Investigation Reports and PDF Generation
+## Milestone 16 â€“ Investigation Reports and PDF Generation
 **Priority: Essential Advanced Feature**
 
 - 16.1 Design investigation report structure.
@@ -446,7 +446,7 @@ Expected result: Every analysis module produces a consistent risk assessment wit
 
 Expected result: Users can download structured investigation reports containing actual analysis results and supporting evidence.
 
-## Milestone 17 – Generative AI Investigation Assistant
+## Milestone 17 â€“ Generative AI Investigation Assistant
 **Priority: Advanced Feature**
 
 - 17.1 Research suitable LLM APIs.
@@ -479,7 +479,7 @@ Security requirements:
 
 **Review separation:** Advanced AI Assistant implementation is maintained separately for the next review and is not part of the current core-platform review submission.
 
-## Milestone 18 – Advanced Dashboard and Investigation Management
+## Milestone 18 â€“ Advanced Dashboard and Investigation Management
 **Priority: Essential Advanced Feature**
 
 - 18.1 Improve the personal dashboard.
@@ -495,7 +495,7 @@ Security requirements:
 
 Expected result: A unified investigation dashboard where users can review, filter, and understand previous analyses.
 
-## Milestone 19 – Advanced Security and Integration Testing
+## Milestone 19 â€“ Advanced Security and Integration Testing
 **Priority: Essential Before Deployment**
 
 - 19.1 Test email content and header analysis.
@@ -517,9 +517,9 @@ Expected result: All advanced modules work together and the complete application
 
 ---
 
-# Phase 3 – Final Release
+# Phase 3 â€“ Final Release
 
-## Milestone 10 – Deployment and Final Documentation
+## Milestone 10 â€“ Deployment and Final Documentation
 **Priority: Final Release | Currently Deferred**
 
 Deployment will take place only after completion of the advanced development and integration testing milestones.
@@ -534,56 +534,56 @@ Expected result:
 - Complete source code and documentation.
 - Final project demonstration.
 
-**Important:** Deployment is intentionally postponed. Milestone 10 will be resumed after Milestones 11–19 are completed and verified.
+**Important:** Deployment is intentionally postponed. Milestone 10 will be resumed after Milestones 11â€“19 are completed and verified.
 
 ---
 
-## 📁 Project Structure
+## ðŸ“ Project Structure
 
 ```text
 ScamShield-AI/
-│
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── database/
-│   │   ├── knowledge/
-│   │   ├── ml/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   └── tests/
-│   │
-│   ├── datasets/
-│   └── requirements.txt
-│
-├── docs/
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── layouts/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── themes/
-│   │   └── utils/
-│   │
-│   ├── package.json
-│   └── vite.config.js
-│
-├── .gitignore
-├── PROJECT_MILESTONE_COMPLETION_AUDIT.md
-└── README.md
+â”‚
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â”œâ”€â”€ core/
+â”‚   â”‚   â”œâ”€â”€ database/
+â”‚   â”‚   â”œâ”€â”€ knowledge/
+â”‚   â”‚   â”œâ”€â”€ ml/
+â”‚   â”‚   â”œâ”€â”€ schemas/
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â””â”€â”€ tests/
+â”‚   â”‚
+â”‚   â”œâ”€â”€ datasets/
+â”‚   â””â”€â”€ requirements.txt
+â”‚
+â”œâ”€â”€ docs/
+â”‚
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ public/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ components/
+â”‚   â”‚   â”œâ”€â”€ context/
+â”‚   â”‚   â”œâ”€â”€ hooks/
+â”‚   â”‚   â”œâ”€â”€ layouts/
+â”‚   â”‚   â”œâ”€â”€ pages/
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”œâ”€â”€ themes/
+â”‚   â”‚   â””â”€â”€ utils/
+â”‚   â”‚
+â”‚   â”œâ”€â”€ package.json
+â”‚   â””â”€â”€ vite.config.js
+â”‚
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ WEEKLY_PROJECT_PROGRESS_REPORT.md
+â””â”€â”€ README.md
 ```
 
 The exact folder contents may evolve as additional milestones are implemented. Sensitive configuration, virtual environments, and generated artifacts should be excluded from Git where appropriate.
 
 ---
 
-## 🗄️ Database Design
+## ðŸ—„ï¸ Database Design
 
 The core application uses MongoDB.
 
@@ -610,7 +610,7 @@ Additional fields and collections may be introduced for investigation reports, t
 
 ---
 
-## 📚 Technical Documentation
+## ðŸ“š Technical Documentation
 
 Refer to the repository documentation for implementation details:
 
@@ -629,7 +629,7 @@ Only verified implementation details should be described as completed.
 
 ---
 
-## ⚙️ Local Development Setup
+## âš™ï¸ Local Development Setup
 
 ### Prerequisites
 
@@ -680,7 +680,7 @@ http://localhost:5173/
 
 ---
 
-## 🔒 Security Considerations
+## ðŸ”’ Security Considerations
 
 - Secure password hashing.
 - JWT-based authentication.
@@ -698,11 +698,11 @@ Automated classification results should be treated as decision-support indicator
 
 ---
 
-## 📌 Current Development Progress
+## ðŸ“Œ Current Development Progress
 
 ### Completed Core Development
 
-**Milestone 1–5:**
+**Milestone 1â€“5:**
 - Project initialization and GitHub repository setup.
 - System architecture and database design.
 - Collection of email, message, and URL datasets.
@@ -759,7 +759,7 @@ Milestone 10: Deployment and Final Documentation will be completed after the adv
 
 ---
 
-## 👨‍💻 Project Information
+## ðŸ‘¨â€ðŸ’» Project Information
 
 **Project Name:** ScamShield AI  
 **Organization:** SURE Trust  
