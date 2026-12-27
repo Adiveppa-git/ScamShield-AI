@@ -27,6 +27,7 @@ class AnalysisHistoryItem(BaseModel):
     recommended_action: str
     input_summary: str | None = None
     channel: Literal["SMS", "WhatsApp", "Instagram", "Facebook", "Other"] | None = None
+    model_name: str | None = None
     limitations_note: str | None = None
     created_at: datetime
 

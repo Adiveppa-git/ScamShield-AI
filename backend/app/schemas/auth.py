@@ -78,12 +78,33 @@ class UserLogin(BaseModel):
         return value
 
 
+class UserProfileUpdate(BaseModel):
+    """Request schema for PATCH /api/v1/auth/me (full name only; rejects extra fields)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(..., min_length=2, max_length=100, description="Updated display name")
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def validate_name(cls, value: object) -> object:
+        if isinstance(value, str):
+            if "\x00" in value:
+                raise ValueError("Name contains invalid characters.")
+            trimmed = value.strip()
+            if not trimmed:
+                raise ValueError("Name must not be empty.")
+            return trimmed
+        return value
+
+
 class UserResponse(BaseModel):
     """Public user profile response schema (never exposes passwords or hashes)."""
 
     model_config = ConfigDict(extra="ignore")
 
     id: str
+    account_reference_id: str | None = None
     name: str
     email: EmailStr
     is_active: bool = True

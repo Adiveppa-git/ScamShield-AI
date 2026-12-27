@@ -30,6 +30,13 @@ npm-debug.log*
 *.pkl
 *.pickle
 
+# Finalized ML artifacts required for cloud deployment (Render)
+!backend/app/ml/saved_models/email/email_phishing_model.joblib
+!backend/app/ml/saved_models/message/message_scam_model.joblib
+!backend/app/ml/saved_models/url/url_phishing_model.joblib
+!backend/datasets/processed/final/email/email_vectorizer.joblib
+!backend/datasets/processed/final/message/message_vectorizer.joblib
+
 # OS files
 .DS_Store
 Thumbs.db

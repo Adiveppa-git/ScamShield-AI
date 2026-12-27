@@ -31,13 +31,15 @@ RiskLevel = Literal["Low", "Medium", "High"]
 VALID_DETECTION_TYPES = frozenset({"email", "message", "url"})
 VALID_PREDICTIONS = frozenset({"legitimate", "phishing", "scam"})
 
-# Indicator severity keywords (+10 each; standard indicators +6 each)
+# Indicator severity keywords (+12 each; standard indicators +6 each)
 _HIGH_SEVERITY_KEYWORDS = (
     "raw ip address",
     "ip address directly",
     "otp",
     "credentials",
     "password",
+    "bank or financial account details",
+    "personal identity information",
     "'@' symbol",
     "punycode",
     "unencrypted http",
@@ -75,12 +77,24 @@ def _validate_confidence(model_confidence: float | None) -> float | None:
 
 def _score_indicators(indicators: list[str], *, cap: int) -> int:
     total = 0
+    high_severity_count = 0
     for item in indicators:
         lowered = item.lower()
         if any(kw in lowered for kw in _HIGH_SEVERITY_KEYWORDS):
-            total += 10
+            total += 12
+            high_severity_count += 1
         else:
             total += 6
+
+    # Modest corroboration bonus when multiple independent indicators co-occur
+    unique_count = len(indicators)
+    if unique_count >= 4:
+        total += 12
+    elif unique_count == 3:
+        total += 8
+    elif high_severity_count >= 2:
+        total += 6
+
     return min(total, cap)
 
 
@@ -98,7 +112,13 @@ def map_risk_level(risk_score: int) -> RiskLevel:
     return "High"
 
 
-def _build_recommendation(detection_type: DetectionType, risk_level: RiskLevel) -> str:
+def _build_recommendation(
+    detection_type: DetectionType,
+    risk_level: RiskLevel,
+    *,
+    has_indicators: bool = False,
+    model_confidence: float | None = None,
+) -> str:
     if risk_level == "High":
         if detection_type == "email":
             return (
@@ -123,15 +143,32 @@ def _build_recommendation(detection_type: DetectionType, risk_level: RiskLevel) 
             )
         if detection_type == "message":
             return (
-                "Proceed cautiously before responding or following links. Confirm the sender's identity "
-                "through a separate trusted channel if money or personal data is mentioned."
+                "Proceed cautiously before responding or following links. Do not share bank details, "
+                "personal IDs, or OTPs until you confirm the sender through a separate trusted channel."
             )
         return (
             "Review the URL carefully before visiting. Note that legitimate deep links can occasionally "
             "be flagged conservatively; verify the domain spelling and source independently."
         )
 
-    # Low risk
+    # Low risk — never claim no indicators exist when rules fired or model is uncertain
+    is_uncertain = model_confidence is not None and model_confidence < 0.70
+    if has_indicators or is_uncertain:
+        if detection_type == "email":
+            return (
+                "Some warning signs or model uncertainty were detected. Verify the sender independently "
+                "before clicking links or sharing sensitive information."
+            )
+        if detection_type == "message":
+            return (
+                "Some warning signs or model uncertainty were detected. Avoid sharing OTPs, personal "
+                "information, or bank details until you verify the sender independently."
+            )
+        return (
+            "Some warning signs or model uncertainty were detected during static inspection. "
+            "Verify the domain spelling and source before visiting."
+        )
+
     if detection_type == "email":
         return (
             "No strong phishing indicators were detected. Still verify unexpected requests involving "
@@ -219,12 +256,15 @@ def calculate_risk_assessment(
         raise ValueError(f"Unsupported prediction label: {prediction!r}")
 
     conf = _validate_confidence(model_confidence)
-    indicators = [str(item).strip() for item in (suspicious_indicators or []) if str(item).strip()]
+    # Preserve order while deduplicating to prevent double-counting identical indicators
+    indicators = list(
+        dict.fromkeys(str(item).strip() for item in (suspicious_indicators or []) if str(item).strip())
+    )
 
     if prediction == "legitimate":
         uncertainty = (1.0 - conf) if conf is not None else 0.25
         model_component = round(uncertainty * 24)
-        indicator_component = _score_indicators(indicators, cap=35)
+        indicator_component = _score_indicators(indicators, cap=50)
         raw_score = min(model_component + indicator_component, LEGITIMATE_RISK_CAP)
     else:
         base_score = 30
@@ -245,7 +285,12 @@ def calculate_risk_assessment(
         risk_score=risk_score,
         risk_level=risk_level,
     )
-    recommended_action = _build_recommendation(detection_type, risk_level)
+    recommended_action = _build_recommendation(
+        detection_type,
+        risk_level,
+        has_indicators=bool(indicators),
+        model_confidence=conf,
+    )
 
     return RiskAssessment(
         risk_score=risk_score,

@@ -208,14 +208,14 @@ The application will use MongoDB with two primary collections.
 
 | Milestone | Description | Status |
 |---|---|---|
-| 1 | Project Initialization | Completed (5/5) *(FastAPI app & `/health` endpoint pending Milestone 6)* |
-| 2 | System Architecture and Database Design | Completed (4/4) *(Design & package skeleton; app code pending Milestones 6–7)* |
-| 3 | Dataset Collection | Completed (4/4) *(3 original raw datasets collected & verified)* |
+| 1 | Project Initialization | Completed (5/5) |
+| 2 | System Architecture and Database Design | Completed (4/4) |
+| 3 | Dataset Collection | Completed (4/4) |
 | 4 | Data Cleaning and Preprocessing | Completed (6/6) *(Scripts, reports & metadata pushed; large generated CSV/NPZ/joblib artifacts kept local)* |
 | 5 | ML Model Training and Evaluation | Completed (6/6) *(3 models trained, compared, evaluated & verified; `*.joblib` artifacts kept local)* |
-| 6 | Backend Development | Pending |
-| 7 | Frontend Development | Pending |
-| 8 | Frontend-Backend Integration | Pending |
+| 6 | Backend Development | Completed (5/5) *(FastAPI, async PyMongo, Argon2id/JWT, 3 ML detection APIs, Phase A risk/indicators & history)* |
+| 7 | Frontend Development | Implemented (5/5) *(Build/lint/API verified; interactive Chrome console check pending remote debugging)* |
+| 8 | Frontend-Backend Integration | Completed (3/3) *(API/build/lint/Mongo verified; interactive Chrome console check pending remote debugging)* |
 | 9 | Testing and Security | Pending |
 | 10 | Deployment and Documentation | Pending |
 
@@ -303,9 +303,14 @@ http://localhost:5173/
   - **Scam Message Detection:** Multinomial Naive Bayes (`alpha=0.01`) — test F1 **`91.89%`** (recall `85.86%`, precision `98.84%`). *Known limitation:* recall dropped from `98.06%` on validation to `85.86%` on held-out test (`14` FN / `99` spam) due to low smoothing on rare unseen SMS tokens.
   - **Malicious URL Detection:** Random Forest (`100` trees, `max_depth=20`, `class_weight='balanced'`) — test F1 **`99.40%`** (recall `98.95%`, precision `99.84%`). *Known limitation:* PhiUSIIL legitimate URLs are `100%` bare root-level `https://www.<domain>` homepages, causing false positives on legitimate deep links (e.g., `https://github.com/python/cpython`).
 
+- **Milestone 6 — Backend Development (5/5) + Phase A Risk Hardening:** Implemented FastAPI app (`GET /health`), async PyMongo `scamshield_ai` (`GET /health/database`, `users` & `analysis_history` indexes), Argon2id/JWT auth (`/api/v1/auth/*`), startup-loaded ML detection APIs (`/api/v1/detect/{email,message,url}`), explainable risk scoring & recommendations, and user-isolated history APIs (`/api/v1/history`). Phase A added orthogonal suspicious-indicator rules (bank/financial details, PII solicitation, high daily earnings, social-media task scams), multi-indicator corroboration bonuses, deduplication, and cautious Low-risk recommendation copy for uncertain or flagged inputs (models untouched). Backend test suite: **`39 / 39` passed** (including live MongoDB integration tests).
+- **Milestone 7 — Frontend Development (5/5 Implemented):** React 19 + Vite + Tailwind CSS v4 cybersecurity UI with JWT auth & route guards, Security Dashboard, Email/Message/URL detection forms, Results (live handoff + direct reload), Analysis History (server-side pagination & filtering), and read-only Profile (`oxlint`: `0` warnings / `0` errors; `vite build`: PASS; interactive Chrome click-through/console check pending remote debugging).
+
+- **Milestone 8 — Frontend–Backend Integration (3/3 Completed):** Connected authentication (`/api/v1/auth/*`), exact server-side dashboard aggregation & charts (`/api/v1/dashboard/{summary,recent}` — Detection Outcome, Risk Distribution, and Detection Type Breakdown), all three ML detection APIs with strict ObjectId navigation validation (`/api/v1/detect/{email,message,url}`), and persisted results/history views (`/api/v1/history`, including `model_name` persistence for reload consistency). Live end-to-end API/MongoDB verification, **`44/44`** backend tests, `oxlint` (`0` warnings / `0` errors), `vite build`, and all `7/7` Milestone 5 model checksums passed. *(Interactive Chrome click-through remains pending because Chrome remote debugging is unavailable in this environment.)*
+
 **Currently Planned (Next):**
-- **Milestone 6 (Pending):** FastAPI backend implementation, API endpoints, authentication, and MongoDB `scamshield_ai` integration (not yet implemented).
-- **Milestones 7–8 (Pending):** React frontend feature pages and frontend-backend integration (not yet implemented).
+- **Milestone 9:** Dedicated testing, security audit, and interactive browser verification.
+- **Future ML Phase B (Not Started):** Expand message training corpus with modern WhatsApp/social-media task scams, currency-preserving tokenization, and smoothing/model re-evaluation.
 
 ---
 

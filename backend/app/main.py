@@ -31,6 +31,7 @@ from app.database.mongodb import (
     connect_to_mongodb,
     ensure_collections_and_indexes,
 )
+from app.services.auth_service import backfill_missing_account_reference_ids
 from app.services.model_loader import load_all_models
 
 logger = logging.getLogger("scamshield_ai")
@@ -49,6 +50,7 @@ HTTP_STATUS_CODES: dict[int, str] = {
     409: "CONFLICT",
     413: "PAYLOAD_TOO_LARGE",
     422: "VALIDATION_ERROR",
+    429: "RATE_LIMIT_EXCEEDED",
     500: "INTERNAL_ERROR",
     503: "SERVICE_UNAVAILABLE",
 }
@@ -78,6 +80,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app_instance.state.mongo_client = client
             app_instance.state.mongo_db = database
             await ensure_collections_and_indexes(database)
+            backfilled = await backfill_missing_account_reference_ids(database)
+            if backfilled:
+                logger.info("Backfilled account reference IDs for %d existing user(s).", backfilled)
             app_instance.state.ml_models = load_all_models()
             yield
         except Exception:
@@ -114,6 +119,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "Accept"],
     )
+
+    # Defensive HTTP security headers (Milestone 9, Task 9.4)
+    @application.middleware("http")
+    async def add_security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        if request.url.path.startswith(cfg.API_V1_PREFIX):
+            response.headers.setdefault("Cache-Control", "no-store")
+        return response
 
     # Centralized HTTP exception handler
     @application.exception_handler(StarletteHTTPException)

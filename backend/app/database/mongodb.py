@@ -27,6 +27,12 @@ ANALYSIS_HISTORY_COLLECTION = "analysis_history"
 USER_INDEXES: list[IndexModel] = [
     IndexModel([("email", ASCENDING)], unique=True, name="uq_users_email"),
     IndexModel([("created_at", ASCENDING)], name="idx_users_created_at"),
+    IndexModel(
+        [("account_reference_id", ASCENDING)],
+        unique=True,
+        sparse=True,
+        name="uq_users_account_reference_id",
+    ),
 ]
 
 ANALYSIS_HISTORY_INDEXES: list[IndexModel] = [

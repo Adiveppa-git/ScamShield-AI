@@ -17,12 +17,20 @@ from app.api.dependencies import get_current_active_user, get_runtime_settings
 from app.core.config import Settings
 from app.core.security import AuthConfigurationError
 from app.database.mongodb import get_database
-from app.schemas.auth import TokenResponse, UserLogin, UserRegister, UserResponse
+from app.schemas.auth import (
+    TokenResponse,
+    UserLogin,
+    UserProfileUpdate,
+    UserRegister,
+    UserResponse,
+)
 from app.services.auth_service import (
     DuplicateEmailError,
+    InactiveUserError,
     InvalidCredentialsError,
     login_user,
     register_user,
+    update_user_name,
 )
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -96,3 +104,37 @@ async def read_current_user(
 ) -> UserResponse:
     """Return safe profile details for the currently authenticated active user."""
     return current_user
+
+
+@router.patch(
+    "/me",
+    response_model=UserResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Update authenticated user's full name",
+    responses={
+        status.HTTP_401_UNAUTHORIZED: {"description": "Missing, invalid, or expired token."},
+        status.HTTP_403_FORBIDDEN: {"description": "Account is inactive."},
+        status.HTTP_422_UNPROCESSABLE_CONTENT: {
+            "description": "Invalid name or unexpected protected fields supplied."
+        },
+    },
+)
+async def update_current_user_profile(
+    payload: UserProfileUpdate,
+    current_user: UserResponse = Depends(get_current_active_user),
+    database: AsyncDatabase[dict[str, Any]] = Depends(get_database),
+) -> UserResponse:
+    """Update only the authenticated user's full name (derives identity strictly from JWT)."""
+    try:
+        return await update_user_name(database, user_id=current_user.id, name=payload.name)
+    except InvalidCredentialsError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired access token.",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from None
+    except InactiveUserError:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account is inactive.",
+        ) from None

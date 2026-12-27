@@ -80,6 +80,7 @@ def _doc_to_history_item(doc: dict[str, Any]) -> AnalysisHistoryItem:
         recommended_action=str(doc["recommended_action"]),
         input_summary=doc.get("input_summary"),
         channel=doc.get("channel"),
+        model_name=doc.get("model_name"),
         limitations_note=doc.get("limitations_note"),
         created_at=doc["created_at"],
     )
@@ -109,6 +110,7 @@ async def save_analysis_record(
         "recommended_action": result.recommended_action,
         "input_summary": input_summary,
         "channel": result.channel,
+        "model_name": result.model_name,
         "limitations_note": result.limitations_note,
         "created_at": now,
     }

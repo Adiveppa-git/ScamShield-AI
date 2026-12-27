@@ -40,10 +40,20 @@ class Settings(BaseSettings):
     MONGODB_DATABASE: str = "scamshield_ai"
     MONGODB_SERVER_SELECTION_TIMEOUT_MS: int = 5000
 
-    # JWT Authentication configuration (Task 6.3 — never hardcode real secrets in source)
+    # JWT Authentication configuration (Task 6.3 — NEVER hardcode real secrets in source)
     JWT_SECRET_KEY: str = ""
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+
+    # Project-Aware Cybersecurity Assistant configuration (optional LLM — NEVER hardcode keys)
+    ASSISTANT_LLM_PROVIDER: str = "none"
+    ASSISTANT_LLM_API_KEY: str = ""
+    ASSISTANT_LLM_MODEL: str = ""
+    ASSISTANT_LLM_BASE_URL: str = ""
+    ASSISTANT_LLM_TIMEOUT_SECONDS: float = 20.0
+    ASSISTANT_MAX_HISTORY_RECORDS: int = 10
+    ASSISTANT_RATE_LIMIT_REQUESTS: int = 20
+    ASSISTANT_RATE_LIMIT_WINDOW_SECONDS: int = 60
 
     model_config = SettingsConfigDict(
         env_file=str(BACKEND_DIR / ".env"),
@@ -102,6 +112,50 @@ class Settings(BaseSettings):
     def validate_token_expiry(cls, value: int) -> int:
         if value < 1 or value > 1440:
             raise ValueError("ACCESS_TOKEN_EXPIRE_MINUTES must be between 1 and 1440.")
+        return value
+
+    @field_validator("ASSISTANT_LLM_PROVIDER")
+    @classmethod
+    def validate_assistant_provider(cls, value: str) -> str:
+        provider = value.strip().lower() or "none"
+        allowed = {"none", "openai_compatible", "gemini", "anthropic"}
+        if provider not in allowed:
+            raise ValueError(
+                f"ASSISTANT_LLM_PROVIDER must be one of: {', '.join(sorted(allowed))}."
+            )
+        return provider
+
+    @field_validator("ASSISTANT_LLM_API_KEY", "ASSISTANT_LLM_MODEL", "ASSISTANT_LLM_BASE_URL")
+    @classmethod
+    def strip_assistant_strings(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("ASSISTANT_LLM_TIMEOUT_SECONDS")
+    @classmethod
+    def validate_assistant_timeout(cls, value: float) -> float:
+        if value < 2.0 or value > 120.0:
+            raise ValueError("ASSISTANT_LLM_TIMEOUT_SECONDS must be between 2 and 120.")
+        return value
+
+    @field_validator("ASSISTANT_MAX_HISTORY_RECORDS")
+    @classmethod
+    def validate_assistant_history_limit(cls, value: int) -> int:
+        if value < 1 or value > 20:
+            raise ValueError("ASSISTANT_MAX_HISTORY_RECORDS must be between 1 and 20.")
+        return value
+
+    @field_validator("ASSISTANT_RATE_LIMIT_REQUESTS")
+    @classmethod
+    def validate_assistant_rate_requests(cls, value: int) -> int:
+        if value < 1 or value > 300:
+            raise ValueError("ASSISTANT_RATE_LIMIT_REQUESTS must be between 1 and 300.")
+        return value
+
+    @field_validator("ASSISTANT_RATE_LIMIT_WINDOW_SECONDS")
+    @classmethod
+    def validate_assistant_rate_window(cls, value: int) -> int:
+        if value < 5 or value > 3600:
+            raise ValueError("ASSISTANT_RATE_LIMIT_WINDOW_SECONDS must be between 5 and 3600.")
         return value
 
     @model_validator(mode="after")

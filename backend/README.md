@@ -2,8 +2,7 @@
 
 FastAPI backend application for **ScamShield AI – Multi-Channel Cyber Fraud Detection and Investigation Platform**.
 
-> **Current Implementation Scope:** **Milestone 6 COMPLETE (Tasks 6.1–6.5)** — FastAPI application shell, environment config, CORS, error handling, `GET /health`, async PyMongo MongoDB integration, `GET /health/database`, Argon2id/JWT `/api/v1/auth/*`, startup-loaded ML detection APIs `/api/v1/detect/{email,message,url}`, explainable risk scoring & recommendations, and user-isolated analysis history APIs `/api/v1/history`.  
-> Frontend integration (Milestones 7–8) is **not yet implemented**.
+> **Current Implementation Scope:** **Milestone 6 COMPLETE (Tasks 6.1–6.5)** + **Milestone 8, Tasks 8.1–8.3** — FastAPI application shell, environment config, CORS, error handling, `GET /health`, async PyMongo MongoDB integration, `GET /health/database`, Argon2id/JWT `/api/v1/auth/*`, startup-loaded ML detection APIs `/api/v1/detect/{email,message,url}`, explainable risk scoring & recommendations, user-isolated analysis history APIs `/api/v1/history` (now persisting optional `model_name` for consistent reload display), and exact server-side aggregated dashboard endpoints `/api/v1/dashboard/{summary,recent}`.
 
 ---
 
@@ -25,6 +24,7 @@ backend/
 │   │   └── v1/
 │   │       ├── __init__.py  # api_v1_router mounted at /api/v1
 │   │       ├── auth.py      # /api/v1/auth/{register,login,me} router (Task 6.3)
+│   │       ├── dashboard.py # /api/v1/dashboard/{summary,recent} router (Task 8.1)
 │   │       ├── detection.py # /api/v1/detect/{email,message,url} router (Tasks 6.4–6.5)
 │   │       └── history.py   # /api/v1/history & /{analysis_id} router (Task 6.5)
 │   ├── database/
@@ -34,11 +34,13 @@ backend/
 │   ├── schemas/
 │   │   ├── __init__.py
 │   │   ├── auth.py          # UserRegister, UserLogin, UserResponse, TokenResponse (Task 6.3)
+│   │   ├── dashboard.py     # DashboardSummaryResponse & DashboardRecentResponse (Task 8.1)
 │   │   ├── detection.py     # Email/Message/URL request & DetectionResponse schemas (Tasks 6.4–6.5)
 │   │   └── history.py       # AnalysisHistoryItem & PaginatedHistoryResponse (Task 6.5)
 │   ├── services/
 │   │   ├── __init__.py
 │   │   ├── auth_service.py         # Async register/login/current-user MongoDB logic (Task 6.3)
+│   │   ├── dashboard_service.py    # Exact MongoDB $facet summary & recent query service (Task 8.1)
 │   │   ├── detection_service.py    # Independent email/message/URL inference & risk integration (Tasks 6.4–6.5)
 │   │   ├── history_service.py      # Privacy-minimal user-scoped MongoDB history service (Task 6.5)
 │   │   ├── model_loader.py         # One-time startup loader for M5 models & preprocessors (Task 6.4)
@@ -48,10 +50,12 @@ backend/
 │   └── tests/
 ├── datasets/                # Raw & processed datasets (Milestones 3–4)
 ├── tests/
-│   ├── test_auth.py             # Task 6.3 unit + optional live MongoDB auth tests
-│   ├── test_database.py         # Task 6.2 unit + optional live MongoDB integration tests
-│   ├── test_detection.py        # Task 6.4 model loading, inference & API tests
-│   └── test_risk_and_history.py # Task 6.5 risk scoring, explanations & history isolation tests
+│   ├── test_auth.py                         # Task 6.3 unit + optional live MongoDB auth tests
+│   ├── test_dashboard.py                    # Task 8.1 dashboard aggregation & isolation tests
+│   ├── test_database.py                     # Task 6.2 unit + optional live MongoDB integration tests
+│   ├── test_detection.py                    # Task 6.4 model loading, inference & API tests
+│   ├── test_risk_and_history.py             # Task 6.5 risk scoring, explanations & history isolation tests
+│   └── test_whatsapp_task_scam_regression.py # Phase A WhatsApp task-scam regression tests
 ├── venv/                    # Python 3.10.11 virtual environment (gitignored)
 ├── .env.example             # Safe placeholder env configuration
 └── requirements.txt
@@ -298,22 +302,24 @@ From `backend/`:
 
 ```powershell
 # Unit & API tests (no live MongoDB required)
-.\venv\Scripts\python.exe -m unittest tests/test_database.py tests/test_auth.py tests/test_detection.py tests/test_risk_and_history.py -v
+.\venv\Scripts\python.exe -m unittest tests/test_database.py tests/test_auth.py tests/test_detection.py tests/test_risk_and_history.py tests/test_whatsapp_task_scam_regression.py tests/test_dashboard.py -v
 
-# Full suite including live MongoDB integration tests (auto-cleans synthetic records)
+# Full suite including live MongoDB integration tests (44 tests, auto-cleans synthetic records)
 $env:RUN_LIVE_MONGO_TESTS="1"
-.\venv\Scripts\python.exe -m unittest tests/test_database.py tests/test_auth.py tests/test_detection.py tests/test_risk_and_history.py -v
+.\venv\Scripts\python.exe -m unittest tests/test_database.py tests/test_auth.py tests/test_detection.py tests/test_risk_and_history.py tests/test_whatsapp_task_scam_regression.py tests/test_dashboard.py -v
 ```
 
 ---
 
 ## 7. Risk Scoring, Explanations & Analysis History (Task 6.5)
 
-### Risk Scoring Methodology
-`app/services/risk_scoring_service.py` computes an explainable integer `risk_score` (`0–100`) **strictly separate** from `model_confidence` (it does **not** multiply confidence by `100`):
+### Risk Scoring Methodology (Updated — Phase A)
+`app/services/risk_scoring_service.py` computes an explainable integer `risk_score` (`0–100`) **strictly separate** from `model_confidence` (it does **not** multiply confidence by `100`) and deduplicates indicators to prevent double-counting:
 
-- **Flagged (`phishing` / `scam`):** Base `30` + `round(model_confidence * 34)` + grounded indicator score (severe indicators `+10`, standard indicators `+6`, capped at `36`).
-- **Legitimate:** `round((1 - model_confidence) * 24)` + grounded indicator score (capped at `35`), hard-capped at **`59`** so legitimate content is never escalated to High risk without cause.
+- **Flagged (`phishing` / `scam`):** Base `30` + `round(model_confidence * 34)` + grounded indicator score (high-severity `+12`, standard `+6`, plus multi-indicator corroboration bonus up to `+12`, capped at `36`).
+- **Legitimate:** `round((1 - model_confidence) * 24)` + grounded indicator score (capped at `50`), hard-capped at **`59`** so legitimate ML predictions are never escalated to High risk without cause.
+- **Phase A message/email indicators added:** Requests for bank/financial account details (removed from general payment regex to prevent double-counting), personal identity information (name/phone/address/Aadhaar/PAN), unusually high daily/weekly/guaranteed earnings (`₹`/`Rs.`/`INR`/`$`/`£`/`€`), and social-media task-based promotional scams.
+- **Cautious recommendations:** Low-risk responses never claim *"No strong indicators were detected"* when any rule indicator fired or `model_confidence < 0.70`.
 - **Thresholds (matching `docs/architecture.md`):**
   - `0–29`: **`Low`**
   - `30–69`: **`Medium`**
@@ -389,7 +395,7 @@ Invoke-RestMethod http://127.0.0.1:8000/health/database
 
 ---
 
-## 9. Available Endpoints (Milestone 6 Complete: Tasks 6.1–6.5)
+## 9. Available Endpoints (Milestone 6 + Task 8.1 Dashboard APIs — 12 Routes)
 
 | Method | Path | Description |
 |---|---|---|
@@ -403,6 +409,8 @@ Invoke-RestMethod http://127.0.0.1:8000/health/database
 | `POST` | `/api/v1/detect/url` | Statically classifies URL, scores risk, explains, and persists history (Bearer JWT required) |
 | `GET` | `/api/v1/history` | Lists paginated history owned by the authenticated user (Bearer JWT required) |
 | `GET` | `/api/v1/history/{analysis_id}` | Returns one analysis record owned by the authenticated user (Bearer JWT required) |
+| `GET` | `/api/v1/dashboard/summary` | Returns exact MongoDB `$facet` totals by channel, risk level, and prediction for the authenticated user (Bearer JWT required) |
+| `GET` | `/api/v1/dashboard/recent` | Returns the authenticated user's newest analysis records (`limit` default `5`, range `1–20`; Bearer JWT required) |
 | `GET` | `/docs` | Interactive Swagger UI API documentation |
 | `GET` | `/openapi.json` | Generated OpenAPI JSON schema (no secrets or credentials exposed) |
 
@@ -455,5 +463,5 @@ HTTP, request validation (`422`), and unexpected internal errors (`500`) return 
 
 ## 10. Next Steps (Not Yet Implemented)
 
-- **Milestones 7–8:** React frontend dashboard, detection pages, history view, profile UI, and backend API integration.
-- **Optional Future Backend Endpoints (per `docs/api-design.md`):** File upload (`POST /api/v1/detect/message/upload`), history delete (`DELETE /api/v1/history/{analysis_id}`), dashboard summary/recent, and profile update.
+- **Milestone 9:** Dedicated end-to-end testing, security hardening audit, and interactive browser verification.
+- **Optional Future Backend Endpoints (per `docs/api-design.md`):** File upload (`POST /api/v1/detect/message/upload`), history delete (`DELETE /api/v1/history/{analysis_id}`), and profile update (`PATCH /api/v1/users/me`).

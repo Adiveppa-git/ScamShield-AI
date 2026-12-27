@@ -1,14 +1,7 @@
 @import "tailwindcss";
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-}
+@import "./themes/soc-console.css";
+/*
+ * Preserved previous themes (inactive backups):
+ *   ./themes/emerald-white.css
+ *   ./themes/emerald-dark.css
+ */

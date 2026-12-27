@@ -1,0 +1,146 @@
+/* ==========================================================================
+ * ScamShield AI — PRESERVED Emerald Security Dark Theme (Inactive)
+ *
+ * Preserved verbatim for visual comparison and easy rollback.
+ * To re-activate, change the theme import in `frontend/src/index.css` to:
+ *   @import "./themes/emerald-dark.css";
+ * ========================================================================== */
+
+@theme {
+  /* Core dark emerald surfaces & borders */
+  --color-navy-950: #071510; /* Main background — deep emerald black */
+  --color-navy-900: #0b1e17; /* Sidebar & Topbar — dark forest green */
+  --color-navy-850: #10271e; /* Cards — emerald surface */
+  --color-navy-800: #143326; /* Elevated cards */
+  --color-navy-700: #1f4536; /* Borders — dark emerald border */
+  --color-navy-600: #28533f; /* Input border */
+
+  /* Accents & text */
+  --color-brand-600: #059669;
+  --color-brand-500: #10b981;
+  --color-brand-400: #34d399;
+
+  --color-teal-500: #10b981;
+  --color-teal-400: #34d399;
+  --color-teal-300: #6ee7b7;
+  --color-teal-200: #a7f3d0;
+  --color-teal-100: #d1fae5;
+
+  --color-slate-100: #ecfdf5;
+  --color-slate-200: #d4ebe0;
+  --color-slate-300: #b8d3c5;
+  --color-slate-400: #a7c4b5;
+  --color-slate-500: #7da190;
+
+  /* Theme-agnostic semantic tokens (shared with emerald-white.css) */
+  --color-ss-bg: #071510;
+  --color-ss-chrome: #0b1e17;
+  --color-ss-surface: #10271e;
+  --color-ss-elevated: #143326;
+  --color-ss-input: #081a13;
+  --color-ss-hover: #174332;
+  --color-ss-border: #1f4536;
+  --color-ss-input-border: #28533f;
+  --color-ss-accent-soft: rgba(16, 185, 129, 0.16);
+  --color-ss-accent-border: rgba(16, 185, 129, 0.35);
+  --color-ss-accent: #34d399;
+  --color-ss-accent-primary: #10b981;
+  --color-ss-text: #ecfdf5;
+  --color-ss-muted: #a7c4b5;
+  --color-ss-on-primary: #041d13;
+
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-color: #1f4536 #071510;
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #071510;
+    background-image:
+      radial-gradient(circle at 10% 4%, rgba(16, 185, 129, 0.08), transparent 34%),
+      radial-gradient(circle at 90% 8%, rgba(5, 150, 105, 0.07), transparent 36%);
+    color: #ecfdf5;
+    font-family: var(--font-sans);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #071510;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1f4536;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #28533f;
+  }
+
+  select option {
+    background-color: #0b1e17;
+    color: #ecfdf5;
+  }
+}
+
+@layer components {
+  .ss-card {
+    @apply rounded-2xl border border-[#1f4536] bg-[#10271e] shadow-lg shadow-black/30;
+  }
+
+  .ss-input {
+    @apply w-full rounded-xl border border-[#28533f] bg-[#081a13] px-3.5 py-2.5 text-sm text-[#ecfdf5] placeholder-[#a7c4b5]/70 transition-colors focus:border-[#34d399] focus:outline-none focus:ring-2 focus:ring-[#34d399]/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .ss-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#10b981] to-[#059669] px-4 py-2.5 text-sm font-semibold text-[#041d13] shadow-sm shadow-black/25 transition-all hover:from-[#34d399] hover:to-[#10b981] focus:outline-none focus:ring-2 focus:ring-[#34d399]/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ss-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#1f4536] bg-[#143326] px-4 py-2.5 text-sm font-medium text-[#34d399] transition-colors hover:border-[#28533f] hover:bg-[#174332] hover:text-[#6ee7b7] focus:outline-none focus:ring-2 focus:ring-[#34d399]/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ss-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#a7c4b5] transition-colors hover:bg-[#174332] hover:text-[#ecfdf5] focus:outline-none focus:ring-2 focus:ring-[#34d399]/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ss-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-2.5 text-sm font-semibold text-rose-200 transition-colors hover:bg-rose-500/25 focus:outline-none focus:ring-2 focus:ring-rose-400/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ss-brand-badge {
+    @apply bg-gradient-to-br from-[#10b981] to-[#059669] text-[#041d13] shadow-sm shadow-black/25;
+  }
+
+  .ss-nav-active {
+    @apply border border-[#10b981]/35 bg-gradient-to-r from-[#10b981]/20 to-[#059669]/10 text-[#34d399];
+  }
+
+  .ss-nav-idle {
+    @apply border border-transparent text-[#a7c4b5] hover:bg-[#174332] hover:text-[#ecfdf5];
+  }
+
+  .ss-filter-active {
+    @apply border-[#34d399]/60 bg-[#10b981]/20 text-[#34d399];
+  }
+
+  .ss-filter-idle {
+    @apply border-[#1f4536] bg-[#081a13] text-[#a7c4b5] hover:border-[#28533f] hover:bg-[#174332] hover:text-[#ecfdf5];
+  }
+
+  .ss-callout-emerald {
+    @apply rounded-xl border border-[#10b981]/30 bg-[#10b981]/10 p-4 text-sm leading-relaxed text-[#d1fae5];
+  }
+}

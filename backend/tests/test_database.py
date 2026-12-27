@@ -197,7 +197,7 @@ class MongoDBUnitTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(
             set(created[USERS_COLLECTION]),
-            {"uq_users_email", "idx_users_created_at"},
+            {"uq_users_email", "idx_users_created_at", "uq_users_account_reference_id"},
         )
         self.assertEqual(
             set(created[ANALYSIS_HISTORY_COLLECTION]),
@@ -213,6 +213,16 @@ class MongoDBUnitTests(unittest.IsolatedAsyncioTestCase):
         email_idx = next(i for i in user_indexes if i.document["name"] == "uq_users_email")
         self.assertTrue(email_idx.document.get("unique"))
         self.assertEqual(list(email_idx.document["key"].items()), [("email", ASCENDING)])
+
+        # Verify users.account_reference_id index is unique & sparse
+        ref_idx = next(
+            i for i in user_indexes if i.document["name"] == "uq_users_account_reference_id"
+        )
+        self.assertTrue(ref_idx.document.get("unique"))
+        self.assertTrue(ref_idx.document.get("sparse"))
+        self.assertEqual(
+            list(ref_idx.document["key"].items()), [("account_reference_id", ASCENDING)]
+        )
 
         # Verify analysis_history compound index direction
         hist_indexes = fresh_cols[ANALYSIS_HISTORY_COLLECTION].create_indexes.await_args.args[0]
@@ -292,11 +302,16 @@ class MongoDBUnitTests(unittest.IsolatedAsyncioTestCase):
         with (
             patch("app.main.connect_to_mongodb", AsyncMock(return_value=(fake_client, fake_db))),
             patch("app.main.ensure_collections_and_indexes", AsyncMock()) as mock_ensure,
+            patch(
+                "app.main.backfill_missing_account_reference_ids",
+                AsyncMock(return_value=0),
+            ) as mock_backfill,
         ):
             async with app.router.lifespan_context(app):
                 self.assertIs(app.state.mongo_client, fake_client)
                 self.assertIs(app.state.mongo_db, fake_db)
                 mock_ensure.assert_awaited_once_with(fake_db)
+                mock_backfill.assert_awaited_once_with(fake_db)
 
         fake_client.close.assert_awaited_once()
         self.assertIsNone(app.state.mongo_client)
@@ -357,6 +372,9 @@ class LiveMongoDBIntegrationTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("uq_users_email", user_idx_info)
             self.assertTrue(user_idx_info["uq_users_email"].get("unique"))
             self.assertIn("idx_users_created_at", user_idx_info)
+            self.assertIn("uq_users_account_reference_id", user_idx_info)
+            self.assertTrue(user_idx_info["uq_users_account_reference_id"].get("unique"))
+            self.assertTrue(user_idx_info["uq_users_account_reference_id"].get("sparse"))
 
             # Verify analysis_history indexes
             hist_idx_info = await app.state.mongo_db[ANALYSIS_HISTORY_COLLECTION].index_information()

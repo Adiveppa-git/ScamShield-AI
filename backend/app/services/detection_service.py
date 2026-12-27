@@ -57,7 +57,23 @@ _SUSPENSION_THREAT_RE = re.compile(
     re.IGNORECASE,
 )
 _PAYMENT_REQUEST_RE = re.compile(
-    r"\b(?:wire transfer|gift card|crypto|bitcoin|pay\s+now|payment\s+(?:due|required|failed|link)|send\s+money|bank\s+details|upi|refund|invoice\s+overdue)\b",
+    r"\b(?:wire transfer|gift card|crypto|bitcoin|pay\s+now|payment\s+(?:due|required|failed|link)|send\s+money|upi|refund|invoice\s+overdue)\b",
+    re.IGNORECASE,
+)
+_BANK_DETAILS_REQUEST_RE = re.compile(
+    r"\b(?:bank\s+(?:account\s+)?details|account\s+number|routing\s+number|ifsc(?:\s+code)?|iban|swift\s+code|sort\s+code|debit\s+card\s+details|credit\s+card\s+details|card\s+details|upi\s+(?:id|pin))\b",
+    re.IGNORECASE,
+)
+_PII_REQUEST_RE = re.compile(
+    r"(?:\b(?:send|share|provide|submit|reply\s+with|enter|confirm|give)\b.{0,55}\b(?:full\s+name|phone\s+number|mobile\s+number|home\s+address|residential\s+address|postal\s+address|mailing\s+address|date\s+of\s+birth|aadhaar|aadhar|pan\s+(?:card|number)|passport\s+number|voter\s+id|driving\s+licen[cs]e)\b|\b(?:aadhaar|aadhar|pan\s+card|pan\s+number|passport\s+number)\b)",
+    re.IGNORECASE,
+)
+_HIGH_EARNINGS_RE = re.compile(
+    r"(?:\b(?:earn|make|win|get\s+paid)\s+(?:up\s+to\s+|over\s+|around\s+)?(?:₹|rs\.?|inr|\$|£|€)\s?\d[\d,]*(?:\.\d+)?\s*(?:daily|per\s+day|a\s+day|every\s+day|weekly|per\s+week)\b|\b(?:guaranteed|easy|passive|instant)\s+(?:daily\s+|weekly\s+|monthly\s+)?(?:income|earnings|money|profit|returns?)\b|\b(?:earn|make)\s+(?:money|income|cash)\s+(?:easily|daily|from\s+home)\s+(?:with\s+no\s+experience|guaranteed)\b)",
+    re.IGNORECASE,
+)
+_TASK_SCAM_RE = re.compile(
+    r"\b(?:lik(?:e|ing)\s+(?:posts?|videos?|pages?|reels?|products?)|shar(?:e|ing)\s+(?:product\s+)?links?|rat(?:e|ing)\s+(?:products?|apps?|hotels?|reviews?)|subscrib(?:e|ing)\s+and\s+earn|watch(?:ing)?\s+videos?\s+(?:and|to)\s+earn|simple\s+online\s+tasks?|paid\s+promotional\s+campaign)\b",
     re.IGNORECASE,
 )
 _PRIZE_REWARD_RE = re.compile(
@@ -172,6 +188,10 @@ def _extract_email_indicators(subject: str, body: str) -> list[str]:
         indicators.append("References credentials, account verification, or sensitive personal/financial information.")
     if _SUSPENSION_THREAT_RE.search(combined):
         indicators.append("Mentions account suspension, locking, deactivation, or unauthorized activity.")
+    if _BANK_DETAILS_REQUEST_RE.search(combined):
+        indicators.append("Requests bank or financial account details.")
+    if _PII_REQUEST_RE.search(combined):
+        indicators.append("Requests personal identity information (name, phone, address, or government ID).")
     if _PAYMENT_REQUEST_RE.search(combined):
         indicators.append("Contains payment, transfer, refund, or billing demand phrasing.")
     if _IMPERSONATION_RE.search(combined):
@@ -187,8 +207,16 @@ def _extract_message_indicators(text: str) -> list[str]:
         indicators.append("Uses urgent or time-pressure phrasing.")
     if _OTP_RE.search(text):
         indicators.append("Requests or references an OTP, verification code, password, or PIN.")
+    if _BANK_DETAILS_REQUEST_RE.search(text):
+        indicators.append("Requests bank or financial account details.")
+    if _PII_REQUEST_RE.search(text):
+        indicators.append("Requests personal identity information (name, phone, address, or government ID).")
     if _PAYMENT_REQUEST_RE.search(text):
         indicators.append("Contains payment, money-transfer, gift-card, or refund language.")
+    if _HIGH_EARNINGS_RE.search(text):
+        indicators.append("Promises unusually high daily/weekly earnings or guaranteed income.")
+    if _TASK_SCAM_RE.search(text):
+        indicators.append("Describes social-media task-based promotional or earning activity commonly used in scams.")
     if _PRIZE_REWARD_RE.search(text):
         indicators.append("Contains prize, lottery, free-reward, or claim-now wording.")
     if _IMPERSONATION_RE.search(text):
