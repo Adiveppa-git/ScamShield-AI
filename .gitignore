@@ -55,11 +55,6 @@ backend/datasets/processed/quality/
 !backend/datasets/processed/final/message/
 
 # ==========================================
-# Local-only reports
-# ==========================================
-EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md
-
-# ==========================================
 # Pending review - backend tests
 # ==========================================
 backend/tests/test_account_reference_id.py

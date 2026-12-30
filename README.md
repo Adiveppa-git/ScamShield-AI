@@ -1,4 +1,4 @@
-﻿# ScamShield AI
+# ScamShield AI
 
 **Multi-Channel Cyber Fraud Detection and Investigation Platform**
 
@@ -445,7 +445,9 @@ ScamShield-AI/
 │   ├── datasets/                # Raw & processed email, message, and URL datasets
 │   ├── tests/                   # Unit, API, regression, KB, RAG, educational & live MongoDB tests
 │   └── requirements.txt
-├── docs/                        # Architecture, database, API & structure specifications
+├── docs/                        # Architecture, database, API, structure specs & reports
+│   ├── AI-Assistant-Reports/    # Technical, milestone, RAG, assistant & fix reports
+│   └── weekly-reports/          # Weekly project progress reports
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -460,7 +462,6 @@ ScamShield-AI/
 │   ├── package.json
 │   └── vite.config.js
 ├── .gitignore
-├── EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md
 └── README.md
 ```
 
@@ -472,7 +473,7 @@ ScamShield-AI/
 - [docs/database-design.md](docs/database-design.md) — MongoDB collections and index design
 - [docs/api-design.md](docs/api-design.md) — API endpoint specifications
 - [docs/project-structure.md](docs/project-structure.md) — Folder structure and module responsibilities
-- [EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md](EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md) — Generalized educational RAG composer report & verification metrics
+- [docs/AI-Assistant-Reports/EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md](docs/AI-Assistant-Reports/EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md) — Generalized educational RAG composer report & verification metrics
 - [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md) · [backend/datasets/README.md](backend/datasets/README.md)
 - [backend/datasets/processed/quality/data_quality_report.md](backend/datasets/processed/quality/data_quality_report.md)
 - [backend/datasets/processed/normalization_report.md](backend/datasets/processed/normalization_report.md)
