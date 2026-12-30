@@ -32,5 +32,6 @@ export const ENDPOINTS = {
   ASSISTANT: {
     CONTEXT: '/assistant/context',
     CHAT: '/assistant/chat',
+    STREAM: '/assistant/chat/stream',
   },
 }

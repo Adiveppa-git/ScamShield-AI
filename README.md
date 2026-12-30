@@ -1,4 +1,4 @@
-# ScamShield AI
+﻿# ScamShield AI
 
 **Multi-Channel Cyber Fraud Detection and Investigation Platform**
 

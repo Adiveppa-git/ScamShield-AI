@@ -51,6 +51,13 @@ class Settings(BaseSettings):
     ASSISTANT_LLM_MODEL: str = ""
     ASSISTANT_LLM_BASE_URL: str = ""
     ASSISTANT_LLM_TIMEOUT_SECONDS: float = 20.0
+    ASSISTANT_LLM_FALLBACK: str = "guided_local"
+    # Isolated Google Gemini Foundation configuration (M1 — disabled by default)
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = ""
+    GEMINI_ENABLED: bool = False
+    GEMINI_TIMEOUT_SECONDS: float = 30.0
+    GEMINI_MAX_OUTPUT_TOKENS: int = 2048
     ASSISTANT_MAX_HISTORY_RECORDS: int = 10
     ASSISTANT_RATE_LIMIT_REQUESTS: int = 20
     ASSISTANT_RATE_LIMIT_WINDOW_SECONDS: int = 60
@@ -125,10 +132,32 @@ class Settings(BaseSettings):
             )
         return provider
 
-    @field_validator("ASSISTANT_LLM_API_KEY", "ASSISTANT_LLM_MODEL", "ASSISTANT_LLM_BASE_URL")
+    @field_validator("ASSISTANT_LLM_API_KEY", "ASSISTANT_LLM_MODEL", "ASSISTANT_LLM_BASE_URL", "GEMINI_API_KEY", "GEMINI_MODEL")
     @classmethod
     def strip_assistant_strings(cls, value: str) -> str:
         return value.strip()
+
+    @field_validator("ASSISTANT_LLM_FALLBACK")
+    @classmethod
+    def validate_assistant_fallback(cls, value: str) -> str:
+        mode = value.strip().lower() or "guided_local"
+        if mode != "guided_local":
+            raise ValueError("ASSISTANT_LLM_FALLBACK must be 'guided_local'.")
+        return mode
+
+    @field_validator("GEMINI_TIMEOUT_SECONDS")
+    @classmethod
+    def validate_gemini_timeout(cls, value: float) -> float:
+        if value < 2.0 or value > 120.0:
+            raise ValueError("GEMINI_TIMEOUT_SECONDS must be between 2 and 120.")
+        return value
+
+    @field_validator("GEMINI_MAX_OUTPUT_TOKENS")
+    @classmethod
+    def validate_gemini_max_tokens(cls, value: int) -> int:
+        if value < 64 or value > 8192:
+            raise ValueError("GEMINI_MAX_OUTPUT_TOKENS must be between 64 and 8192.")
+        return value
 
     @field_validator("ASSISTANT_LLM_TIMEOUT_SECONDS")
     @classmethod

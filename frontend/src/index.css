@@ -1,5 +1,44 @@
 @import "tailwindcss";
 @import "./themes/soc-console.css";
+/* Ensure Tailwind v4 scans the assistant component even if excluded by Git */
+@source "./components/assistant/ScamShieldAssistant.jsx";
+
+@keyframes ss-assistant-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ss-assistant-panel-enter {
+  animation: ss-assistant-panel-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ss-assistant-launcher-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ss-assistant-launcher-enter {
+  animation: ss-assistant-launcher-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-assistant-panel-enter,
+  .ss-assistant-launcher-enter {
+    animation: none;
+  }
+}
 /*
  * Preserved previous themes (inactive backups):
  *   ./themes/emerald-white.css
