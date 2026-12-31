@@ -65,12 +65,38 @@ def _extract_status_code(exc: Exception) -> int | None:
     return None
 
 
+def _extract_retry_after(exc: Exception) -> float | None:
+    """Safely extract numeric Retry-After seconds from an SDK/HTTP exception if present."""
+    resp = getattr(exc, "response", None)
+    headers = getattr(resp, "headers", None) if resp is not None else getattr(exc, "headers", None)
+    if headers is None:
+        return None
+    raw = None
+    if isinstance(headers, dict):
+        for k, v in headers.items():
+            if str(k).lower() == "retry-after":
+                raw = v
+                break
+    elif hasattr(headers, "get"):
+        raw = headers.get("Retry-After") or headers.get("retry-after")
+    if raw is None:
+        return None
+    try:
+        val = float(str(raw).strip())
+        if val >= 0.0:
+            return min(val, 5.0)  # Hard safety cap to avoid hanging requests
+    except (TypeError, ValueError):
+        return None
+    return None
+
+
 def _classify_exception(exc: Exception, *, api_key: str) -> LLMError:
     """Translate raw SDK/HTTP/network exceptions into safe typed `LLMError`s."""
     if isinstance(exc, LLMError):
         return exc
 
     status_code = _extract_status_code(exc)
+    retry_after = _extract_retry_after(exc)
     exc_name = type(exc).__name__.lower()
     raw_msg = redact_secret_value(str(exc), known_secrets=(api_key,))
     low_msg = raw_msg.lower()
@@ -101,6 +127,7 @@ def _classify_exception(exc: Exception, *, api_key: str) -> LLMError:
         return LLMRateLimitError(
             "Gemini API rate limit or quota exceeded. Please retry later.",
             provider="gemini",
+            retry_after_seconds=retry_after,
         )
 
     if any(
@@ -114,11 +141,18 @@ def _classify_exception(exc: Exception, *, api_key: str) -> LLMError:
             retryable=True,
         )
 
+    if status_code == 404 or "model not found" in low_msg or "not supported" in low_msg:
+        return LLMConfigurationError(
+            "Configured GEMINI_MODEL was not found or is unsupported by the Gemini API.",
+            provider="gemini",
+        )
+
     return LLMProviderError(
         f"Gemini API request failed ({type(exc).__name__}).",
         code="provider_error",
         provider="gemini",
         retryable=bool(status_code and status_code >= 500),
+        retry_after_seconds=retry_after,
     )
 
 
@@ -146,17 +180,80 @@ class GeminiProvider(BaseLLMProvider):
         model: str,
         timeout_seconds: float = 30.0,
         default_max_output_tokens: int = 2048,
+        max_retries: int = 0,
+        retry_backoff_seconds: float = 0.25,
+        sleep_fn: Callable[[float], None] | None = None,
         client_factory: ClientFactory | None = None,
     ) -> None:
         self._api_key = (api_key or "").strip()
         self.model = (model or "").strip()
         self.timeout_seconds = float(timeout_seconds)
         self.default_max_output_tokens = int(default_max_output_tokens)
+        self.max_retries = max(0, min(int(max_retries), 3))
+        self.retry_backoff_seconds = max(0.0, min(float(retry_backoff_seconds), 5.0))
+        self._sleep_fn: Callable[[float], None] = sleep_fn or time.sleep
         self._client_factory: ClientFactory = client_factory or _default_client_factory
         self._client: Any | None = None
 
     def is_configured(self) -> bool:
         return bool(self._api_key and self.model)
+
+    def health_status(self) -> dict[str, Any]:
+        """Return safe configuration readiness without network calls or secrets."""
+        return {
+            "provider": self.provider_name,
+            "configured": self.is_configured(),
+            "api_key_set": bool(self._api_key),
+            "model": self.model or None,
+            "timeout_seconds": self.timeout_seconds,
+            "default_max_output_tokens": self.default_max_output_tokens,
+            "max_retries": self.max_retries,
+        }
+
+    def count_tokens(
+        self,
+        contents: str,
+        *,
+        system_instruction: str | None = None,
+        model: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> int | None:
+        """Count tokens using the official Gemini SDK `models.count_tokens()` API.
+
+        Returns `None` only if the SDK response omits `total_tokens`; raises typed
+        `LLMError` on configuration/SDK failures so callers can decide whether to
+        fall back to a heuristic estimator.
+        """
+        text = (contents or "").strip()
+        if not text:
+            return 0
+        if not self._api_key:
+            raise LLMConfigurationError("GEMINI_API_KEY is not configured.", provider=self.provider_name)
+        selected_model = (model or self.model or "").strip()
+        if not selected_model:
+            raise LLMConfigurationError(
+                "GEMINI_MODEL is not configured. Specify a valid Gemini model identifier.",
+                provider=self.provider_name,
+            )
+        combined_text = (
+            f"{system_instruction.strip()}\n\n{text}"
+            if system_instruction and system_instruction.strip()
+            else text
+        )
+        timeout = float(timeout_seconds or self.timeout_seconds)
+        try:
+            client = self._get_client(timeout)
+            response = client.models.count_tokens(
+                model=selected_model,
+                contents=combined_text,
+            )
+        except Exception as exc:
+            safe_err = _classify_exception(exc, api_key=self._api_key)
+            logger.warning("Gemini count_tokens failed code=%s model=%s", safe_err.code, selected_model)
+            raise safe_err from None
+
+        total = _extract_token_int(response, "total_tokens", "total_token_count")
+        return total
 
     def _get_client(self, timeout_seconds: float) -> Any:
         if not self._api_key:
@@ -224,25 +321,62 @@ class GeminiProvider(BaseLLMProvider):
         )
 
         t0 = time.perf_counter()
-        try:
-            client = self._get_client(timeout)
-            response = client.models.generate_content(
-                model=selected_model,
-                contents=prompt,
-                config=config,
-            )
-        except Exception as exc:
-            safe_err = _classify_exception(exc, api_key=self._api_key)
-            logger.warning(
-                "Gemini generation failed code=%s retryable=%s model=%s",
-                safe_err.code,
-                safe_err.retryable,
-                selected_model,
-            )
-            raise safe_err from None
+        response: Any = None
+        last_err: LLMError | None = None
+        attempts = 1 + self.max_retries
+        for attempt in range(attempts):
+            try:
+                client = self._get_client(timeout)
+                response = client.models.generate_content(
+                    model=selected_model,
+                    contents=prompt,
+                    config=config,
+                )
+                last_err = None
+                break
+            except Exception as exc:
+                safe_err = _classify_exception(exc, api_key=self._api_key)
+                last_err = safe_err
+                can_retry = safe_err.retryable and attempt < self.max_retries
+                logger.warning(
+                    "Gemini generation failed code=%s retryable=%s attempt=%d/%d model=%s",
+                    safe_err.code,
+                    safe_err.retryable,
+                    attempt + 1,
+                    attempts,
+                    selected_model,
+                )
+                if not can_retry:
+                    raise safe_err from None
+                delay = (
+                    safe_err.retry_after_seconds
+                    if safe_err.retry_after_seconds is not None
+                    else min(5.0, self.retry_backoff_seconds * (2 ** attempt))
+                )
+                if delay > 0.0:
+                    self._sleep_fn(delay)
+
+        if last_err is not None:
+            raise last_err
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        text = str(getattr(response, "text", None) or "").strip()
+        if response is None or (not hasattr(response, "text") and not isinstance(response, dict)):
+            raise LLMProviderError(
+                "Gemini API returned a malformed response object.",
+                code="provider_error",
+                provider=self.provider_name,
+                retryable=False,
+            )
+
+        raw_text = response.get("text") if isinstance(response, dict) else getattr(response, "text", None)
+        if raw_text is not None and not isinstance(raw_text, str):
+            raise LLMProviderError(
+                "Gemini API returned a malformed non-string text payload.",
+                code="provider_error",
+                provider=self.provider_name,
+                retryable=False,
+            )
+        text = (raw_text or "").strip()
         if not text:
             raise LLMProviderError(
                 "Gemini API returned an empty text response.",
@@ -252,16 +386,34 @@ class GeminiProvider(BaseLLMProvider):
             )
 
         finish_reason: str | None = None
-        candidates = getattr(response, "candidates", None) or []
-        if candidates:
-            raw_reason = getattr(candidates[0], "finish_reason", None)
+        candidates = (
+            response.get("candidates")
+            if isinstance(response, dict)
+            else getattr(response, "candidates", None)
+        )
+        if isinstance(candidates, (list, tuple)) and candidates:
+            first = candidates[0]
+            raw_reason = first.get("finish_reason") if isinstance(first, dict) else getattr(first, "finish_reason", None)
             if raw_reason is not None:
                 finish_reason = str(raw_reason)
 
-        usage = getattr(response, "usage_metadata", None)
+        usage = (
+            response.get("usage_metadata")
+            if isinstance(response, dict)
+            else getattr(response, "usage_metadata", None)
+        )
         input_tokens = _extract_token_int(usage, "prompt_token_count", "input_tokens")
         output_tokens = _extract_token_int(usage, "candidates_token_count", "output_tokens")
         total_tokens = _extract_token_int(usage, "total_token_count", "total_tokens")
+
+        response_id_raw = (
+            response.get("response_id")
+            if isinstance(response, dict)
+            else getattr(response, "response_id", None)
+        )
+        meta: dict[str, Any] = {}
+        if isinstance(response_id_raw, str) and response_id_raw.strip():
+            meta["provider_request_id"] = response_id_raw.strip()
 
         logger.info(
             "Gemini generation succeeded model=%s latency_ms=%.2f output_tokens=%s",
@@ -279,6 +431,7 @@ class GeminiProvider(BaseLLMProvider):
             input_tokens=input_tokens,
             output_tokens=output_tokens,
             total_tokens=total_tokens,
+            metadata=meta,
         )
 
     def __repr__(self) -> str:

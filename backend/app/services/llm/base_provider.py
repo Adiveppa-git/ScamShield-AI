@@ -17,6 +17,7 @@ LLMErrorCode = Literal[
     "network_error",
     "provider_error",
     "empty_response",
+    "token_limit_exceeded",
 ]
 
 # Defense-in-depth secret scrubber for exception messages & logs
@@ -51,11 +52,13 @@ class LLMError(RuntimeError):
         code: LLMErrorCode = "provider_error",
         provider: str = "unknown",
         retryable: bool = False,
+        retry_after_seconds: float | None = None,
     ) -> None:
         super().__init__(redact_secret_value(message))
         self.code: LLMErrorCode = code
         self.provider = provider
         self.retryable = retryable
+        self.retry_after_seconds = retry_after_seconds
 
 
 class LLMConfigurationError(LLMError):
@@ -74,8 +77,20 @@ class LLMAuthError(LLMError):
 
 
 class LLMRateLimitError(LLMError):
-    def __init__(self, message: str, *, provider: str = "unknown") -> None:
-        super().__init__(message, code="rate_limit", provider=provider, retryable=True)
+    def __init__(
+        self,
+        message: str,
+        *,
+        provider: str = "unknown",
+        retry_after_seconds: float | None = None,
+    ) -> None:
+        super().__init__(
+            message,
+            code="rate_limit",
+            provider=provider,
+            retryable=True,
+            retry_after_seconds=retry_after_seconds,
+        )
 
 
 class LLMTimeoutError(LLMError):
@@ -91,8 +106,15 @@ class LLMProviderError(LLMError):
         code: LLMErrorCode = "provider_error",
         provider: str = "unknown",
         retryable: bool = False,
+        retry_after_seconds: float | None = None,
     ) -> None:
-        super().__init__(message, code=code, provider=provider, retryable=retryable)
+        super().__init__(
+            message,
+            code=code,
+            provider=provider,
+            retryable=retryable,
+            retry_after_seconds=retry_after_seconds,
+        )
 
 
 @dataclass(frozen=True)

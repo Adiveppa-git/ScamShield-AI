@@ -174,10 +174,10 @@ export default function Topbar() {
           </div>
         </Link>
 
-        {/* Desktop horizontal navigation (lg and above) */}
+        {/* Desktop horizontal navigation (xl and above) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden h-full min-w-0 items-center gap-0.5 lg:flex xl:gap-1"
+          className="hidden h-full min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1"
         >
           {PRIMARY_NAV.map((item) => (
             <HorizontalNavLink key={item.to} {...item} />
@@ -186,10 +186,10 @@ export default function Topbar() {
 
         {/* Right utility controls */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Full API status badge on tablet (where nav is on row 2) and xl+ desktop */}
+          {/* Full API status badge on tablet/laptop (2-row nav) and 2xl+ desktop */}
           <Badge
             variant={statusMeta.variant}
-            className={`hidden md:inline-flex lg:hidden xl:inline-flex ${
+            className={`hidden md:inline-flex xl:hidden 2xl:inline-flex ${
               apiStatus === 'connected' ? 'border-ss-blue-border/80' : ''
             }`.trim()}
             aria-live="polite"
@@ -204,9 +204,9 @@ export default function Topbar() {
             <span className="whitespace-nowrap">{statusMeta.label}</span>
           </Badge>
 
-          {/* Compact API status icon indicator at narrow desktop (lg only) */}
+          {/* Compact API status icon indicator at xl desktop (1280px–1535px) */}
           <span
-            className={`hidden h-8 w-8 items-center justify-center rounded-md border bg-ss-surface lg:inline-flex xl:hidden ${
+            className={`hidden h-8 w-8 items-center justify-center rounded-md border bg-ss-surface xl:inline-flex 2xl:hidden ${
               apiStatus === 'connected'
                 ? 'border-ss-blue-border/80 text-ss-blue-light'
                 : apiStatus === 'disconnected'
@@ -230,7 +230,7 @@ export default function Topbar() {
             className="hidden items-center gap-1.5 rounded-md border border-ss-border bg-ss-surface px-2 py-1.5 text-xs font-medium text-ss-text transition-colors duration-150 hover:border-ss-blue-border hover:bg-ss-blue-soft sm:inline-flex"
           >
             <UserCircle2 className="h-3.5 w-3.5 shrink-0 text-ss-accent" aria-hidden="true" />
-            <span className="hidden max-w-[100px] truncate md:inline lg:hidden xl:inline 2xl:max-w-[160px]">
+            <span className="hidden max-w-[100px] truncate md:inline xl:hidden 2xl:inline 2xl:max-w-[160px]">
               {isAuthenticated && user?.name ? user.name : 'Sign In'}
             </span>
           </Link>
@@ -245,7 +245,7 @@ export default function Topbar() {
               aria-label="Sign out"
             >
               <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden whitespace-nowrap md:inline lg:hidden xl:inline">
+              <span className="hidden whitespace-nowrap md:inline xl:hidden 2xl:inline">
                 Sign Out
               </span>
             </button>
@@ -269,10 +269,10 @@ export default function Topbar() {
         </div>
       </div>
 
-      {/* Tablet compact horizontal navigation row (md to lg) */}
+      {/* Tablet & narrow-desktop compact horizontal navigation row (md to xl) */}
       <nav
         aria-label="Compact primary navigation"
-        className="hidden h-10 w-full items-center justify-center gap-1 overflow-x-auto border-t border-ss-border/80 bg-ss-chrome/90 px-4 md:flex lg:hidden"
+        className="hidden h-10 w-full items-center justify-center gap-1 overflow-x-auto border-t border-ss-border/80 bg-ss-chrome/90 px-4 md:flex xl:hidden"
       >
         {PRIMARY_NAV.map((item) => (
           <HorizontalNavLink key={item.to} {...item} compact />
@@ -307,7 +307,7 @@ export default function Topbar() {
                 <NavLink
                   key={to}
                   to={to}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-r-md px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                       isActive ? 'ss-mobile-nav-active' : 'ss-mobile-nav-idle'

@@ -42,6 +42,14 @@ _OFFICIAL_SOURCE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("RBI", re.compile(r"(?i)\breserve\s+bank\s+of\s+india|\brbi\s+report\b")),
 ]
 
+# Canonical acronym/domain aliases strictly tied to `validated_sources` so accurate
+# expansions like source_id="RBI" -> "Reserve Bank of India" are NOT falsely rejected.
+_ORG_SOURCE_ALIAS_PATTERNS: dict[str, re.Pattern[str]] = {
+    "RBI": re.compile(r"(?i)\b(?:rbi|rbi\.org\.in)\b"),
+    "FBI IC3": re.compile(r"(?i)\b(?:fbi|ic3|ic3\.gov)\b"),
+    "CERT-In": re.compile(r"(?i)\b(?:cert[- ]?in|cert-in\.org\.in)\b"),
+}
+
 # Metric-claim context cues (only flag percentages presented as model/dataset/benchmark metrics!)
 _METRIC_CLAIM_RE = re.compile(
     r"(?i)\b(?:accuracy|precision|recall|f1[\s-]*score|f1|roc[\s-]*auc|pr[\s-]*auc|detection\s+rate|false\s+positive\s+rate|error\s+rate|benchmark)\b"
@@ -216,16 +224,29 @@ class GroundingValidator:
                         validated_sources=validated_sources,
                     )
 
-            # 2b. Reject fabricated official organization citations absent from evidence
+            # 2b. Reject fabricated official organization citations absent from evidence OR allowed_sources
+            # Normalize underscores (e.g. "UK_NCSC" -> "UK NCSC") and include source URLs so real
+            # retrieved sources are matched accurately while ungrounded orgs remain rejected.
+            sources_blob = " ".join(
+                f"{s.get('source_id', '')} {s.get('organization', '')} {s.get('url', '')}"
+                for s in validated_sources
+            )
+            norm_sources_blob = sources_blob.replace("_", " ")
+            org_allow_blob = f"{evidence_blob}\n{sources_blob}".replace("_", " ")
             for org_name, pat in _OFFICIAL_SOURCE_PATTERNS:
-                if pat.search(text or "") and not pat.search(evidence_blob):
-                    # Allow naming an org in India context only if India resource is in evidence
-                    return GroundingValidationResult(
-                        valid=False,
-                        stage_failed="grounding_validation",
-                        issues=[f"unsupported_source:{org_name}"],
-                        validated_sources=validated_sources,
-                    )
+                if not pat.search(text or ""):
+                    continue
+                if pat.search(org_allow_blob):
+                    continue
+                alias_pat = _ORG_SOURCE_ALIAS_PATTERNS.get(org_name)
+                if alias_pat and alias_pat.search(norm_sources_blob):
+                    continue
+                return GroundingValidationResult(
+                    valid=False,
+                    stage_failed="grounding_validation",
+                    issues=[f"unsupported_source:{org_name}"],
+                    validated_sources=validated_sources,
+                )
 
             # 2c. Reject unsupported model/benchmark percentage claims absent from evidence
             for sent in re.split(r"(?<=[.!?])\s+|\n+", text or ""):

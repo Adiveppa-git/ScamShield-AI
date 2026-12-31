@@ -62,6 +62,23 @@ class Settings(BaseSettings):
     ASSISTANT_RATE_LIMIT_REQUESTS: int = 20
     ASSISTANT_RATE_LIMIT_WINDOW_SECONDS: int = 60
 
+    # Centralized Dense Embedding Model configuration (Milestone 10, Task 10.6)
+    EMBEDDING_MODEL_NAME: str = "BAAI/bge-small-en-v1.5"
+    EMBEDDING_MODEL_REPO: str = "Qdrant/bge-small-en-v1.5-onnx-Q"
+    EMBEDDING_MODEL_REVISION: str = "aa8f8b060edb00e03bfdd08813a2949946c8ba55"
+    EMBEDDING_DEVICE: str = "cpu"
+    EMBEDDING_DIMENSION: int = 384
+    EMBEDDING_BATCH_SIZE: int = 16
+    EMBEDDING_NORMALIZE: bool = True
+    EMBEDDING_CACHE_DIR: str = ""
+
+    # Centralized Vector Database configuration (Milestone 10, Task 10.8 — Qdrant local embedded)
+    VECTOR_STORE_PROVIDER: str = "qdrant_local"
+    VECTOR_STORE_PATH: str = str(BACKEND_DIR / "artifacts" / "vector_store")
+    VECTOR_STORE_COLLECTION: str = "scamshield_knowledge_base"
+    VECTOR_STORE_DIMENSION: int = 384
+    VECTOR_STORE_DISTANCE: str = "cosine"
+
     model_config = SettingsConfigDict(
         env_file=str(BACKEND_DIR / ".env"),
         env_file_encoding="utf-8",

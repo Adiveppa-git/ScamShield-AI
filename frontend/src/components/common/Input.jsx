@@ -23,13 +23,18 @@ export default function Input({
         )}
         <input
           id={id}
+          aria-invalid={error ? 'true' : undefined}
           className={`ss-input ${Icon ? 'pl-10' : ''} ${
             error ? 'border-rose-500/70 focus:border-rose-400 focus:ring-rose-500/25' : ''
           } ${className}`.trim()}
           {...props}
         />
       </div>
-      {error && <p className="text-xs text-rose-300">{error}</p>}
+      {error && (
+        <p role="alert" className="text-xs text-rose-300">
+          {error}
+        </p>
+      )}
       {!error && hint && <p className="text-xs text-slate-400">{hint}</p>}
     </div>
   )
