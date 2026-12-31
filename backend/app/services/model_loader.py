@@ -28,9 +28,11 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 EMAIL_MODEL_REL = Path("app/ml/saved_models/email/email_phishing_model.joblib")
 EMAIL_VECTORIZER_REL = Path("datasets/processed/final/email/email_vectorizer.joblib")
 MESSAGE_MODEL_REL = Path("app/ml/saved_models/message/message_scam_model.joblib")
+MESSAGE_MODEL_V2_REL = Path("app/ml/saved_models/message/v2/message_scam_model_v2.joblib")
 MESSAGE_VECTORIZER_REL = Path("datasets/processed/final/message/message_vectorizer.joblib")
 URL_MODEL_REL = Path("app/ml/saved_models/url/url_phishing_model.joblib")
 URL_SCHEMA_REL = Path("datasets/processed/final/url/url_feature_columns.json")
+VALID_MESSAGE_MODEL_VERSIONS = frozenset({"v1", "v2"})
 
 EXPECTED_EMAIL_FEATURES = 20000
 EXPECTED_MESSAGE_FEATURES = 9502
@@ -90,13 +92,28 @@ def _validate_binary_model(model: Any, expected_features: int, key: str) -> None
         raise ModelLoadError(f"ML artifact '{key}' does not expose predict().")
 
 
-def load_all_models(backend_dir: Path = BACKEND_DIR) -> LoadedModels:
-    """Load and validate all three trained models and preprocessing components."""
+def load_all_models(
+    backend_dir: Path = BACKEND_DIR,
+    *,
+    message_model_version: str = "v1",
+) -> LoadedModels:
+    """Load and validate all three trained models and preprocessing components.
+
+    `message_model_version` defaults strictly to `"v1"` (production baseline).
+    Setting `"v2"` loads the isolated shadow candidate from
+    `app/ml/saved_models/message/v2/message_scam_model_v2.joblib` without altering V1.
+    """
     base = Path(backend_dir).resolve()
+    msg_ver = (message_model_version or "v1").strip().lower()
+    if msg_ver not in VALID_MESSAGE_MODEL_VERSIONS:
+        raise ModelLoadError(
+            f"Unsupported message_model_version={message_model_version!r} (expected 'v1' or 'v2')."
+        )
+    msg_model_rel = MESSAGE_MODEL_V2_REL if msg_ver == "v2" else MESSAGE_MODEL_REL
 
     email_model_path = _require_file(base / EMAIL_MODEL_REL, "email_model")
     email_vec_path = _require_file(base / EMAIL_VECTORIZER_REL, "email_vectorizer")
-    message_model_path = _require_file(base / MESSAGE_MODEL_REL, "message_model")
+    message_model_path = _require_file(base / msg_model_rel, f"message_model_{msg_ver}")
     message_vec_path = _require_file(base / MESSAGE_VECTORIZER_REL, "message_vectorizer")
     url_model_path = _require_file(base / URL_MODEL_REL, "url_model")
     url_schema_path = _require_file(base / URL_SCHEMA_REL, "url_feature_columns")
@@ -129,7 +146,8 @@ def load_all_models(backend_dir: Path = BACKEND_DIR) -> LoadedModels:
         raise ModelLoadError("URL feature schema mismatch with static extractor.")
 
     email_name = f"{type(email_model).__name__} (email_phishing_detection)"
-    message_name = f"{type(message_model).__name__} (message_scam_detection)"
+    msg_suffix = "_v2" if msg_ver == "v2" else ""
+    message_name = f"{type(message_model).__name__} (message_scam_detection{msg_suffix})"
     url_name = f"{type(url_model).__name__} (url_phishing_detection)"
 
     logger.info(

@@ -1,0 +1,62 @@
+{
+  "schema_version": "phase5c_annotation_v1",
+  "dataset_source_id": "india_spam_sms_junioralive",
+  "primary_labels": [
+    {
+      "value": "scam",
+      "binary_label": 1,
+      "definition": "Confirmed deceptive lure, impersonation, urgency-coerced unsafe action, credential/OTP/PIN/CVV theft, malicious URL/APK, advance fee, or fraudulent offer."
+    },
+    {
+      "value": "legitimate",
+      "binary_label": 0,
+      "definition": "Genuine non-deceptive notification, advisory, personal message, or verified promotional/transactional message without fraudulent ask."
+    },
+    {
+      "value": "uncertain",
+      "binary_label": null,
+      "definition": "Insufficient context or sender evidence to reliably determine scam vs legitimate. Retain as uncertain — do NOT guess."
+    }
+  ],
+  "scam_subcategories": [
+    "UPI/payment fraud",
+    "OTP theft",
+    "KYC/bank impersonation",
+    "Investment fraud",
+    "Job/task fraud",
+    "Malicious URL/APK",
+    "Government impersonation",
+    "Other confirmed fraud"
+  ],
+  "legitimate_categories": [
+    "Telecom promotions",
+    "Retail promotions",
+    "Bank notifications",
+    "OTP notifications",
+    "Delivery updates",
+    "Government advisories",
+    "Employment notifications",
+    "Personal messages"
+  ],
+  "uncertain_subcategories": [
+    "Insufficient evidence / ambiguous"
+  ],
+  "evidence_confidence_levels": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "review_statuses": [
+    "pending",
+    "completed",
+    "needs_adjudication",
+    "skipped_unclear"
+  ],
+  "policy_notes": [
+    "Raw spam MUST NOT automatically be labeled scam.",
+    "Commercial telecom/retail promotions MUST NOT automatically be labeled legitimate without reviewer policy confirmation.",
+    "Preserve uncertain wherever sender authenticity or link safety cannot be established from the anonymized text alone.",
+    "Do NOT visit or resolve any URLs; rely strictly on the anonymized message text and structural tokens (<URL_SHORT>, <URL_HTTPS>, <URL_HTTP>, <URL_APK>, <URL_IP>).",
+    "Reviewer A and Reviewer B must annotate independently without seeing each other's labels or the original raw spam/ham label."
+  ]
+}

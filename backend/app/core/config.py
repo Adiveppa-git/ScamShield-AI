@@ -79,6 +79,9 @@ class Settings(BaseSettings):
     VECTOR_STORE_DIMENSION: int = 384
     VECTOR_STORE_DISTANCE: str = "cosine"
 
+    # Message Detection Model Version Flag (Workstream 1 — default strictly remains "v1"!)
+    MESSAGE_MODEL_VERSION: str = "v1"
+
     model_config = SettingsConfigDict(
         env_file=str(BACKEND_DIR / ".env"),
         env_file_encoding="utf-8",

@@ -1,0 +1,201 @@
+text,label,channel,scam_subtype,source_note
+"Dear customer, your bank account will be blocked today unless you update KYC immediately. Open https://kyc-update.example/verify to avoid suspension.",1,sms,kyc_banking,synthetic_canary_v1
+"URGENT: Your UPI handle is flagged for reversal. Approve the Rs 4,999 collect request sent to your app to keep your wallet active.",1,upi,upi_collect,synthetic_canary_v1
+"Hi, I accidentally paid Rs 2,500 to your number instead of Rs 250. Scan this QR code and enter your UPI PIN so I can refund the difference.",1,whatsapp,qr_refund,synthetic_canary_v1
+"Congratulations! You are selected for a part-time remote job. Like 5 YouTube videos daily and earn Rs 3,000 per day. Message our HR coordinator on Telegram.",1,whatsapp,task_job_scam,synthetic_canary_v1
+"Hello! Simple online tasks from home: rate 3 hotel reviews and receive instant Rs 800 payout to your bank account. Join @taskgroup.example now.",1,telegram,task_job_scam,synthetic_canary_v1
+"Your parcel is held at customs due to unpaid clearance fee of Rs 149. Pay immediately at https://customs-pay.example/track or it will be returned.",1,sms,delivery_customs,synthetic_canary_v1
+"SBI Alert: Suspicious login detected on your netbanking. Share the 6-digit OTP you just received with our fraud desk at +91-9000000001 to cancel it.",1,sms,otp_theft,synthetic_canary_v1
+"Your electricity bill is overdue and power will be disconnected tonight at 9:30 PM. Call our billing officer immediately to pay via link.",1,sms,utility_threat,synthetic_canary_v1
+"Exclusive crypto arbitrage group! Deposit Rs 10,000 and get guaranteed 40% weekly profit directly to your wallet. Limited slots open today.",1,telegram,investment_crypto,synthetic_canary_v1
+"Hey friend, I am stuck in an emergency at the airport and lost my wallet. Can you transfer Rs 15,000 to this new UPI ID right now? I will repay tonight.",1,whatsapp,impersonation_friend,synthetic_canary_v1
+"Your debit card reward points worth Rs 6,420 expire in 2 hours. Redeem now by entering card number, expiry, and CVV at https://rewards.example/redeem.",1,sms,reward_phishing,synthetic_canary_v1
+"Winner notice: Your mobile number won the annual lucky draw prize of Rs 25,00,000. Pay processing charges of Rs 3,999 to claim your jackpot.",1,sms,lottery_prize,synthetic_canary_v1
+"Pre-approved instant personal loan up to Rs 5,00,000 with zero documents and 2% interest! Download our quick loan APK from https://fastloan.example/app.",1,whatsapp,loan_apk,synthetic_canary_v1
+"Instagram Support: Your profile violates community copyright rules and will be deleted in 24 hours. Appeal by logging in at https://ig-appeal.example/login.",1,instagram,account_phishing,synthetic_canary_v1
+"Hi, please vote for my cousin in the online design contest! Just open https://vote-now.example/entry and enter the verification code sent to your phone.",1,instagram,vote_otp_phishing,synthetic_canary_v1
+"Buyer from OLX here: I paid full amount for your sofa. Open the link and enter your UPI PIN to accept the incoming transfer of Rs 12,000.",1,whatsapp,marketplace_qr,synthetic_canary_v1
+"Dear taxpayer, your income tax refund of Rs 18,450 is approved. Submit bank account number and IFSC at https://tax-refund.example/claim within 24 hours.",1,sms,tax_impersonation,synthetic_canary_v1
+"Facebook Security: Someone requested a password reset on your account. If this wasn't you, confirm your email and password at https://fb-sec.example/reset.",1,facebook,account_phishing,synthetic_canary_v1
+"Invest in VIP stock tips channel with 98% guaranteed accuracy. Pay Rs 5,000 onboarding fee via UPI for daily intraday multibagger calls.",1,telegram,investment_scam,synthetic_canary_v1
+"Job offer confirmed! Work 1 hour daily from mobile, guaranteed monthly income Rs 45,000. Pay Rs 1,500 refundable laptop registration deposit first.",1,whatsapp,fake_job_deposit,synthetic_canary_v1
+"Your SIM card will be deactivated today because e-KYC is pending. Download AnyDesk support tool so our telecom executive can verify your line.",1,sms,sim_remote_access,synthetic_canary_v1
+"Hi, I am calling from customer care regarding your failed refund. Please read out the verification code you received so we can credit Rs 799 back.",1,sms,otp_refund_scam,synthetic_canary_v1
+"Alert! Unauthorized transaction of Rs 24,500 initiated on your credit card. Click https://card-cancel.example/stop and enter CVV to reverse it immediately.",1,sms,card_phishing,synthetic_canary_v1
+"You have been selected as a mystery shopper! We will mail a cheque; deposit it and wire back Rs 20,000 in gift cards to keep Rs 5,000 commission.",1,sms,mystery_shopper,synthetic_canary_v1
+"Courier update: Your address is incomplete and delivery failed twice. Update details and pay Rs 25 redelivery fee at https://post-re.example/fix.",1,sms,delivery_phishing,synthetic_canary_v1
+"Final warning from Cyber Cell: An illegal parcel was linked to your Aadhaar. Join video call immediately or face arrest warrant unless cleared.",1,whatsapp,authority_extortion,synthetic_canary_v1
+"Earn passive income using AI trading bot! Minimum deposit $100 doubles in 48 hours with zero risk. Message admin for private invite link.",1,telegram,crypto_bot_scam,synthetic_canary_v1
+"Netflix billing problem: Your subscription is on hold. Update your card details immediately at https://netflx-pay.example/billing to keep watching.",1,sms,subscription_phishing,synthetic_canary_v1
+"Free Rs 1,000 cashback voucher from your payment app! Approve the collect request on your screen right now to unlock your reward.",1,upi,upi_collect_cashback,synthetic_canary_v1
+"HR Recruiter here: Your resume was shortlisted for a senior remote data analyst role. Click https://hire-form.example/docs and submit PAN and Aadhaar copy.",1,whatsapp,fake_job_pii,synthetic_canary_v1
+"Special festival sale! Brand-new iPhone 15 for just Rs 4,999 only today. Transfer token amount Rs 999 to reserve your unit at https://deal-shop.example/buy.",1,whatsapp,shopping_scam,synthetic_canary_v1
+"Urgent update from your bank manager: PAN linkage expired. Enter netbanking customer ID and password at https://pan-bank.example/link immediately.",1,sms,kyc_banking,synthetic_canary_v1
+"Your WhatsApp account is scheduled for suspension. Send back the 6-digit SMS code you just received to prove you are the real owner.",1,whatsapp,whatsapp_takeover,synthetic_canary_v1
+"Double your money scheme! Join our Telegram pool, send Rs 2,000 via UPI and receive Rs 4,000 before midnight. Proof screenshots inside.",1,telegram,investment_scam,synthetic_canary_v1
+"Amazon lucky draw winner: Claim your free smart TV today by paying just Rs 499 shipping via the UPI link https://amz-gift.example/claim.",1,sms,lottery_prize,synthetic_canary_v1
+"Dear merchant, your settlement payout of Rs 15,000 is on hold. Install this quick merchant verification APK from https://merch-verify.example/file.apk.",1,whatsapp,malicious_apk,synthetic_canary_v1
+"Hello dear, I saw your profile and want to share a huge business opportunity in forex trading. Guaranteed 30% monthly returns, message me privately.",1,facebook,romance_investment,synthetic_canary_v1
+"Bank notification: Your credit card limit can be upgraded to Rs 3,00,000 free! Share the OTP sent to your phone to activate instantly.",1,sms,card_upgrade_otp,synthetic_canary_v1
+"Traffic e-challan unpaid: Pay Rs 1,000 penalty within 24 hours at https://echallan-pay.example/fine to avoid court summons.",1,sms,gov_impersonation,synthetic_canary_v1
+"Quick cash loan approved in 5 minutes! No CIBIL check needed. Send Aadhaar, PAN, and Rs 1,200 insurance fee to process transfer.",1,whatsapp,loan_advance_fee,synthetic_canary_v1
+"Telegram admin promo: Complete 3 prepaid product orders and unlock Rs 4,500 commission immediately. Deposit Rs 1,000 to start task level 1.",1,telegram,prepaid_task_scam,synthetic_canary_v1
+"Your Google account storage is 99% full and files will be deleted tonight. Sign in at https://gdrive-fix.example/auth to claim 2TB free.",1,sms,cloud_phishing,synthetic_canary_v1
+"Buyer sent you a payment link for your laptop listing: open https://pay-accept.example/qr and enter your debit card PIN to receive Rs 32,000.",1,whatsapp,marketplace_phishing,synthetic_canary_v1
+"Reminder: Your FASTag wallet is blacklisted. Recharge Rs 500 through https://fastag-fix.example/pay immediately to avoid double toll.",1,sms,utility_phishing,synthetic_canary_v1
+"Social media giveaway! Share this message to 5 groups and enter your bank details at https://free-cash.example/bonus for Rs 2,500 instant credit.",1,facebook,giveaway_scam,synthetic_canary_v1
+"IT Helpdesk: Your corporate mailbox expires in 3 hours. Confirm your current username, password, and MFA code at https://mail-it.example/renew.",1,sms,corporate_phishing,synthetic_canary_v1
+"Limited-time scholarship grant awarded! Send Rs 2,500 verification fee via gift card code to release your Rs 1,00,000 student payout.",1,whatsapp,grant_scam,synthetic_canary_v1
+"Alert: Your Demat account requires mandatory nominee update today or trading freezes. Verify at https://demat-kyc.example/update.",1,sms,kyc_investment,synthetic_canary_v1
+"Hi, I work with an international recruiter. We pay $50 per hour for liking Instagram reels. Deposit $20 to activate your payroll account.",1,instagram,task_job_scam,synthetic_canary_v1
+"Dear user, we detected an unpaid subscription renewal of Rs 14,999. If you did not authorize it, call +91-9000000002 to install our refund app.",1,sms,refund_remote_access,synthetic_canary_v1
+"Hey! Your photo appeared in a viral video posted by someone. Log in at https://check-vid.example/view to see who uploaded it.",1,facebook,credential_lure,synthetic_canary_v1
+"Cashback alert: You earned Rs 3,200 festival bonus. Tap the UPI request and enter your 4-digit PIN to transfer it into your savings account.",1,upi,upi_collect_cashback,synthetic_canary_v1
+"Urgent parcel notice: Your international package contains restricted items. Transfer Rs 8,500 customs bond via crypto to release immediately.",1,sms,delivery_extortion,synthetic_canary_v1
+"VIP wedding invite attached! Open WeddingCard.apk right away to see venue location and family photos.",1,whatsapp,malicious_apk,synthetic_canary_v1
+"Exclusive job referral at a top tech firm! No interview required, just pay Rs 4,999 resume processing charge via UPI link.",1,telegram,fake_job_deposit,synthetic_canary_v1
+"Your PayPal account has been limited due to suspicious activity. Verify your password and card security code at https://pp-verify.example/login.",1,sms,payment_phishing,synthetic_canary_v1
+"Congratulations on your loan waiver approval! Send Rs 1,800 legal stamp fee right away to receive your official clearance certificate.",1,whatsapp,advance_fee_scam,synthetic_canary_v1
+"Hey, I sent you the money on PhonePe by mistake. Open your notifications and click PAY on the Rs 5,000 request to send it back safely.",1,upi,upi_reverse_scam,synthetic_canary_v1
+"Act fast! Only 2 hours left to convert your expiring reward voucher into Rs 10,000 cash. Share your OTP to verify ownership.",1,sms,reward_otp_scam,synthetic_canary_v1
+"Account recovery agent here: I can unlock your hacked Instagram account in 10 minutes. Send your registered email, password, and Rs 2,000 fee.",1,instagram,fake_recovery_agent,synthetic_canary_v1
+"Secret investment pool hosted by celebrity advisor! Transfer Rs 25,000 today and watch it grow 5x in 7 days. Guaranteed returns.",1,telegram,investment_scam,synthetic_canary_v1
+"Your bank cheque bounce penalty is due immediately. Click https://legal-bank.example/settle and verify login credentials to stop court notice.",1,sms,bank_threat_phishing,synthetic_canary_v1
+"Please download this updated electricity bill checker APK immediately to avoid disconnection of your home meter tonight.",1,whatsapp,malicious_apk,synthetic_canary_v1
+"You have 1 pending international wire deposit of $4,200. Pay $150 conversion fee in gift cards to release the funds.",1,sms,advance_fee_scam,synthetic_canary_v1
+"Quick alert from your mobile carrier: 5G upgrade ready! Forward the verification code arriving now to enable high-speed SIM.",1,sms,sim_otp_scam,synthetic_canary_v1
+"I just received Rs 500 commission for rating Google Maps places! Message this recruiter immediately to earn Rs 5,000 every single day.",1,whatsapp,task_job_scam,synthetic_canary_v1
+"Your Aadhaar authentication failed 3 times. Update biometrics and enter OTP at https://uid-update.example/check within 12 hours.",1,sms,gov_impersonation,synthetic_canary_v1
+"Limited crypto airdrop! Connect your wallet seed phrase at https://airdrop-claim.example/connect to claim 2 ETH free today.",1,telegram,crypto_wallet_drain,synthetic_canary_v1
+"Facebook Marketplace buyer: My courier will pick up the item and pay you first. Enter card number on https://courier-pay.example/receive.",1,facebook,marketplace_phishing,synthetic_canary_v1
+"Notice: Your PAN card will be deactivated from tomorrow. Link Aadhaar now through https://pan-link.example/portal with your netbanking login.",1,sms,gov_impersonation,synthetic_canary_v1
+"Hi, I am a recruiter from a global agency. Work 2 hours a day copying product links for guaranteed Rs 60,000 per month. Send Rs 999 onboarding fee.",1,whatsapp,fake_job_deposit,synthetic_canary_v1
+"We accidentally double-charged your card Rs 9,500. Allow remote screen sharing via TeamViewer so our finance executive can refund your account.",1,sms,refund_remote_access,synthetic_canary_v1
+"Congratulations! You won a brand-new hatchback in our Diwali mega draw. Send Rs 12,000 road-tax deposit to claim delivery.",1,whatsapp,lottery_prize,synthetic_canary_v1
+"Your UPI auto-pay mandate of Rs 7,999 is about to execute. Cancel now by approving this link https://upi-cancel.example/stop with your PIN.",1,upi,upi_pin_phishing,synthetic_canary_v1
+"Warning: Illegal login from Russia detected on your bank app. Move all savings to our safe RBI verification account temporarily.",1,whatsapp,safe_account_scam,synthetic_canary_v1
+"Unlock 100% free stock trading bonus of Rs 5,000! Download our APK and share your demat login PIN with our support mentor.",1,telegram,malicious_apk,synthetic_canary_v1
+"Your airline ticket refund of Rs 8,200 is pending. Provide debit card expiry and CVV at https://air-refund.example/form immediately.",1,sms,card_phishing,synthetic_canary_v1
+"Hi babe, my bank account got frozen while travelling abroad. Please buy two $200 Apple gift cards and send the codes tonight.",1,facebook,romance_scam,synthetic_canary_v1
+"System alert: Your device has 14 dangerous viruses! Call toll-free tech support at +1-800-000-0199 right now to clean your computer.",1,sms,tech_support_scam,synthetic_canary_v1
+"Important: Your health insurance policy expires in 60 minutes. Renew instantly at https://insure-now.example/pay to avoid claim loss.",1,sms,insurance_phishing,synthetic_canary_v1
+"Paid review campaign: Earn Rs 250 per hotel review immediately. Complete 2 trial reviews then deposit Rs 3,000 for high-reward tasks.",1,telegram,prepaid_task_scam,synthetic_canary_v1
+"Dear user, claim your unclaimed government Covid relief grant of Rs 15,000 by sharing your bank account details and OTP.",1,whatsapp,gov_grant_scam,synthetic_canary_v1
+"Your e-commerce seller account failed compliance verification. Enter login email, password, and OTP at https://seller-fix.example/verify.",1,sms,credential_phishing,synthetic_canary_v1
+"Lucky draw alert! Text CLAIM with your full name, date of birth, and bank account number to win Rs 50,000 voucher today.",1,sms,prize_pii_scam,synthetic_canary_v1
+"Install this instant GST invoice viewer APK from https://gst-doc.example/view.apk to verify a pending payment of Rs 48,000.",1,whatsapp,malicious_apk,synthetic_canary_v1
+"Earn 5% daily compound profit with our AI forex robot! Zero losses ever, withdraw anytime. Message admin to transfer USDT.",1,telegram,crypto_bot_scam,synthetic_canary_v1
+"Urgent: Your WhatsApp business verification is expiring. Reply with the 6-digit code we sent you to prevent account ban.",1,whatsapp,whatsapp_takeover,synthetic_canary_v1
+"Notice from bank fraud team: Your card is blocked temporarily. Enter your ATM PIN on https://atm-unblock.example/verify right away.",1,sms,card_phishing,synthetic_canary_v1
+"Special referral bonus Rs 1,500 ready for withdrawal! Just scan this merchant QR and enter your UPI PIN to receive funds.",1,upi,qr_refund,synthetic_canary_v1
+"Your social media blue-tick badge is approved! Confirm your login credentials at https://blue-badge.example/apply within 6 hours.",1,instagram,account_phishing,synthetic_canary_v1
+"Hello sir, your courier is returning to sender. Call our delivery agent at +91-9000000003 and pay Rs 50 via UPI collect request.",1,sms,delivery_upi_scam,synthetic_canary_v1
+"Guarantee your dream campus placement! Pay Rs 7,500 slot booking fee today and receive an offer letter without technical rounds.",1,whatsapp,fake_job_deposit,synthetic_canary_v1
+"Alert: Your pension life certificate is rejected. Submit Aadhaar and bank login details via https://pension-fix.example/update.",1,sms,gov_impersonation,synthetic_canary_v1
+"Win a free gaming laptop! Comment YES and click https://gamer-prize.example/win to submit your card details for shipping verification.",1,facebook,giveaway_scam,synthetic_canary_v1
+"Your cloud backup payment failed. Enter credit card number and OTP at https://backup-pay.example/retry to save your photos.",1,sms,subscription_phishing,synthetic_canary_v1
+"Join our insider pump group on Telegram! Next token launches in 30 minutes with guaranteed 10x profit. Send funds to pool wallet.",1,telegram,crypto_pump_scam,synthetic_canary_v1
+"Hey, I need help urgently with an Instagram giveaway prize. Can you forward the SMS security code you just got to my number?",1,instagram,vote_otp_phishing,synthetic_canary_v1
+"Your mobile recharge failed after debit? Click https://recharge-fix.example/refund and enter UPI PIN to claim instant reversal.",1,upi,upi_pin_phishing,synthetic_canary_v1
+"Dear applicant, your work-from-home typing job is confirmed. Buy our Rs 2,200 registration kit before receiving your first assignment.",1,whatsapp,fake_job_deposit,synthetic_canary_v1
+"Final notice: Your domain registration is suspended due to unpaid invoice. Sign in at https://domain-renew.example/pay immediately.",1,sms,corporate_phishing,synthetic_canary_v1
+"Hi, our team meeting for the project demo is moved to 4:00 PM today in Room 204. Please bring the updated slides.",0,whatsapp,benign_work,synthetic_canary_v1
+"Your bank OTP for transaction of Rs 450 at Local Grocery is 482913. Do not share this code with anyone, including bank staff.",0,sms,benign_otp_alert,synthetic_canary_v1
+"Rs 1,250.00 debited from A/c XX4812 on 12-Dec via UPI to Metro Transit. If not authorized, call the number on the back of your card.",0,sms,benign_bank_alert,synthetic_canary_v1
+"Salary credit alert: Your account ending 9021 has been credited with Rs 52,000.00. Check your official banking app for details.",0,sms,benign_bank_alert,synthetic_canary_v1
+"Your order #48291 has shipped and will arrive by Friday evening. Track it directly inside the official store app.",0,sms,benign_delivery,synthetic_canary_v1
+"Hey, can you send me the notes from yesterday's machine learning lecture when you get a chance? Thanks!",0,whatsapp,benign_chat,synthetic_canary_v1
+"Reminder: Your dentist appointment is scheduled for tomorrow at 10:30 AM. Reply YES to confirm or call the clinic to reschedule.",0,sms,benign_appointment,synthetic_canary_v1
+"Urgent reminder from the project lead: please push your documentation updates before the 5 PM review call.",0,whatsapp,benign_hard_negative_urgent,synthetic_canary_v1
+"Mom says dinner is ready at 8 PM. Please pick up a carton of milk on your way home from college.",0,sms,benign_chat,synthetic_canary_v1
+"Your verification code for logging into your own account is 739104. Never share this code with anyone.",0,sms,benign_otp_alert,synthetic_canary_v1
+"Thanks for applying! Your technical interview for the junior backend developer role is confirmed for Monday at 11 AM.",0,sms,benign_job_update,synthetic_canary_v1
+"Hey team, I uploaded the Q4 analytics spreadsheet to our shared drive. Let me know if any chart needs adjustment.",0,whatsapp,benign_work,synthetic_canary_v1
+"Your monthly broadband bill of Rs 799 has been generated. Auto-pay will process on the due date via your registered bank mandate.",0,sms,benign_bill_notice,synthetic_canary_v1
+"Good morning! Are we still meeting at the coffee shop near the library at 3 PM to work on the report?",0,whatsapp,benign_chat,synthetic_canary_v1
+"Payment received: We received Rs 600 for your electricity bill. Thank you for paying on time.",0,sms,benign_payment_receipt,synthetic_canary_v1
+"Hi Priya, happy birthday! Wishing you a great year ahead. Let's catch up over lunch this weekend.",0,instagram,benign_social,synthetic_canary_v1
+"Your library book 'Introduction to Algorithms' is due in 3 days. Renew it through the campus portal if you need extra time.",0,sms,benign_reminder,synthetic_canary_v1
+"Hey, just checking whether you reached home safely. Call me whenever you are free.",0,sms,benign_chat,synthetic_canary_v1
+"IT maintenance notice: The campus Wi-Fi will restart tonight between 2:00 AM and 2:30 AM. No action is required from users.",0,whatsapp,benign_it_notice,synthetic_canary_v1
+"Your train ticket PNR 4829103847 is confirmed for Coach B3, Seat 42. Have a pleasant journey!",0,sms,benign_travel,synthetic_canary_v1
+"Can you review the pull request I opened for the authentication middleware before tomorrow morning?",0,whatsapp,benign_work,synthetic_canary_v1
+"Your package was delivered to the front security desk at 2:15 PM. Please collect it when convenient.",0,sms,benign_delivery,synthetic_canary_v1
+"Please remember to bring your college ID card for tomorrow's lab examination at 9:00 AM sharp.",0,whatsapp,benign_academic,synthetic_canary_v1
+"Your password was changed successfully on your laptop. If you made this change, no further action is needed.",0,sms,benign_security_notice,synthetic_canary_v1
+"Hey bro, the cricket match starts at 7:30 PM. Are you coming over to watch it with us?",0,whatsapp,benign_chat,synthetic_canary_v1
+"Appointment update: Your passport renewal slot has been rescheduled to Thursday at 11:15 AM at the regional office.",0,sms,benign_appointment,synthetic_canary_v1
+"Thanks for sharing the photos from our trip! They came out really sharp and bright.",0,instagram,benign_social,synthetic_canary_v1
+"Your monthly mutual fund SIP of Rs 2,000 has been executed successfully. Units will reflect in 2 business days.",0,sms,benign_finance_notice,synthetic_canary_v1
+"Quick question: did you finish testing the login page on mobile view or should I pick it up?",0,whatsapp,benign_work,synthetic_canary_v1
+"School update: Tomorrow is a half-day due to parent-teacher meetings starting at 12:30 PM.",0,whatsapp,benign_school,synthetic_canary_v1
+"Your cab has arrived at the main gate. Please look for a white sedan ending with plate 4821.",0,sms,benign_travel,synthetic_canary_v1
+"Could you share the recipe for the vegetable pulao you cooked on Sunday? Everyone loved it!",0,whatsapp,benign_chat,synthetic_canary_v1
+"Your credit card statement for November is ready in your official banking app. Total due Rs 4,320 by the 20th.",0,sms,benign_bank_alert,synthetic_canary_v1
+"Hey, I left my umbrella at your place yesterday. I will pick it up next time we meet.",0,sms,benign_chat,synthetic_canary_v1
+"Reminder: Submit your semester project abstract to the faculty advisor by Friday evening.",0,whatsapp,benign_academic,synthetic_canary_v1
+"Your gym membership renews next Monday. Speak to the front desk if you would like to pause it for a month.",0,sms,benign_membership,synthetic_canary_v1
+"Awesome presentation today! The architecture diagram made the whole backend flow super clear.",0,facebook,benign_social,synthetic_canary_v1
+"Your flight check-in window is now open. Please complete check-in through the airline's official app.",0,sms,benign_travel,synthetic_canary_v1
+"Sorry for the late reply, I was stuck in traffic for almost an hour. I am home now.",0,whatsapp,benign_chat,synthetic_canary_v1
+"Your refund of Rs 499 for the cancelled shirt order has been initiated to your original payment method. Allow 3–5 business days.",0,sms,benign_refund_notice,synthetic_canary_v1
+"Hi, the plumber confirmed he will arrive at 11 AM on Saturday to fix the kitchen sink.",0,sms,benign_chat,synthetic_canary_v1
+"Study group update: We are covering probability calibration and logistic regression tonight at 8 PM.",0,telegram,benign_study,synthetic_canary_v1
+"Your water purifier service is due next week. Please book a convenient date in the official customer app.",0,sms,benign_service,synthetic_canary_v1
+"Hey, congrats on finishing the internship milestone! Let's celebrate after class tomorrow.",0,instagram,benign_social,synthetic_canary_v1
+"Please find the meeting agenda attached in your email inbox before our sprint planning call at 10 AM.",0,whatsapp,benign_work,synthetic_canary_v1
+"Bank alert: Your fixed deposit of Rs 50,000 matures next week and is set to auto-renew at the prevailing rate.",0,sms,benign_bank_alert,synthetic_canary_v1
+"Do you want to split the cab fare to the railway station tomorrow morning?",0,whatsapp,benign_chat,synthetic_canary_v1
+"Pharmacy update: Your prescription order is ready for pickup at the counter before 9 PM.",0,sms,benign_health,synthetic_canary_v1
+"Hi team, the staging server restart completed cleanly and all health checks are returning 200 OK.",0,telegram,benign_work,synthetic_canary_v1
+"Your cinema tickets for Saturday 6:30 PM are confirmed. Show the booking QR at the theatre entrance.",0,sms,benign_entertainment,synthetic_canary_v1
+"Let me know which laptop model you finally picked for college coursework.",0,whatsapp,benign_chat,synthetic_canary_v1
+"Important class update: Dr. Rao's algorithms lecture is shifted to Thursday morning due to a conference.",0,whatsapp,benign_academic,synthetic_canary_v1
+"Your UPI Lite wallet balance is Rs 320 after a metro ticket payment of Rs 40.",0,upi,benign_upi_alert,synthetic_canary_v1
+"Thank you for renewing your annual domain subscription. Your receipt is available in your account billing page.",0,sms,benign_receipt,synthetic_canary_v1
+"Hey, remember to water the balcony plants while I am away this weekend. Thanks a ton!",0,sms,benign_chat,synthetic_canary_v1
+"HR update: Please upload your signed internship offer copy to the company portal by Wednesday. No fees are ever required.",0,whatsapp,benign_job_update,synthetic_canary_v1
+"Your cab ride receipt for Rs 215 has been saved inside your ride history.",0,sms,benign_receipt,synthetic_canary_v1
+"Can we move our coffee catch-up from 5 PM to 6 PM? My afternoon meeting is running slightly late.",0,whatsapp,benign_chat,synthetic_canary_v1
+"Notice: Office cafeteria menu is updated starting Monday with new vegetarian lunch options.",0,whatsapp,benign_work,synthetic_canary_v1
+"Your gas cylinder booking ID 938271 is confirmed. Estimated delivery within 3 working days.",0,sms,benign_utility,synthetic_canary_v1
+"Hi, I finished reading the cybersecurity book you recommended—the phishing chapter was really useful!",0,instagram,benign_social,synthetic_canary_v1
+"Weather alert: Light rain expected around 5 PM today. Carry an umbrella if you are heading out.",0,sms,benign_weather,synthetic_canary_v1
+"Your bank cheque book dispatch is scheduled via registered post. Track delivery inside the official bank app.",0,sms,benign_bank_alert,synthetic_canary_v1
+"Lunch at the canteen in 15 minutes? I am finishing up my last lab exercise right now.",0,whatsapp,benign_chat,synthetic_canary_v1
+"Your account statement for the quarter is ready for download inside netbanking. Do not share login credentials with anyone.",0,sms,benign_bank_alert,synthetic_canary_v1
+"Meeting minutes from Friday's design review are now posted in the project folder.",0,telegram,benign_work,synthetic_canary_v1
+"Your electricity payment receipt of Rs 1,120 has been processed successfully.",0,upi,benign_payment_receipt,synthetic_canary_v1
+"Happy anniversary to both of you! Hope you have a wonderful evening together.",0,facebook,benign_social,synthetic_canary_v1
+"Hey, I fixed the CSS alignment bug on the top navigation bar. Please pull the latest changes when free.",0,whatsapp,benign_work,synthetic_canary_v1
+"Your parcel from the bookstore is out for delivery today. Share the delivery PIN only with the agent handing over the box.",0,sms,benign_delivery,synthetic_canary_v1
+"Reminder: Parent orientation session starts at 9:30 AM in the main auditorium this Saturday.",0,whatsapp,benign_school,synthetic_canary_v1
+"Your insurance premium payment of Rs 3,400 was received cleanly. Policy copy is stored in your official app.",0,sms,benign_finance_notice,synthetic_canary_v1
+"Just checking in—how did your final viva go today? Hope all questions were straightforward!",0,whatsapp,benign_chat,synthetic_canary_v1
+"Service alert: Scheduled database backup completed at 3:00 AM with zero errors.",0,telegram,benign_work,synthetic_canary_v1
+"Your hotel booking confirmation #H82910 is ready for check-in next Friday after 2:00 PM.",0,sms,benign_travel,synthetic_canary_v1
+"Can you bring the USB drive with the presentation backup to the seminar hall tomorrow?",0,whatsapp,benign_academic,synthetic_canary_v1
+"Thanks for ordering lunch for everyone today! I transferred my Rs 280 share via UPI.",0,upi,benign_chat,synthetic_canary_v1
+"Your monthly mobile plan of Rs 299 renews tonight with unlimited voice calls and 1.5 GB daily data.",0,sms,benign_telecom,synthetic_canary_v1
+"Good luck with your interview tomorrow morning! Remember to keep a glass of water nearby.",0,instagram,benign_social,synthetic_canary_v1
+"Lab safety notice: Please return borrowed multimeter kits to Cabinet B before leaving today.",0,whatsapp,benign_academic,synthetic_canary_v1
+"Your ticket refund of Rs 950 has been processed back to your bank account successfully.",0,sms,benign_refund_notice,synthetic_canary_v1
+"Let's play badminton at 6:30 PM at the community court if the rain clears up.",0,whatsapp,benign_chat,synthetic_canary_v1
+"Campus placement alert: Resume review workshop by alumni mentors will be held this Wednesday at 3 PM.",0,whatsapp,benign_academic,synthetic_canary_v1
+"Your subscription renewal receipt of Rs 149 for cloud storage is saved in your app billing history.",0,sms,benign_receipt,synthetic_canary_v1
+"Hey, I checked the test results—all 489 unit tests passed locally on my laptop.",0,telegram,benign_work,synthetic_canary_v1
+"Reminder: Submit your travel reimbursement receipts to finance before the end of the month.",0,whatsapp,benign_work,synthetic_canary_v1
+"Your card payment of Rs 840 at City Bakery was approved. Contact your bank if you did not make this purchase.",0,sms,benign_bank_alert,synthetic_canary_v1
+"Please call Dad once you board the bus so we know what time to pick you up.",0,sms,benign_chat,synthetic_canary_v1
+"Great catching up after so long! Send me the café photo whenever you get time.",0,facebook,benign_social,synthetic_canary_v1
+"Update: The community blood donation camp is open from 9 AM to 4 PM at the town hall.",0,whatsapp,benign_community,synthetic_canary_v1
+"Your two-wheeler servicing is completed and ready for pickup. Total bill Rs 1,450.",0,sms,benign_service,synthetic_canary_v1
+"Hey, did you review the API schema changes for the user profile endpoint yet?",0,whatsapp,benign_work,synthetic_canary_v1
+"Your scholarship status has been updated on the official university portal. Check your dashboard for next steps.",0,sms,benign_academic,synthetic_canary_v1
+"See you at the study room on the second floor around 4:15 PM.",0,whatsapp,benign_chat,synthetic_canary_v1
+"Confirmed: Your table reservation for 4 guests is set for Sunday at 1:00 PM.",0,sms,benign_booking,synthetic_canary_v1
+"Thanks for the helpful explanation about two-factor authentication and passkeys!",0,instagram,benign_social,synthetic_canary_v1
+"Project sync: Documentation files have been renamed cleanly and verified intact.",0,telegram,benign_work,synthetic_canary_v1
+"Your annual health checkup report is available inside the hospital's official patient portal.",0,sms,benign_health,synthetic_canary_v1
+"Hey, I picked up extra notebooks from the stationery shop if you need one for tomorrow's exam.",0,whatsapp,benign_chat,synthetic_canary_v1
+"Weekend plan: Hiking trip leaves from the main bus stop at 6:00 AM sharp. Bring water and sunscreen.",0,whatsapp,benign_social,synthetic_canary_v1

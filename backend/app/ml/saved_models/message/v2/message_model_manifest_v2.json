@@ -1,0 +1,15 @@
+{
+  "version": "v2",
+  "generated_utc": "2026-12-31T05:24:38Z",
+  "model_file": "message_scam_model_v2.joblib",
+  "model_sha256": "726BD627F58AB8B208CB29C8E120100647BFFBE82007867C8149E5B088E658FB",
+  "model_size_bytes": 67165,
+  "metadata_file": "message_model_metadata_v2.json",
+  "metadata_sha256": "A42CE500DB6062651913C3A08E965B86E23C415198215813F12B43F1FAFAF3F6",
+  "evaluation_file": "message_model_evaluation_v2.json",
+  "evaluation_sha256": "AFFB901C4DEA12DB8FB32CFE75187B3629100E5B5509B61D7FFC77BB282605D7",
+  "reused_vectorizer_sha256": "622714C479BA70FA9AF37684E90E7DF78E637EF0C915F4B04A26338FD3663EFA",
+  "v1_model_sha256_unchanged": true,
+  "v1_vectorizer_sha256_unchanged": true,
+  "canary_dataset_sha256": "FF218EC7EE7C228B9121A66FDB18B7CC913566784AEC150B426D6AD83264D694"
+}

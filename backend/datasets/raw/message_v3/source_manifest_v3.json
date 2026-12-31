@@ -1,0 +1,337 @@
+{
+  "manifest_id": "scamshield_message_v3_raw_sources",
+  "phase": "Phase 5B — Controlled Data Cleaning, Relabeling & Deduplication",
+  "created_utc": "2026-12-31T05:36:41Z",
+  "datasets": [
+    {
+      "dataset_name": "SMS Phishing Dataset for Machine Learning and Pattern Recognition",
+      "source_id": "mendeley_smishing_2022",
+      "status": "ACQUIRED_AND_VERIFIED",
+      "original_source": "Mendeley Data (Sandhya Mishra & Devpriya Soni, 2022) — doi:10.17632/f45bkkt8pr.1",
+      "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+      "license_url": "http://creativecommons.org/licenses/by/4.0",
+      "license_verification_status": "OFFICIALLY_VERIFIED_VIA_MENDELEY_PUBLIC_API",
+      "files": [
+        {
+          "filename": "Dataset_5971.zip",
+          "path": "backend/datasets/raw/message_v3/mendeley_smishing_2022/Dataset_5971.zip",
+          "download_url": "https://data.mendeley.com/public-files/datasets/f45bkkt8pr/files/edb361de-918d-469f-9106-e84823830665/file_downloaded",
+          "format": "ZIP containing CSV",
+          "archive_entries": [
+            {
+              "name": "Dataset_5971.csv",
+              "size": 595987
+            }
+          ],
+          "size_bytes": 244698,
+          "sha256": "9BBF3188FDAD81495D8E82825648B9B63B53FC86841A3D26C02629990B233CC3",
+          "official_checksum_match": true,
+          "download_date_utc": "2026-12-31T05:36:41Z"
+        }
+      ],
+      "schema": {
+        "columns": [
+          "LABEL",
+          "TEXT",
+          "URL",
+          "EMAIL",
+          "PHONE"
+        ],
+        "label_column": "LABEL",
+        "text_column": "TEXT",
+        "extra_columns": [
+          "URL",
+          "EMAIL",
+          "PHONE"
+        ]
+      },
+      "row_count": 5971,
+      "null_counts": {
+        "LABEL": 0,
+        "TEXT": 0,
+        "URL": 0,
+        "EMAIL": 0,
+        "PHONE": 0
+      },
+      "label_counts": {
+        "ham": 4844,
+        "Smishing": 616,
+        "spam": 466,
+        "Spam": 23,
+        "smishing": 22
+      },
+      "pii_scan": {
+        "rows_with_phone_like": 692,
+        "rows_with_email": 22,
+        "rows_with_url": 183,
+        "rows_with_long_digit_seq_9_18": 645
+      },
+      "overlap_all_rows": {
+        "total_rows": 5971,
+        "unique_normalized_rows": 5824,
+        "exact_overlap_uci_train": 3567,
+        "exact_overlap_uci_val": 774,
+        "exact_overlap_uci_test": 763,
+        "exact_overlap_uci_all": 5086,
+        "exact_overlap_canary_v1": 0,
+        "non_exact_unique_checked_for_near_dup": 882,
+        "near_dup_jaccard_ge_085_vs_uci_all": 16,
+        "net_new_exact_rows": 882
+      },
+      "overlap_smishing_only": {
+        "total_rows": 638,
+        "unique_normalized_rows": 562,
+        "exact_overlap_uci_train": 253,
+        "exact_overlap_uci_val": 60,
+        "exact_overlap_uci_test": 52,
+        "exact_overlap_uci_all": 362,
+        "exact_overlap_canary_v1": 0,
+        "non_exact_unique_checked_for_near_dup": 276,
+        "near_dup_jaccard_ge_085_vs_uci_all": 3,
+        "net_new_exact_rows": 276
+      }
+    },
+    {
+      "dataset_name": "The National University of Singapore SMS Corpus (English XML snapshot, 2015-03-09)",
+      "source_id": "nus_sms_en",
+      "status": "LICENSE_VERIFIED_DOWNLOAD_BLOCKED",
+      "original_source": "ScholarBank@NUS (Tao Chen & Min-Yen Kan, 2013/2015) — doi:10.25540/WVM0-4RNX, handle:10635/137343",
+      "official_page": "https://scholarbank.nus.edu.sg/handle/10635/137343",
+      "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "license_verification_status": "OFFICIALLY_VERIFIED_VIA_SCHOLARBANK_NUS_DSPACE7_API",
+      "required_citation": "Tao Chen and Min-Yen Kan (2013). Creating a Live, Public Short Message Service Corpus: The NUS SMS Corpus. Language Resources and Evaluation, 47(2), pp. 299-355.",
+      "blocker_reason": "HTTPError: HTTP Error 401: 401 (official URL: https://scholarbank.nus.edu.sg/server/api/core/bitstreams/02f528ff-d245-4e97-a011-64e762fe7bb0/content)",
+      "recommended_resolution": "Download `smsCorpus_en_xml_2015.03.09_all.zip` (expected MD5: 8b3e0d6496fbb5d9925df4a4d6a43178, 2,415,584 bytes), `README.md`, and `license_rdf` manually from https://scholarbank.nus.edu.sg/handle/10635/137343 into `backend/datasets/raw/message_v3/nus_sms_en/` and verify MD5.",
+      "files": [],
+      "access_condition": {
+        "arc_type": "requestaccess",
+        "arc_name": "request-access-open-access",
+        "arc_always_name": "intranet",
+        "arc_request_name": "openaccess",
+        "note": "ScholarBank@NUS applied a DSpace Request-Access gate during migration. Automated unauthenticated downloads return HTTP 401. Manual browser request/download via https://scholarbank.nus.edu.sg/handle/10635/137343 is required (do NOT bypass auth)."
+      },
+      "expected_archive": {
+        "filename": "smsCorpus_en_xml_2015.03.09_all.zip",
+        "size_bytes": 2415584,
+        "expected_md5": "8b3e0d6496fbb5d9925df4a4d6a43178",
+        "target_path": "backend/datasets/raw/message_v3/nus_sms_en/smsCorpus_en_xml_2015.03.09_all.zip"
+      },
+      "last_checked_utc": "2026-12-31T05:41:15Z"
+    },
+    {
+      "dataset_name": "ExAIS SMS Spam Dataset",
+      "source_id": "exais_sms",
+      "status": "PROHIBITED_NO_OFFICIAL_LICENSE",
+      "original_source": "GitHub: https://github.com/AbayomiAlli/SMS-Spam-Dataset (Onashoga et al., 2015)",
+      "download_url": "NOT_DOWNLOADED",
+      "license": "UNVERIFIED (GitHub API reports license=null; no LICENSE file; README.md contains no license grant)",
+      "license_verification_status": "BLOCKER_NO_OFFICIAL_LICENSE_PRESENT",
+      "blocker_reason": "Kaggle mirror claims Apache 2.0, but the official GitHub source repository provides no LICENSE file or explicit license statement in README.md. Per strict acquisition rules, unverified mirror terms were NOT silently accepted and the archive was NOT downloaded.",
+      "recommended_resolution": "Obtain written license confirmation from the dataset authors (O. O. Abayomi-Alli et al.) or wait for an official LICENSE file before acquiring.",
+      "final_decision": "REJECTED — Do not download or use unless authors publish an official LICENSE file or grant written permission.",
+      "recheck_evidence": {
+        "checked_utc": "2026-12-31T05:41:15Z",
+        "github_license_field": null,
+        "github_issues_count": 0,
+        "github_last_pushed_at": "2021-10-02T02:31:51Z",
+        "readme_contains_license_grant": false
+      }
+    },
+    {
+      "dataset_name": "Indian Telecom SMS Spam Collection",
+      "source_id": "india_spam_sms_junioralive",
+      "status": "ACQUIRED_AUDITED_AND_PHASE5B_CLEANED_PENDING_REVIEW",
+      "original_source": "GitHub: https://github.com/junioralive/india-spam-sms-classification",
+      "license": "MIT License (SPDX: MIT)",
+      "license_verification_status": "OFFICIALLY_VERIFIED_VIA_GITHUB_API_AND_ROOT_LICENSE_FILE",
+      "files": [
+        {
+          "filename": "spam_ham_india.csv",
+          "path": "backend/datasets/raw/message_v3/india_spam_sms_junioralive/spam_ham_india.csv",
+          "download_url": "https://raw.githubusercontent.com/junioralive/india-spam-sms-classification/main/dataset/spam_ham_india.csv",
+          "format": "CSV",
+          "size_bytes": 238896,
+          "sha256": "E6A28126D1C4EC9D805A10CD89F2DE2BB63650532102E9F35AB05C909C3A79F3",
+          "download_date_utc": "2026-12-31T05:43:31Z"
+        },
+        {
+          "filename": "LICENSE",
+          "path": "backend/datasets/raw/message_v3/india_spam_sms_junioralive/LICENSE",
+          "download_url": "https://raw.githubusercontent.com/junioralive/india-spam-sms-classification/main/LICENSE",
+          "format": "Text (MIT License)",
+          "size_bytes": 1068,
+          "sha256": "203AC8EB9E2C16D5CD517C24732F87003F0B9BE3E3BFD3EC3253D2CB6B61CB8D",
+          "download_date_utc": "2026-12-31T05:43:31Z"
+        }
+      ],
+      "schema": {
+        "columns": [
+          "Msg",
+          "Label"
+        ],
+        "null_counts": {
+          "Msg": 1,
+          "Label": 0
+        },
+        "raw_rows": 2267,
+        "empty_text_rows": 1
+      },
+      "label_counts": {
+        "ham": 1522,
+        "spam": 745
+      },
+      "internal_quality": {
+        "unique_normalized_rows": 1989,
+        "internal_duplicate_rows": 277,
+        "internal_label_conflicts": 0
+      },
+      "language_distribution": {
+        "english_latin": 2223,
+        "non_latin_other": 34,
+        "hinglish_roman_mixed": 9
+      },
+      "pii_scan": {
+        "rows_with_phone_like": 74,
+        "rows_with_email": 1,
+        "rows_with_url": 179,
+        "rows_with_long_digit_seq_9_18": 63,
+        "rows_with_pan_pattern": 0,
+        "rows_with_aadhaar_pattern": 0
+      },
+      "overlap_summary": {
+        "exact_overlaps": {
+          "uci_train": 3,
+          "uci_val": 1,
+          "uci_test": 1,
+          "canary_v1": 0,
+          "mendeley": 5
+        },
+        "exact_overlap_vs_union": 5,
+        "near_dup_jaccard_ge_085": {
+          "uci_train": 0,
+          "uci_val": 0,
+          "uci_test": 0,
+          "canary_v1": 0,
+          "mendeley": 0
+        },
+        "near_dup_vs_union": 0,
+        "net_new_exact_unique": {
+          "total": 1984,
+          "spam": 723,
+          "ham": 1261,
+          "internal_conflicts": 0,
+          "estimated_after_near_dup_removal": 1984
+        }
+      },
+      "modern_vocab_coverage_count": 29,
+      "is_synthetic": false,
+      "provenance_note": "Crowdsourced GitHub collection (no peer-reviewed paper; Google Form link in README). Requires quarantine of internal duplicates/conflicts, PII masking, and language filtering before any training use.",
+      "phase5b_derived": {
+        "output_dir": "backend/datasets/processed/message_v3/india_sms/",
+        "source_raw_sha256_verified": "E6A28126D1C4EC9D805A10CD89F2DE2BB63650532102E9F35AB05C909C3A79F3",
+        "raw_rows": 2267,
+        "cleaned_non_artifact_rows": 2184,
+        "unique_exact_rows_non_empty": 1972,
+        "exact_duplicate_rows": 260,
+        "template_variant_groups": 18,
+        "near_dup_pairs_jaccard_ge_080": 164,
+        "original_label_conflict_groups": 0,
+        "proposed_label_conflict_groups": 0,
+        "proposed_labels_all_rows": {
+          "uncertain": 998,
+          "legitimate": 1264,
+          "scam": 5
+        },
+        "high_conf_binary_candidates_dedup": {
+          "legitimate": 1166,
+          "scam": 5
+        },
+        "uncertain_review_queue_dedup": 780,
+        "quarantined_rows_total": 104,
+        "residual_pii_after_scrubbing": {},
+        "merged_into_training": false,
+        "derived_files": [
+          {
+            "filename": "india_sms_cleaned_review.csv",
+            "path": "backend/datasets/processed/message_v3/india_sms/india_sms_cleaned_review.csv",
+            "size_bytes": 1129301,
+            "sha256": "B6605BA3E7862D11FDB2A82443A17D63537CDDB99E5937B3C387660217C86AD3"
+          },
+          {
+            "filename": "india_sms_quarantine.csv",
+            "path": "backend/datasets/processed/message_v3/india_sms/india_sms_quarantine.csv",
+            "size_bytes": 44080,
+            "sha256": "AB1F788DCFE9D2A1DAF9BDCD5AEDB35AB468B28F0591AF3CF9A4690C47001054"
+          },
+          {
+            "filename": "india_sms_dedup_groups.csv",
+            "path": "backend/datasets/processed/message_v3/india_sms/india_sms_dedup_groups.csv",
+            "size_bytes": 21036,
+            "sha256": "7B0038A92157C88B2739879777F86B1211C32068CCEEEFD84436D77108A32E9D"
+          },
+          {
+            "filename": "india_sms_high_conf_binary_candidate.csv",
+            "path": "backend/datasets/processed/message_v3/india_sms/india_sms_high_conf_binary_candidate.csv",
+            "size_bytes": 545482,
+            "sha256": "5F937EDCDE95930107C3A3121CADFCCC752781AF149CEB4E72830A0069DC4107"
+          },
+          {
+            "filename": "india_sms_uncertain_review_queue.csv",
+            "path": "backend/datasets/processed/message_v3/india_sms/india_sms_uncertain_review_queue.csv",
+            "size_bytes": 443355,
+            "sha256": "052961EE712D014D663CE01A28C713478C8B58BD35188550536EF29018EE8EF5"
+          },
+          {
+            "filename": "phase5b_quality_report.json",
+            "path": "backend/datasets/processed/message_v3/india_sms/phase5b_quality_report.json",
+            "size_bytes": 4037,
+            "sha256": "1C8885EE578E265D06E218EC366D8AD1571DEBD1DAADDA962259C7D1948BEBB0"
+          }
+        ]
+      }
+    }
+  ],
+  "last_updated_utc": "2026-12-31T05:50:00Z",
+  "assessed_additional_candidates": [
+    {
+      "dataset_name": "A Balanced Dataset for Spam and Smishing Detection using LLMs",
+      "source_id": "mendeley_llm_balanced_2025",
+      "status": "ASSESSED_SYNTHETIC_TRAIN_ONLY_NOT_DOWNLOADED",
+      "official_source": "Mendeley Data — doi:10.17632/vmg875v4xs.1 (Munoz & Islam, 2025)",
+      "license": "CC BY 4.0 (verified via Mendeley Public API)",
+      "file_info": {
+        "filename": "Dataset_10191.csv",
+        "size_bytes": 1370873,
+        "official_sha256": "68f464b4276d6c7e6967fccadb48e443cf3330dd529bd750ff237db98c33d08e"
+      },
+      "schema_reported": [
+        "LABEL (Ham/Spam/Smishing)",
+        "TEXT",
+        "URL",
+        "EMAIL",
+        "PHONE"
+      ],
+      "suitability_notes": "Explicitly LLM-generated per author description. PROHIBITED from validation/test/evaluation splits; optional train_v3 augmentation candidate only (is_synthetic=true).",
+      "is_synthetic": true
+    },
+    {
+      "dataset_name": "DIFrauD Benchmark (SMS & Job Scams)",
+      "source_id": "difraud_hf",
+      "status": "ASSESSED_SKIP_SMS_AUXILIARY_JOB_ONLY",
+      "official_source": "https://huggingface.co/datasets/difraud/difraud",
+      "license": "MIT License (HF dataset card; verify upstream source attribution before use)",
+      "suitability_notes": "SMS subset (6,574 rows) duplicates UCI + Mendeley (skip to prevent double-counting). Job Scams subset (14,295 rows, Employment Scam Aegean) consists of long job listings (auxiliary track only).",
+      "is_synthetic": false
+    },
+    {
+      "dataset_name": "Zenodo Scam Conversation Corpus (Eder & Recski)",
+      "source_id": "zenodo_scam_conv",
+      "status": "ASSESSED_TRAIN_AUG_ONLY_VERIFY_DOI_ON_DOWNLOAD",
+      "official_source": "Zenodo (Christoph Eder & Gábor Recski, TU Wien)",
+      "license": "CC BY 4.0 (record DOI & exact file count to be verified prior to download)",
+      "suitability_notes": "Multi-platform Telegram/Instagram/Email scammer turns with GPT-4o automated victim replies. Extract scammer turns only; train-augment only, never locked test.",
+      "is_synthetic": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "message_scam_detection_v2",
+  "version": "v2",
+  "generated_utc": "2026-12-31T05:24:38Z",
+  "selected_candidate_id": "logreg_c10.0_balanced_raw",
+  "family": "LogisticRegression",
+  "params": {
+    "C": 10.0,
+    "class_weight": "balanced",
+    "solver": "liblinear",
+    "calibration": "none"
+  },
+  "decision_threshold_oof": 0.42,
+  "default_probability_threshold": 0.5,
+  "input_dimensions": 9502,
+  "vectorizer_path_rel": "datasets/processed/final/message/message_vectorizer.joblib",
+  "vectorizer_sha256": "622714C479BA70FA9AF37684E90E7DF78E637EF0C915F4B04A26338FD3663EFA",
+  "classes": [
+    0,
+    1
+  ],
+  "label_mapping": {
+    "0": "Legitimate / Ham",
+    "1": "Spam / Scam"
+  },
+  "positive_class": 1,
+  "cv_protocol": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) on train.csv only",
+  "sklearn_version": "1.7.2",
+  "lineage_v1_model_sha256": "A0A639C1B61332B37EB5753E81A8E39D16C971623DFBA0E4C301B415CF3D8CF9",
+  "production_default": false,
+  "activation_flag": "MESSAGE_MODEL_VERSION=v2 (default remains v1)"
+}

@@ -84,3 +84,5 @@ backend/datasets/processed/final/message/*.npz
 
 backend/datasets/processed/final/url/*.csv
 backend/datasets/processed/final/url/*.npz
+# Temporary Microsoft Office lock files
+~$*

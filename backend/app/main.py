@@ -83,7 +83,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             backfilled = await backfill_missing_account_reference_ids(database)
             if backfilled:
                 logger.info("Backfilled account reference IDs for %d existing user(s).", backfilled)
-            app_instance.state.ml_models = load_all_models()
+            app_instance.state.ml_models = load_all_models(
+                message_model_version=cfg.MESSAGE_MODEL_VERSION
+            )
             yield
         except Exception:
             await close_mongo_client(client)

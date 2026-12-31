@@ -1,0 +1,123 @@
+{
+  "phase": "Phase 5C — Human Annotation and Uncertain Message Review",
+  "generated_utc": "2026-12-31T05:51:38.470428+00:00",
+  "status": "READY_FOR_HUMAN_REVIEW_NO_ANNOTATIONS_SUBMITTED",
+  "source_queue_file": "backend/datasets/processed/message_v3/india_sms/india_sms_uncertain_review_queue.csv",
+  "source_queue_sha256": "052961EE712D014D663CE01A28C713478C8B58BD35188550536EF29018EE8EF5",
+  "total_records_queued": 780,
+  "original_label_distribution_reference_only": {
+    "spam": 658,
+    "ham": 122
+  },
+  "phase5b_category_breakdown": {
+    "commercial_retail_marketing_promo_needs_review": 252,
+    "telecom_promo_or_alert_with_link_needs_review": 250,
+    "unverified_raw_spam_needs_manual_review": 127,
+    "stock_group_chat_ambiguous_provenance": 85,
+    "too_short_ambiguous_fragment": 37,
+    "gambling_or_paid_contest_promo_needs_review": 12,
+    "loan_or_financial_marketing_needs_sender_check": 11,
+    "workplace_training_link_needs_sender_check": 6
+  },
+  "blind_review_design": {
+    "reviewer_a_order": "source_order",
+    "reviewer_b_order": "shuffled_deterministic_seed_20261231",
+    "original_labels_exposed_to_reviewers": false,
+    "phase5b_category_reasons_exposed_to_reviewers": false,
+    "reference_lookup_file": "phase5b_reference_lookup.csv"
+  },
+  "taxonomy": {
+    "primary_labels": [
+      "scam",
+      "legitimate",
+      "uncertain"
+    ],
+    "scam_subcategories_count": 8,
+    "legitimate_categories_count": 8,
+    "uncertain_subcategory": "Insufficient evidence / ambiguous"
+  },
+  "human_review_status": {
+    "human_review_completed": false,
+    "reviewer_a_completed_count": 0,
+    "reviewer_b_completed_count": 0,
+    "overlapping_completed_count": 0,
+    "cohens_kappa_3class": null,
+    "cohens_kappa_binary_only": null,
+    "kappa_reason": "Awaiting two independent completed human annotation files. Agreement is NOT claimed or calculated prematurely.",
+    "quarantined_disagreements_count": null,
+    "merged_into_training": false
+  },
+  "reconciliation_tool_selftest": {
+    "pending_blank_csv_test": "PASSED (status=AWAITING_HUMAN_ANNOTATIONS, kappa=None)",
+    "pending_blank_xlsx_test": "PASSED (status=AWAITING_HUMAN_ANNOTATIONS, kappa=None)",
+    "synthetic_6row_kappa_test": "PASSED (exact hand-verified kappa_3class=0.478261 == 11/23, 2 disagreements quarantined, subcat agreement=3/4)",
+    "same_reviewer_id_rejection_test": "PASSED (exit_code=1)",
+    "note": "Synthetic fixture ran strictly inside scratch dir and was NEVER written to phase5c_annotation/."
+  },
+  "integrity_checks_all_passed": true,
+  "integrity_check_details": {
+    "raw_india_csv": true,
+    "mendeley_zip": true,
+    "uci_raw_md5": true,
+    "phase5b_india_sms_cleaned_review.csv": true,
+    "phase5b_india_sms_quarantine.csv": true,
+    "phase5b_india_sms_dedup_groups.csv": true,
+    "phase5b_india_sms_high_conf_binary_candidate.csv": true,
+    "phase5b_india_sms_uncertain_review_queue.csv": true,
+    "phase5b_phase5b_quality_report.json": true,
+    "ml_email\\email_phishing_model.joblib": true,
+    "ml_message\\message_scam_model.joblib": true,
+    "ml_message\\v2\\message_scam_model_v2.joblib": true,
+    "ml_url\\url_phishing_model.joblib": true
+  },
+  "artifacts": [
+    {
+      "filename": "annotation_taxonomy_v1.json",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/annotation_taxonomy_v1.json",
+      "size_bytes": 2229,
+      "sha256": "69CADBA707DFEE7FB4B94F8E9E322BDCD71790B362A8AD128A224F5587EEC862"
+    },
+    {
+      "filename": "phase5b_reference_lookup.csv",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/phase5b_reference_lookup.csv",
+      "size_bytes": 307149,
+      "sha256": "B3C03B88D1B1848C7801E0496E4CB31E019BFD23E34966F82E4CED2E8D288093"
+    },
+    {
+      "filename": "reviewer_a_annotation.csv",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/reviewer_a_annotation.csv",
+      "size_bytes": 195742,
+      "sha256": "7A6C9278574445E97EFF671381DA90FCE06956CF7D14BF3D007A79A11F95EBC4"
+    },
+    {
+      "filename": "reviewer_a_annotation.xlsx",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/reviewer_a_annotation.xlsx",
+      "size_bytes": 122720,
+      "sha256": "E5F293852F51BE754A96F844BF8E8605C418C3B0C6B390DFF89E558A12873F95"
+    },
+    {
+      "filename": "reviewer_b_annotation.csv",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/reviewer_b_annotation.csv",
+      "size_bytes": 195742,
+      "sha256": "7774BF63484CF6EB56DD4AC36200C188EEFC7E56FD0EAF3AA23DD86210C7F0E7"
+    },
+    {
+      "filename": "reviewer_b_annotation.xlsx",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/reviewer_b_annotation.xlsx",
+      "size_bytes": 124252,
+      "sha256": "CF79961B7461A48750105D1B3E8795675FFA6E4F1B630CFC546E0521F1E01CE3"
+    },
+    {
+      "filename": "adjudication_queue_template.csv",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/adjudication_queue_template.csv",
+      "size_bytes": 469,
+      "sha256": "76E13979812A5BA15532734F39D594FFD83CC791833A8072207917470415AF27"
+    },
+    {
+      "filename": "reconcile_dual_annotations.py",
+      "path": "backend/datasets/processed/message_v3/india_sms/phase5c_annotation/reconcile_dual_annotations.py",
+      "size_bytes": 16126,
+      "sha256": "7D2DA274F9686EA52F60EF7AB771601020E0849AB16AC58F0AE4D6CC4DF066F9"
+    }
+  ]
+}

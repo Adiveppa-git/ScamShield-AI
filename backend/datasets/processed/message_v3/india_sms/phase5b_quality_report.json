@@ -1,0 +1,117 @@
+{
+  "phase": "Phase 5B — Controlled Data Cleaning, Relabeling & Deduplication",
+  "source_csv": "c:\\Users\\ADIVEPPA D MAMADAPUR\\Downloads\\ScamShield-AI\\backend\\datasets\\raw\\message_v3\\india_spam_sms_junioralive\\spam_ham_india.csv",
+  "source_csv_sha256_verified": "E6A28126D1C4EC9D805A10CD89F2DE2BB63650532102E9F35AB05C909C3A79F3",
+  "raw_rows": 2267,
+  "cleaned_non_artifact_rows": 2184,
+  "mojibake_repaired_rows": 170,
+  "unique_exact_rows_non_empty": 1972,
+  "exact_duplicate_rows": 260,
+  "multi_member_groups_total": 160,
+  "template_variant_groups": 18,
+  "near_dup_pairs_jaccard_ge_080": 164,
+  "original_label_conflict_groups": 0,
+  "proposed_label_conflict_groups": 0,
+  "proposed_labels_all_rows": {
+    "uncertain": 998,
+    "legitimate": 1264,
+    "scam": 5
+  },
+  "proposed_labels_unique_rows": {
+    "uncertain": 836,
+    "legitimate": 1166,
+    "scam": 5
+  },
+  "review_status_counts_all_rows": {
+    "needs_manual_review": 894,
+    "verified_rule_high_conf": 1269,
+    "quarantined": 104
+  },
+  "high_conf_binary_candidates_dedup": {
+    "legitimate": 1166,
+    "scam": 5
+  },
+  "high_conf_binary_candidates_total": 1171,
+  "uncertain_review_queue_dedup": 780,
+  "quarantined_rows_total": 104,
+  "quarantine_reasons": {
+    "unparseable_punctuation_or_truncated": 43,
+    "whatsapp_media_or_deleted_artifact": 40,
+    "unparseable_non_text": 16,
+    "suspected_stock_scam_group_needs_human_adjudication": 5
+  },
+  "label_transitions_all_rows": {
+    "ham_to_legitimate": 1237,
+    "spam_to_uncertain": 713,
+    "ham_to_uncertain": 181,
+    "quarantined_ham_to_uncertain": 104,
+    "spam_to_legitimate": 27,
+    "spam_to_scam": 5
+  },
+  "category_reasons_all_rows": {
+    "everyday_personal_or_work_chat": 1237,
+    "telecom_promo_or_alert_with_link_needs_review": 276,
+    "commercial_retail_marketing_promo_needs_review": 268,
+    "unverified_raw_spam_needs_manual_review": 137,
+    "too_short_ambiguous_fragment": 95,
+    "stock_group_chat_ambiguous_provenance": 86,
+    "unparseable_punctuation_or_truncated": 43,
+    "whatsapp_media_or_deleted_artifact": 40,
+    "unparseable_non_text": 16,
+    "gov_regulator_or_telco_safety_advisory": 14,
+    "loan_or_financial_marketing_needs_sender_check": 13,
+    "gambling_or_paid_contest_promo_needs_review": 13,
+    "legitimate_otp_notification": 7,
+    "transactional_delivery_ticket_or_vas_notice": 6,
+    "workplace_training_link_needs_sender_check": 6,
+    "suspected_whatsapp_stock_impersonation_group_lure": 5,
+    "fake_job_daily_earning_task_scam": 5
+  },
+  "pii_masked_row_counts": {
+    "url": 665,
+    "personal_name": 51,
+    "phone": 42,
+    "handle": 14,
+    "account_or_order_id": 10,
+    "otp": 7,
+    "email": 1
+  },
+  "url_tokens_present_row_counts": {
+    "<URL_SHORT>": 575,
+    "<URL_HTTPS>": 54,
+    "<URL_HTTP>": 39
+  },
+  "residual_pii_after_scrubbing": {},
+  "language_distribution": {
+    "en": 2214,
+    "non_latin_or_symbols": 46,
+    "numeric_only": 5,
+    "en_in_mixed": 2
+  },
+  "artifact_counts": {
+    "unparseable_punctuation_or_truncated": 43,
+    "whatsapp_media_or_deleted_artifact": 40
+  },
+  "derived_files": {
+    "india_sms_cleaned_review.csv": {
+      "size_bytes": 1129301,
+      "sha256": "B6605BA3E7862D11FDB2A82443A17D63537CDDB99E5937B3C387660217C86AD3"
+    },
+    "india_sms_quarantine.csv": {
+      "size_bytes": 44080,
+      "sha256": "AB1F788DCFE9D2A1DAF9BDCD5AEDB35AB468B28F0591AF3CF9A4690C47001054"
+    },
+    "india_sms_dedup_groups.csv": {
+      "size_bytes": 21036,
+      "sha256": "7B0038A92157C88B2739879777F86B1211C32068CCEEEFD84436D77108A32E9D"
+    },
+    "india_sms_high_conf_binary_candidate.csv": {
+      "size_bytes": 545482,
+      "sha256": "5F937EDCDE95930107C3A3121CADFCCC752781AF149CEB4E72830A0069DC4107"
+    },
+    "india_sms_uncertain_review_queue.csv": {
+      "size_bytes": 443355,
+      "sha256": "052961EE712D014D663CE01A28C713478C8B58BD35188550536EF29018EE8EF5"
+    }
+  }
+}
