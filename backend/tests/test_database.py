@@ -31,6 +31,10 @@ if str(BACKEND_DIR) not in sys.path:
 from app.core.config import Settings
 from app.database.mongodb import (
     ANALYSIS_HISTORY_COLLECTION,
+    ANNOTATION_AUDIT_COLLECTION,
+    ANNOTATION_REVIEWERS_COLLECTION,
+    ANNOTATION_SUBMISSIONS_COLLECTION,
+    ANNOTATION_TASKS_COLLECTION,
     USERS_COLLECTION,
     DatabaseConnectionError,
     check_database_health,
@@ -188,12 +192,20 @@ class MongoDBUnitTests(unittest.IsolatedAsyncioTestCase):
         fake_client.close.assert_awaited_once()
 
     async def test_collection_and_index_initialization_fresh_and_idempotent(self):
+        expected_collections = {
+            USERS_COLLECTION,
+            ANALYSIS_HISTORY_COLLECTION,
+            ANNOTATION_REVIEWERS_COLLECTION,
+            ANNOTATION_TASKS_COLLECTION,
+            ANNOTATION_SUBMISSIONS_COLLECTION,
+            ANNOTATION_AUDIT_COLLECTION,
+        }
         # Fresh database (no collections exist yet)
         _, fresh_db, fresh_cols = build_fake_client(existing_collections=[])
         created = await ensure_collections_and_indexes(fresh_db)
         self.assertEqual(
             {call.args[0] for call in fresh_db.create_collection.await_args_list},
-            {USERS_COLLECTION, ANALYSIS_HISTORY_COLLECTION},
+            expected_collections,
         )
         self.assertEqual(
             set(created[USERS_COLLECTION]),
@@ -206,6 +218,28 @@ class MongoDBUnitTests(unittest.IsolatedAsyncioTestCase):
                 "idx_history_created_at_desc",
                 "idx_history_user_created_desc",
             },
+        )
+        self.assertEqual(
+            set(created[ANNOTATION_REVIEWERS_COLLECTION]),
+            {"uq_ann_reviewers_user_id", "idx_ann_reviewers_role"},
+        )
+        self.assertEqual(
+            set(created[ANNOTATION_TASKS_COLLECTION]),
+            {
+                "uq_ann_tasks_record_id",
+                "idx_ann_tasks_batch_id",
+                "idx_ann_tasks_status",
+                "idx_ann_tasks_source_order",
+                "idx_ann_tasks_shuffled_order",
+            },
+        )
+        self.assertEqual(
+            set(created[ANNOTATION_SUBMISSIONS_COLLECTION]),
+            {"uq_ann_sub_record_role", "uq_ann_sub_record_user", "idx_ann_sub_user_id"},
+        )
+        self.assertEqual(
+            set(created[ANNOTATION_AUDIT_COLLECTION]),
+            {"idx_ann_audit_rec_ts"},
         )
 
         # Verify users.email index is unique & ascending
@@ -234,9 +268,25 @@ class MongoDBUnitTests(unittest.IsolatedAsyncioTestCase):
             [("user_id", ASCENDING), ("created_at", DESCENDING)],
         )
 
+        # Verify annotation_submissions enforces unique (record_id, reviewer_role)
+        # and unique (record_id, reviewer_user_id) for independence & duplicate protection
+        sub_indexes = fresh_cols[ANNOTATION_SUBMISSIONS_COLLECTION].create_indexes.await_args.args[0]
+        sub_role_idx = next(i for i in sub_indexes if i.document["name"] == "uq_ann_sub_record_role")
+        sub_user_idx = next(i for i in sub_indexes if i.document["name"] == "uq_ann_sub_record_user")
+        self.assertTrue(sub_role_idx.document.get("unique"))
+        self.assertEqual(
+            list(sub_role_idx.document["key"].items()),
+            [("record_id", ASCENDING), ("reviewer_role", ASCENDING)],
+        )
+        self.assertTrue(sub_user_idx.document.get("unique"))
+        self.assertEqual(
+            list(sub_user_idx.document["key"].items()),
+            [("record_id", ASCENDING), ("reviewer_user_id", ASCENDING)],
+        )
+
         # Existing collections — create_collection must NOT be called again
         _, existing_db, _ = build_fake_client(
-            existing_collections=[USERS_COLLECTION, ANALYSIS_HISTORY_COLLECTION]
+            existing_collections=sorted(expected_collections)
         )
         await ensure_collections_and_indexes(existing_db)
         existing_db.create_collection.assert_not_awaited()

@@ -8,7 +8,7 @@ fraud or legal proof.
 from __future__ import annotations
 
 import re
-from typing import Literal
+from typing import Any, Literal
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -23,6 +23,8 @@ _CHANNEL_MAP: dict[str, MessageChannel] = {
     "other": "Other",
 }
 
+EMAIL_HEADERS_MAX_CHARS = 25000
+
 _URL_WHITESPACE_OR_CTRL_RE = re.compile(r"[\s\x00-\x1f\x7f]")
 
 
@@ -31,6 +33,14 @@ class EmailDetectionRequest(BaseModel):
 
     subject: str = Field(default="", max_length=500, description="Email subject line")
     body: str = Field(default="", max_length=50000, description="Email body text")
+    raw_headers: str | None = Field(
+        default=None,
+        max_length=EMAIL_HEADERS_MAX_CHARS,
+        description=(
+            "Optional raw RFC 5322 email headers (Task 11.1 input/validation only; "
+            "not analyzed for SPF/DKIM/DMARC and never persisted to MongoDB)."
+        ),
+    )
 
     @field_validator("subject", "body")
     @classmethod
@@ -38,6 +48,22 @@ class EmailDetectionRequest(BaseModel):
         if "\x00" in value:
             raise ValueError("Input contains invalid null characters.")
         return value
+
+    @field_validator("raw_headers")
+    @classmethod
+    def validate_raw_headers(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if "\x00" in value:
+            raise ValueError("Email headers contain invalid null characters.")
+        trimmed = value.strip()
+        if not trimmed:
+            raise ValueError("Email headers must not be empty when provided.")
+        if len(trimmed) > EMAIL_HEADERS_MAX_CHARS:
+            raise ValueError(
+                f"Email headers must not exceed {EMAIL_HEADERS_MAX_CHARS} characters."
+            )
+        return trimmed
 
     @model_validator(mode="after")
     def require_subject_or_body(self) -> EmailDetectionRequest:
@@ -172,4 +198,19 @@ class DetectionResponse(BaseModel):
     analysis_id: str | None = Field(
         default=None,
         description="MongoDB analysis_history record ID for this authenticated run.",
+    )
+    header_analysis: dict[str, Any] | None = Field(
+        default=None,
+        description=(
+            "Optional offline email header analysis (Task 11.9 additive field). "
+            "Never alters Email V1 prediction/confidence/risk_score and is never persisted in MongoDB."
+        ),
+    )
+    category_analysis: dict[str, Any] | None = Field(
+        default=None,
+        description=(
+            "Optional multi-class scam category analysis (Task 12.7 additive field). "
+            "Never alters Message V1/V2 binary prediction/confidence/risk_score, never guesses "
+            "categories without a valid trained model, and is never persisted in MongoDB."
+        ),
     )

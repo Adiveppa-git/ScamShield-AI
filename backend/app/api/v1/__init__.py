@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
+from app.api.v1.annotations import router as annotations_router
 from app.api.v1.assistant import router as assistant_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.dashboard import router as dashboard_router
@@ -24,3 +25,4 @@ api_v1_router.include_router(detection_router)
 api_v1_router.include_router(history_router)
 api_v1_router.include_router(dashboard_router)
 api_v1_router.include_router(assistant_router)
+api_v1_router.include_router(annotations_router)

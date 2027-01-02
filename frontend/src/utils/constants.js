@@ -9,6 +9,7 @@ export const ROUTES = {
   RESULTS: '/results/:analysisId',
   HISTORY: '/history',
   PROFILE: '/profile',
+  ANNOTATIONS: '/annotations',
 }
 
 export const RISK_THRESHOLDS = {
@@ -29,6 +30,7 @@ export function getRouteTitle(pathname) {
   if (pathname.startsWith('/results/')) return 'Analysis Result'
   if (pathname.startsWith('/history')) return 'Analysis History'
   if (pathname.startsWith('/profile')) return 'Account Profile'
+  if (pathname.startsWith('/annotations')) return 'Human Annotation Management'
   if (pathname.startsWith('/dashboard')) return 'Security Dashboard'
   return 'ScamShield AI'
 }

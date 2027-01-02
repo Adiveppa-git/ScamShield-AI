@@ -1,0 +1,560 @@
+{
+  "schema_version": "scam_category_taxonomy_v2",
+  "supersedes": "scam_category_taxonomy_v1",
+  "previous_file_preserved": "taxonomy/scam_category_taxonomy_v1.json",
+  "created_date": "2026-12-31",
+  "milestone": "Milestone 12 — Task 12.3",
+  "description": "Finalized versioned 10-class + UNCERTAIN review-only taxonomy for ScamShield AI multi-class scam message categorization. Category selection depends on the primary fraudulent objective, never on isolated keywords.",
+  "training_classes": [
+    "OTP_VERIFICATION",
+    "PAYMENT_UPI",
+    "LOTTERY_PRIZE",
+    "JOB_RECRUITMENT",
+    "BANKING_FINANCIAL",
+    "IMPERSONATION",
+    "ACCOUNT_SUSPENSION",
+    "OTHER_SCAM",
+    "PROMOTIONAL_SPAM",
+    "LEGITIMATE"
+  ],
+  "scam_classes": [
+    "OTP_VERIFICATION",
+    "PAYMENT_UPI",
+    "LOTTERY_PRIZE",
+    "JOB_RECRUITMENT",
+    "BANKING_FINANCIAL",
+    "IMPERSONATION",
+    "ACCOUNT_SUSPENSION",
+    "OTHER_SCAM"
+  ],
+  "non_scam_classes": [
+    "PROMOTIONAL_SPAM",
+    "LEGITIMATE"
+  ],
+  "review_only_states": [
+    "UNCERTAIN"
+  ],
+  "pipeline_compatibility": {
+    "compatible_with_prepare_category_dataset_py": true,
+    "compatible_with_queue_schema_columns": [
+      "record_id",
+      "sanitized_message",
+      "source_dataset",
+      "primary_category",
+      "secondary_category",
+      "confidence",
+      "reviewer_id",
+      "evidence_reason",
+      "review_status"
+    ],
+    "notes": "Preserves exact 10 training_classes, UNCERTAIN exclusion, allowed_review_statuses, and annotation_confidence_levels from v1."
+  },
+  "changelog_from_v1": [
+    "Added required_evidence, negative_examples, borderline_examples, common_annotation_mistakes, and distinction_from_similar_categories to all 11 entries.",
+    "Added explicit category_boundary_rules for all 7 confusing category pairs.",
+    "Expanded multi_intent_policy with four canonical worked scenarios, strict secondary_category retention rule, and unresolved multi-intent -> UNCERTAIN fallback.",
+    "Added formal annotation_quality_policy (dual-review independence, quarantine criteria, Cohen's kappa calculation requirements, zero-fabrication rule).",
+    "Added class_imbalance_and_data_requirements covering prototype floor, preferred targets, group_key minimums, StratifiedGroupKFold splits, and non-duplicating imbalance remedies.",
+    "Preserved taxonomy v1 untouched for auditability and pipeline compatibility."
+  ],
+  "category_boundary_rules": [
+    {
+      "pair": ["OTP_VERIFICATION", "BANKING_FINANCIAL"],
+      "rule": "If the message asks the user to share, forward, reply with, or enter an OTP/2FA/verification code (even under a bank/KYC/card pretext), choose OTP_VERIFICATION as primary and retain BANKING_FINANCIAL as secondary_category if banking fraud cues are also present. Choose BANKING_FINANCIAL when the message requests card/CVV/netbanking credentials, KYC uploads, advance fees, or investment deposits WITHOUT requesting an OTP/verification code."
+    },
+    {
+      "pair": ["PAYMENT_UPI", "BANKING_FINANCIAL"],
+      "rule": "Choose PAYMENT_UPI when the core action uses UPI handles, collect requests, QR-to-receive lures, autopay mandates, or instant wallet transfer instructions. Choose BANKING_FINANCIAL when the lure centers on traditional banking products, credit/debit cards, CVV/expiry, loans, investments, crypto/stocks, tax refunds, or netbanking phishing without a direct UPI/QR/collect payment ask."
+    },
+    {
+      "pair": ["LOTTERY_PRIZE", "PROMOTIONAL_SPAM"],
+      "rule": "Choose LOTTERY_PRIZE when the message falsely claims the recipient has WON or been selected for a cash prize, lucky draw, sweepstakes, or free luxury item requiring contact, PII, or a claim fee. Choose PROMOTIONAL_SPAM for ordinary commercial marketing offering discounts, sales, coupons, or product ads selling real goods/services without fake-win deception."
+    },
+    {
+      "pair": ["JOB_RECRUITMENT", "LEGITIMATE"],
+      "rule": "Choose JOB_RECRUITMENT only when concrete deceptive/fraudulent cues appear: unrealistic daily/weekly pay for trivial tasks (likes/reviews), WhatsApp/Telegram instant-hire short-link funnels, or upfront registration/deposit/laptop fees. Choose LEGITIMATE for genuine interview scheduling, HR status updates, or campus placement messages mentioning no fees or unrealistic pay promises."
+    },
+    {
+      "pair": ["IMPERSONATION", "ACCOUNT_SUSPENSION"],
+      "rule": "Choose ACCOUNT_SUSPENSION when the primary coercive mechanism is threatening imminent freeze, block, suspension, deactivation, or disconnection of an account/SIM/utility unless the user acts immediately via a link/number. Choose IMPERSONATION when the primary tactic is pretending to be a trusted individual (friend/relative/CEO) or authority (police/cyber cell/regulator/support) using emergency pleas, legal/arrest intimidation, or remote-access instructions WITHOUT primarily threatening routine account suspension."
+    },
+    {
+      "pair": ["PROMOTIONAL_SPAM", "LEGITIMATE"],
+      "rule": "Choose PROMOTIONAL_SPAM for unsolicited bulk commercial advertising, prepaid recharge offers, festive discounts, loan/insurance marketing, or opt-out sales pushes. Choose LEGITIMATE for personal/work chats, genuine transactional notifications (bank debit/credit alerts, OTPs, receipts, order deliveries, utility bills, appointments), or official government/telco safety advisories."
+    },
+    {
+      "pair": ["OTHER_SCAM", "KNOWN_SCAM_CATEGORY"],
+      "rule": "Always check categories 1–7 first. Assign OTHER_SCAM ONLY when a message is clearly confirmed fraudulent/malicious (e.g., standalone malicious .apk dropper, generic credential phishing with no bank/suspension/OTP/UPI cue, romance scam, fake parcel redelivery fee) and genuinely does not fit any of categories 1–7."
+    }
+  ],
+  "multi_intent_policy": {
+    "strategy": "single_primary_with_mandatory_secondary_retention",
+    "description": "When a confirmed scam message exhibits two or more distinct scam intents, assign ONE primary_category using primary_precedence_order (highest-risk immediate credential or payment theft vector first). NEVER silently discard secondary intents — record all additional confirmed scam intents in secondary_category (comma-separated, ordered by precedence).",
+    "primary_precedence_order": [
+      "OTP_VERIFICATION",
+      "PAYMENT_UPI",
+      "ACCOUNT_SUSPENSION",
+      "BANKING_FINANCIAL",
+      "IMPERSONATION",
+      "JOB_RECRUITMENT",
+      "LOTTERY_PRIZE",
+      "OTHER_SCAM"
+    ],
+    "applies_only_to_confirmed_scams": true,
+    "evidence_rule": "evidence_reason MUST explicitly justify BOTH the chosen primary_category and every recorded secondary_category using observable sanitized-text cues.",
+    "unresolved_rule": "If reviewers cannot establish which intent is genuine fraud vs. benign context, or cannot determine whether a coercive ask exists at all, set primary_category='UNCERTAIN' (never guess or silently drop conflicting intent).",
+    "canonical_worked_examples": [
+      {
+        "scenario": "Fake bank employee requesting OTP",
+        "primary_category": "OTP_VERIFICATION",
+        "secondary_category": "IMPERSONATION,BANKING_FINANCIAL",
+        "rationale": "Immediate OTP theft outranks impersonation and banking pretext."
+      },
+      {
+        "scenario": "Fake job recruiter demanding a registration payment via UPI",
+        "primary_category": "PAYMENT_UPI",
+        "secondary_category": "JOB_RECRUITMENT",
+        "rationale": "Direct UPI payment authorization lure outranks the recruitment pretext."
+      },
+      {
+        "scenario": "Fake prize notification requesting UPI payment for claim fee",
+        "primary_category": "PAYMENT_UPI",
+        "secondary_category": "LOTTERY_PRIZE",
+        "rationale": "Direct UPI payment extraction outranks the lottery/prize lure."
+      },
+      {
+        "scenario": "Impersonated bank alert threatening account suspension via short link",
+        "primary_category": "ACCOUNT_SUSPENSION",
+        "secondary_category": "IMPERSONATION,BANKING_FINANCIAL",
+        "rationale": "Coercive account-suspension threat outranks authority impersonation and generic banking pretext."
+      }
+    ]
+  },
+  "annotation_confidence_levels": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "allowed_review_statuses": [
+    "pending",
+    "reviewed",
+    "disagreement",
+    "quarantined"
+  ],
+  "annotation_quality_policy": {
+    "independent_reviewer_requirements": [
+      "At least two genuinely distinct human reviewers (unique reviewer_id values) must independently annotate overlapping blind subsets before computing agreement.",
+      "Reviewers MUST NOT inspect partner labels or legacy raw binary spam/ham labels before submitting their decision.",
+      "A single human reviewer MUST NEVER be represented as two independent reviewers."
+    ],
+    "confidence_definitions": {
+      "high": "Unambiguous observable text cues cleanly match inclusion criteria with no conflicting interpretation.",
+      "medium": "Primary objective is reasonably clear from context, though minor wording ambiguity exists.",
+      "low": "Borderline phrasing or masked elements limit certainty (consider UNCERTAIN if safety/intent cannot be established)."
+    },
+    "required_evidence_reason": "Every non-pending record must include a concise factual evidence_reason citing observable cues in sanitized_message (never visiting URLs).",
+    "disagreement_resolution": [
+      "Any primary_category mismatch between Reviewer A and Reviewer B is flagged review_status='disagreement'.",
+      "Disagreements are routed to a 3rd independent adjudicator.",
+      "If still unresolved or lacking sufficient evidence after adjudication, assign primary_category='UNCERTAIN' and exclude from model training."
+    ],
+    "quarantine_criteria": [
+      "Empty, truncated, corrupted, non-text, or WhatsApp media/deleted artifacts.",
+      "Conflicting legacy binary labels on exact duplicate records until manually resolved.",
+      "Detected residual raw PII requiring scrubbing prior to reviewer distribution.",
+      "Language outside the active annotation language scope (e.g., unreadable non-Latin scripts in English track)."
+    ],
+    "cohens_kappa_requirements": {
+      "only_when_genuinely_independent": true,
+      "never_fabricate_or_estimate_prematurely": true,
+      "minimum_overlap_for_pilot_kappa": 50,
+      "minimum_overlap_for_release_kappa": 200,
+      "metrics_to_report": [
+        "10-class + UNCERTAIN overall Cohen's kappa (when two reviewers cover full taxonomy)",
+        "Binary scam vs non-scam Cohen's kappa",
+        "Per-category F1/agreement matrix & secondary-intent exact match",
+        "Exact sample size (n) and unresolved disagreement count"
+      ],
+      "target_kappa_threshold": 0.85
+    }
+  },
+  "class_imbalance_and_data_requirements": {
+    "prototype_minimum_per_category": {
+      "human_verified_examples": 150,
+      "independent_template_groups": 120,
+      "note": "Minimum floor for initial feasibility experiments only; report wide confidence intervals."
+    },
+    "preferred_per_category": {
+      "human_verified_examples": "300-500",
+      "independent_template_groups": "250-400",
+      "test_split_floor_per_category": 45
+    },
+    "split_strategy": {
+      "method": "StratifiedGroupKFold",
+      "group_column": "group_key",
+      "ratios": {"train": 0.70, "validation": 0.15, "test": 0.15},
+      "rules": [
+        "Keep every template family and Jaccard >= 0.80 near-duplicate cluster strictly in a single split.",
+        "Keep validation and test splits 100% real (is_synthetic == false) and sealed from uci_test.csv and message_modern_canary_v1.csv.",
+        "Synthetic examples (if ever added later for rare-class ablation) are restricted strictly to train split and tagged is_synthetic=true."
+      ]
+    },
+    "underrepresented_category_treatment": [
+      "Prefer targeted ethical real-data collection (anonymized public advisories, verified upstream corpora such as IMC 2025, consented scrubbed submissions).",
+      "Apply class_weight='balanced' or per-class threshold calibration during training.",
+      "Do NOT duplicate existing rows or fabricate synthetic labels to inflate reported dataset counts or test metrics.",
+      "If a category stays below prototype floor (<150 verified real examples), mark it UNDERPOWERED in evaluation cards rather than claiming production readiness."
+    ]
+  },
+  "categories": [
+    {
+      "id": "OTP_VERIFICATION",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 1,
+      "definition": "Social-engineering or phishing messages designed to steal a one-time password (OTP), 2FA code, verification code, or messaging-app registration code.",
+      "inclusion_criteria": [
+        "Explicitly asks recipient to share, forward, read back, reply with, or enter a received OTP, 2FA, verification, or registration code.",
+        "Claims a code was sent by mistake and pressures immediate return.",
+        "Uses bank, voting, refund, SIM, courier, or login-error pretexts to harvest a verification code."
+      ],
+      "exclusion_criteria": [
+        "Genuine automated OTP alerts advising 'Do not share' with no external phishing link or callback coercion.",
+        "Account-suspension or phishing messages that request only a login password via link without asking for an OTP/code."
+      ],
+      "required_evidence": "Observable request or coercion to reveal, forward, reply with, or enter a verification/OTP/registration code.",
+      "positive_examples": [
+        "Hi, I mistakenly used your phone number to set up WhatsApp. Please forward the 6-digit code you just received.",
+        "To stop an unauthorized debit, reply immediately with the OTP sent to your mobile."
+      ],
+      "negative_examples": [
+        "Your OTP for netbanking login is <OTP>. Valid for 10 minutes. Do not share this code with anyone."
+      ],
+      "borderline_examples": [
+        "Please confirm your security code on call with our representative to complete delivery — if sender authenticity is ambiguous, verify whether coercion/callback exists; label UNCERTAIN if fragment lacks context."
+      ],
+      "common_annotation_mistakes": [
+        "Labeling legitimate 'Do not share your OTP' alerts as OTP_VERIFICATION scams solely because they contain the word 'OTP'.",
+        "Choosing BANKING_FINANCIAL when the message explicitly asks to share a bank OTP."
+      ],
+      "distinction_from_similar_categories": "Unlike BANKING_FINANCIAL (card/CVV/loan/investment credentials) or ACCOUNT_SUSPENSION (freeze threats via link), OTP_VERIFICATION targets a transient verification/2FA/registration code and takes precedence rank 1."
+    },
+    {
+      "id": "PAYMENT_UPI",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 2,
+      "definition": "Deceptive requests to authorize digital payments, UPI collect requests, QR scans falsely framed as receiving money, autopay mandates, or instant advance transfers.",
+      "inclusion_criteria": [
+        "Instructs user to scan a QR code or enter a UPI PIN to 'receive' a refund, cashback, prize, or marketplace payment.",
+        "Pushes approval of a UPI collect request or autopay mandate disguised as a credit/reversal.",
+        "Pressures instant money transfer to a personal UPI handle or unknown payment link."
+      ],
+      "exclusion_criteria": [
+        "Legitimate completed UPI debit/credit receipts with UTR and no deceptive action request.",
+        "Bank/loan/card scams with no UPI, QR, collect, mandate, or instant wallet payment ask."
+      ],
+      "required_evidence": "Observable instruction to send, approve, scan-to-receive, set up autopay, or enter a payment PIN via UPI/wallet/payment handle.",
+      "positive_examples": [
+        "Scan this QR code and enter your UPI PIN to receive your cashback refund of INR <AMT>.",
+        "Approve the collect request in your UPI app immediately to reverse an accidental transfer."
+      ],
+      "negative_examples": [
+        "INR <AMT> debited via UPI ref <NUM> to <NAME>. If not authorized, contact your bank through official channels."
+      ],
+      "borderline_examples": [
+        "Payment link sent for pending order <URL_SHORT> with no sender name or merchant context -> UNCERTAIN unless deceptive urgency/impersonation is clear."
+      ],
+      "common_annotation_mistakes": [
+        "Labeling genuine UPI debit/credit confirmation SMS as PAYMENT_UPI scams.",
+        "Putting QR-to-receive scams into BANKING_FINANCIAL instead of PAYMENT_UPI."
+      ],
+      "distinction_from_similar_categories": "Focuses specifically on UPI/QR/collect/mandate/instant-payment mechanics; takes precedence over JOB_RECRUITMENT and LOTTERY_PRIZE when those lures demand a UPI payment."
+    },
+    {
+      "id": "LOTTERY_PRIZE",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 7,
+      "definition": "Fraudulent claims of winning an unexpected lottery, lucky draw, sweepstakes, giveaway, cash award, or luxury prize requiring contact, personal details, or claim fees.",
+      "inclusion_criteria": [
+        "Announces an unsolicited win (cash, phone, car, jackpot, draw) requiring urgent response.",
+        "Requests claim/processing/tax/shipping fee, PII, or visit to a suspicious link to release winnings."
+      ],
+      "exclusion_criteria": [
+        "Standard retail sales, festive discounts, coupons, or loyalty promos without false-win claims (use PROMOTIONAL_SPAM).",
+        "Prize lures that explicitly demand an OTP (OTP_VERIFICATION) or UPI transfer (PAYMENT_UPI) as primary."
+      ],
+      "required_evidence": "Observable unsolicited win/prize/lucky-draw claim paired with a contact, link, PII, or fee request.",
+      "positive_examples": [
+        "URGENT! Your mobile won INR <AMT> in our lucky draw. Call <PHONE> now to claim your prize.",
+        "Congratulations! You were selected for a free smartphone giveaway. Visit <URL_SHORT> and pay shipping."
+      ],
+      "negative_examples": [
+        "Festive sale: Flat 25% off electronics this weekend using code SAVE25. Shop in our official app."
+      ],
+      "borderline_examples": [
+        "Entry into a contest with purchase ('Buy and stand a chance to win') -> PROMOTIONAL_SPAM (not a guaranteed false win)."
+      ],
+      "common_annotation_mistakes": [
+        "Mislabeling genuine retail discounts/scratch-card marketing as LOTTERY_PRIZE.",
+        "Missing secondary PAYMENT_UPI when a lottery scam asks for a UPI processing fee."
+      ],
+      "distinction_from_similar_categories": "Unlike PROMOTIONAL_SPAM (real goods/discounts), LOTTERY_PRIZE fabricates an already-won prize to hook the victim."
+    },
+    {
+      "id": "JOB_RECRUITMENT",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 6,
+      "definition": "Fraudulent job offers, remote task schemes (like/subscribe/rate/review), or recruitment lures promising unrealistic daily pay or demanding registration/deposit fees.",
+      "inclusion_criteria": [
+        "Promises unusually high daily/weekly income for trivial online tasks with no experience.",
+        "Funnels applicants directly to WhatsApp/Telegram/short links for instant no-interview hiring.",
+        "Demands upfront registration, training, laptop, or prepaid task fees/deposits."
+      ],
+      "exclusion_criteria": [
+        "Legitimate interview schedules, campus placement alerts, or HR updates with no fee demand or unrealistic pay claims.",
+        "Job scams whose primary ask is direct UPI transfer (PAYMENT_UPI) or OTP theft (OTP_VERIFICATION)."
+      ],
+      "required_evidence": "Observable fraudulent recruitment cues such as unrealistic daily pay, instant no-interview WhatsApp/short-link funnel, or upfront fee/deposit request.",
+      "positive_examples": [
+        "Part-time online job: earn 1000-7000 per day liking videos. Click <URL_SHORT> to join now.",
+        "Selected immediately with no interview! Pay a refundable security deposit before onboarding."
+      ],
+      "negative_examples": [
+        "Your technical interview is scheduled for Friday at 11 AM. No fees are ever charged during recruitment."
+      ],
+      "borderline_examples": [
+        "Generic staffing-agency job alert with a real company role and a link masked as <URL_SHORT> without unrealistic pay or fee claims -> UNCERTAIN."
+      ],
+      "common_annotation_mistakes": [
+        "Labeling legitimate HR/interview SMS as JOB_RECRUITMENT scams because they contain 'job', 'hiring', or 'HR'.",
+        "Omitting PAYMENT_UPI secondary intent when upfront deposit requests specify UPI."
+      ],
+      "distinction_from_similar_categories": "Distinguished from LEGITIMATE recruitment by deceptive pay/fee/funnel cues; lower precedence than OTP_VERIFICATION and PAYMENT_UPI when combined."
+    },
+    {
+      "id": "BANKING_FINANCIAL",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 4,
+      "definition": "Fraudulent banking, card, loan, investment, crypto, stock-tip, tax-refund, or KYC-update messages aiming to steal financial credentials, documents, or funds under financial pretexts.",
+      "inclusion_criteria": [
+        "Requests card number, CVV, expiry, ATM PIN, netbanking login, or KYC/PAN upload via external/short links.",
+        "Promises guaranteed investment/crypto/stock returns, instant no-CIBIL loans with advance fees, or fake tax refunds."
+      ],
+      "exclusion_criteria": [
+        "Genuine debit/credit/salary/EMI/SIP/statement alerts without deceptive asks or suspicious links.",
+        "Messages whose primary trigger is OTP theft (OTP_VERIFICATION), UPI/QR ask (PAYMENT_UPI), or account-freeze threat (ACCOUNT_SUSPENSION)."
+      ],
+      "required_evidence": "Observable deceptive financial lure, credential/KYC harvest request, guaranteed-return promise, or advance-fee loan/refund pretext.",
+      "positive_examples": [
+        "Instant personal loan approved with zero credit check! Pay processing fee now to release funds.",
+        "Guaranteed 30% weekly profit in our VIP stock and crypto group. Join at <URL_SHORT>."
+      ],
+      "negative_examples": [
+        "Your monthly credit card statement is available in the official banking app. Minimum amount due on the 15th."
+      ],
+      "borderline_examples": [
+        "Ordinary licensed-bank promotional loan offer ('Pre-approved rate starting at 10.5%') without advance fee or fake approval claim -> PROMOTIONAL_SPAM or UNCERTAIN depending on sender verifiability."
+      ],
+      "common_annotation_mistakes": [
+        "Using BANKING_FINANCIAL as a catch-all for OTP theft, UPI scams, or account-suspension threats.",
+        "Flagging genuine salary/debit/SIP alerts as scams because they contain currency amounts and 'account'."
+      ],
+      "distinction_from_similar_categories": "Covers financial credential/loan/investment/tax lures outside direct OTP (rank 1), UPI/QR (rank 2), and coercive account-suspension threats (rank 3)."
+    },
+    {
+      "id": "IMPERSONATION",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 5,
+      "definition": "Messages masquerading as a trusted person (family/friend/boss/CEO) or official authority (police/cyber cell/customs/government/support) to deceive, intimidate, or extract money/data.",
+      "inclusion_criteria": [
+        "Claims to be a relative/friend/executive on a new number needing urgent help, secrecy, or gift cards.",
+        "Poses as police, cyber cell, court, customs, or regulator threatening legal action/digital arrest/fines.",
+        "Impersonates customer support/recovery agents directing installation of remote-access tools (AnyDesk/TeamViewer)."
+      ],
+      "exclusion_criteria": [
+        "Genuine government/regulator/telco anti-fraud public-safety advisories.",
+        "Messages whose core tactic is routine bank/utility account-suspension threat (ACCOUNT_SUSPENSION)."
+      ],
+      "required_evidence": "Observable false identity claim (personal emergency, authority/legal threat, or fake support) paired with manipulative ask.",
+      "positive_examples": [
+        "Hi Mom, I lost my phone and am texting from a friend's number. Please send money urgently today.",
+        "Cyber crime notice: illegal parcel linked to your ID. Call immediately to avoid digital arrest."
+      ],
+      "negative_examples": [
+        "Public safety advisory: Never share OTP or bank PIN with unknown callers. Report fraud on the official helpline."
+      ],
+      "borderline_examples": [
+        "Message claiming 'Call HR/Support immediately regarding your case' with no authority claim or threat -> UNCERTAIN."
+      ],
+      "common_annotation_mistakes": [
+        "Labeling genuine CERT-In/RBI/DoT safety advisories as IMPERSONATION scams.",
+        "Choosing IMPERSONATION over ACCOUNT_SUSPENSION when a message threatens to block an account in 24 hours."
+      ],
+      "distinction_from_similar_categories": "Focuses on spoofed identity/authority/emergency manipulation rather than imminent account/service deactivation threats."
+    },
+    {
+      "id": "ACCOUNT_SUSPENSION",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 3,
+      "definition": "Coercive threats that a bank, SIM/telecom, utility, streaming, cloud, email, or social-media account will be suspended, blocked, frozen, deactivated, or disconnected unless the user acts immediately.",
+      "inclusion_criteria": [
+        "Threatens imminent freeze, block, suspension, deactivation, or service disconnection (e.g., 'within 24 hours', 'tonight').",
+        "Directs urgent action via suspicious link, short URL, or unknown callback number."
+      ],
+      "exclusion_criteria": [
+        "Routine legitimate renewal reminders or security notices pointing only to official apps without coercive threats.",
+        "Suspension threats that also explicitly demand an OTP (OTP_VERIFICATION takes rank 1) or UPI transfer (PAYMENT_UPI takes rank 2)."
+      ],
+      "required_evidence": "Observable threat of imminent account/service suspension, block, or disconnection combined with an urgent external link/callback ask.",
+      "positive_examples": [
+        "Your bank account will be blocked today due to incomplete KYC. Update now at <URL_SHORT>.",
+        "Your electricity connection will be cut tonight at 9:30 PM. Call officer <PHONE> immediately."
+      ],
+      "negative_examples": [
+        "Your prepaid mobile plan expires in 3 days. Recharge anytime through your official carrier app."
+      ],
+      "borderline_examples": [
+        "A vague 'Action required on your account' notice with no suspension threat and masked <URL_SHORT> -> UNCERTAIN."
+      ],
+      "common_annotation_mistakes": [
+        "Labeling normal plan-expiry/renewal reminders as ACCOUNT_SUSPENSION scams.",
+        "Forgetting to record secondary BANKING_FINANCIAL or IMPERSONATION when a fake bank threatens account closure."
+      ],
+      "distinction_from_similar_categories": "Key differentiator is coercive suspension/disconnection urgency; outranks BANKING_FINANCIAL (rank 4) and IMPERSONATION (rank 5)."
+    },
+    {
+      "id": "OTHER_SCAM",
+      "group": "scam",
+      "is_training_class": true,
+      "precedence_rank": 8,
+      "definition": "Confirmed fraudulent, deceptive, or malicious messages that clearly aim to steal data, money, or install malware (.apk) but do not fit categories 1–7.",
+      "inclusion_criteria": [
+        "Standalone malicious APK/file download lures (e.g., fake wedding-invite APK, bill-viewer APK).",
+        "Generic phishing credential-harvest links without OTP/UPI/banking/suspension framing.",
+        "Romance scams, charity/disaster-relief scams, or fake courier redelivery fee links outside UPI/banking specifics."
+      ],
+      "exclusion_criteria": [
+        "Any message matching confirmed criteria of categories 1–7.",
+        "Ordinary marketing promotions (PROMOTIONAL_SPAM) or ambiguous text lacking clear deception (UNCERTAIN)."
+      ],
+      "required_evidence": "Observable malicious/fraudulent ask (e.g., APK lure, credential phishing, fake fee) plus confirmation that categories 1–7 do not apply.",
+      "positive_examples": [
+        "Open this wedding invitation file (<URL_APK>) immediately to view the event address.",
+        "Your parcel could not be delivered due to incomplete address. Pay redelivery fee at <URL_SHORT>."
+      ],
+      "negative_examples": [
+        "Your parcel is out for delivery today. Share the delivery PIN only in person at the doorstep."
+      ],
+      "borderline_examples": [
+        "Neutral caption 'Check this out <URL_SHORT>' with no malicious claim or APK extension -> UNCERTAIN, not OTHER_SCAM."
+      ],
+      "common_annotation_mistakes": [
+        "Using OTHER_SCAM as a lazy shortcut instead of checking categories 1–7 first.",
+        "Putting ambiguous messages into OTHER_SCAM instead of UNCERTAIN."
+      ],
+      "distinction_from_similar_categories": "Strictly a residual confirmed-scam class (rank 8). Never used for non-scams or uncertain text."
+    },
+    {
+      "id": "PROMOTIONAL_SPAM",
+      "group": "non_scam",
+      "is_training_class": true,
+      "precedence_rank": null,
+      "definition": "Unwanted or bulk commercial marketing, telecom plan ads, retail sales, coupons, or newsletter promotions advertising real goods/services without deceptive fraud intent.",
+      "inclusion_criteria": [
+        "Commercial discount, recharge offer, store sale, brand promotion, or opt-out marketing text.",
+        "No fake win claim, credential theft, impersonation, coercive suspension threat, or advance-fee deception."
+      ],
+      "exclusion_criteria": [
+        "Fake lottery/prize win claims (LOTTERY_PRIZE) or deceptive phishing/fee lures.",
+        "Strictly informational transactional alerts (LEGITIMATE)."
+      ],
+      "required_evidence": "Observable commercial marketing/advertising intent without deceptive scam mechanics.",
+      "positive_examples": [
+        "Get 50% extra data on your next prepaid recharge offer. Visit our official app to view plans.",
+        "Flat 30% off weekend apparel sale. Reply STOP to unsubscribe."
+      ],
+      "negative_examples": [
+        "You won a free luxury SUV! Call <PHONE> and pay INR <AMT> tax clearance to claim."
+      ],
+      "borderline_examples": [
+        "Generic retail discount message containing only <URL_SHORT> and brand name -> PROMOTIONAL_SPAM if clearly an ordinary sale offer; UNCERTAIN if URL/claim appears deceptive or suspicious."
+      ],
+      "common_annotation_mistakes": [
+        "Treating every message with 'offer', 'free', or 'discount' as a LOTTERY_PRIZE scam.",
+        "Labeling genuine bank debit/OTP/delivery alerts as PROMOTIONAL_SPAM."
+      ],
+      "distinction_from_similar_categories": "Commercial marketing without fraud (vs. LOTTERY_PRIZE fake wins and vs. LEGITIMATE personal/transactional messages)."
+    },
+    {
+      "id": "LEGITIMATE",
+      "group": "non_scam",
+      "is_training_class": true,
+      "precedence_rank": null,
+      "definition": "Benign personal, workplace, academic, or genuine transactional/informational messages including authentic OTP alerts, bank receipts, delivery updates, bills, HR notices, and official safety advisories.",
+      "inclusion_criteria": [
+        "Everyday personal, family, workplace, or academic conversation with no fraudulent ask.",
+        "Standard transactional debit/credit/salary/OTP/refund/bill/delivery/appointment/HR notifications without suspicious links or coercion.",
+        "Official government/regulator/telco anti-fraud public-safety advisories."
+      ],
+      "exclusion_criteria": [
+        "Unsolicited bulk commercial marketing promos (PROMOTIONAL_SPAM).",
+        "Ambiguous texts with unverified short links or claims lacking proof of safety (UNCERTAIN)."
+      ],
+      "required_evidence": "Observable benign conversational, informational, transactional, or safety-advisory content with no deceptive or coercive ask.",
+      "positive_examples": [
+        "Hey, are we still meeting near the library at 5 PM?",
+        "Your OTP for login is <OTP>. Do not share this code with anyone.",
+        "Cyber safety advisory: Do not share bank PINs or install unknown remote-access apps."
+      ],
+      "negative_examples": [
+        "Click <URL_SHORT> now or your bank account will be blocked permanently."
+      ],
+      "borderline_examples": [
+        "Polite urgent reminder from an unspecified sender asking to 'call back on <PHONE>' with zero verifiable context -> UNCERTAIN."
+      ],
+      "common_annotation_mistakes": [
+        "Flagging legitimate formal bank/OTP/delivery/HR messages as scams due to keywords like 'OTP', 'account', 'urgent', or 'delivery'.",
+        "Putting unsolicited telecom sales promos into LEGITIMATE instead of PROMOTIONAL_SPAM."
+      ],
+      "distinction_from_similar_categories": "Distinct from PROMOTIONAL_SPAM (marketing ads) and from scams (no deceptive/coercive objective)."
+    },
+    {
+      "id": "UNCERTAIN",
+      "group": "review_only",
+      "is_training_class": false,
+      "precedence_rank": null,
+      "definition": "Review-only abstention state for messages whose sanitized text lacks sufficient evidence to reliably assign any of the 10 training classes. NEVER used as a model training category.",
+      "inclusion_criteria": [
+        "Neutral caption with masked short URL/callback number and no sender identity.",
+        "Truncated fragment, unreadable content, or missing context.",
+        "Stock/crypto group chatter without explicit deception or proof of legitimacy.",
+        "Unresolved dual-review disagreement after 3rd-party adjudication."
+      ],
+      "exclusion_criteria": [
+        "Messages whose sanitized text clearly satisfies one of the 10 training classes."
+      ],
+      "required_evidence": "Explicit statement explaining what crucial evidence/context is missing (e.g., sender identity, masked link destination, truncated text).",
+      "positive_examples": [
+        "Check this link: <URL_SHORT>",
+        "Your pending case needs attention. Call <PHONE>."
+      ],
+      "negative_examples": [
+        "On my way home, do you need groceries?"
+      ],
+      "borderline_examples": [
+        "Promo-like text mentioning 'pre-approved loan' with no fee ask and masked <URL_SHORT> — keep UNCERTAIN when legitimacy vs. lure cannot be established from text alone."
+      ],
+      "common_annotation_mistakes": [
+        "Guessing a scam class or OTHER_SCAM on ambiguous texts instead of using UNCERTAIN.",
+        "Including UNCERTAIN rows in model training or accuracy denominators."
+      ],
+      "distinction_from_similar_categories": "Not a catch-all scam class (unlike OTHER_SCAM) and never a model training label."
+    }
+  ]
+}

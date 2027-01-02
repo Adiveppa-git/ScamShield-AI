@@ -7,9 +7,9 @@
 
 ## 1. Existing Architecture Reused
 
-- **Task 10.4** ([document_ingestion.py](../backend/app/services/document_ingestion.py)): `DocumentIngestionService` for validation, NFC normalization, SHA-256 content hashing, and prompt-injection flagging.
-- **Task 10.5** ([document_chunking.py](../backend/app/services/document_chunking.py)): `DocumentChunker` for section-aware chunking, deterministic `chunk_id`, and `ChunkRecord` metadata.
-- **Task 10.6** ([embedding_service.py](../backend/app/services/embedding_service.py)): `get_embedding_service()` (`BAAI/bge-small-en-v1.5`, `Qdrant/bge-small-en-v1.5-onnx-Q`, revision `aa8f8b060edb00e03bfdd08813a2949946c8ba55`, CPU ONNX, `384`-dim `float32`, L2 normalized).
+- **Task 10.4** ([document_ingestion.py](../../backend/app/services/document_ingestion.py)): `DocumentIngestionService` for validation, NFC normalization, SHA-256 content hashing, and prompt-injection flagging.
+- **Task 10.5** ([document_chunking.py](../../backend/app/services/document_chunking.py)): `DocumentChunker` for section-aware chunking, deterministic `chunk_id`, and `ChunkRecord` metadata.
+- **Task 10.6** ([embedding_service.py](../../backend/app/services/embedding_service.py)): `get_embedding_service()` (`BAAI/bge-small-en-v1.5`, `Qdrant/bge-small-en-v1.5-onnx-Q`, revision `aa8f8b060edb00e03bfdd08813a2949946c8ba55`, CPU ONNX, `384`-dim `float32`, L2 normalized).
 
 ---
 
@@ -27,9 +27,9 @@ Approved domains (`37` curated JSON files, `297` prepared documents):
 
 ## 3. Pipeline Architecture & Files
 
-- **Service:** [embedding_pipeline.py](../backend/app/services/embedding_pipeline.py)
-- **CLI runner:** [generate_kb_embeddings.py](../backend/scripts/generate_kb_embeddings.py)
-- **Tests:** [test_embedding_pipeline.py](../backend/tests/test_embedding_pipeline.py)
+- **Service:** [embedding_pipeline.py](../../backend/app/services/embedding_pipeline.py)
+- **CLI runner:** [generate_kb_embeddings.py](../../backend/scripts/generate_kb_embeddings.py)
+- **Tests:** [test_embedding_pipeline.py](../../backend/tests/test_embedding_pipeline.py)
 
 Stages: `Document Discovery → Task 10.4 Ingestion → Task 10.5 Chunking → Untruncated BGE Tokenizer Length Check (safe sub-chunk split if >512) → Cross-Document Hash Deduplication → Batched Task 10.6 Embedding (batch_size=16) → Per-Vector Validation → Atomic Persistence + SHA-256 Manifest`.
 

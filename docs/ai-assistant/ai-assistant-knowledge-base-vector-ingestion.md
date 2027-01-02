@@ -7,9 +7,9 @@
 
 ## 1. Storage Architecture & Files
 
-- **Pipeline Service:** [vector_storage_pipeline.py](../backend/app/services/vector_storage_pipeline.py)
-- **CLI Runner:** [import_embeddings_to_qdrant.py](../backend/scripts/import_embeddings_to_qdrant.py)
-- **Tests:** [test_vector_storage.py](../backend/tests/test_vector_storage.py)
+- **Pipeline Service:** [vector_storage_pipeline.py](../../backend/app/services/vector_storage_pipeline.py)
+- **CLI Runner:** [import_embeddings_to_qdrant.py](../../backend/scripts/import_embeddings_to_qdrant.py)
+- **Tests:** [test_vector_storage.py](../../backend/tests/test_vector_storage.py)
 - **Persistent Store:** `backend/artifacts/vector_store/` (`7.38 MB` total)
 - **Import Manifest:** `backend/artifacts/vector_store/import_manifest.json` (Task 10.7's `manifest.json` untouched)
 

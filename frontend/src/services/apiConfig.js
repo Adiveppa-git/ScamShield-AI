@@ -34,4 +34,15 @@ export const ENDPOINTS = {
     CHAT: '/assistant/chat',
     STREAM: '/assistant/chat/stream',
   },
+  ANNOTATIONS: {
+    ME: '/annotations/me',
+    TAXONOMY: '/annotations/taxonomy',
+    OVERVIEW: '/annotations/overview',
+    TASKS: '/annotations/tasks',
+    TASK_DETAIL: (recordId) => `/annotations/tasks/${encodeURIComponent(recordId)}`,
+    SUBMIT: (recordId) => `/annotations/tasks/${encodeURIComponent(recordId)}/submit`,
+    ADJUDICATE: (recordId) => `/annotations/tasks/${encodeURIComponent(recordId)}/adjudicate`,
+    QUALITY: '/annotations/quality',
+    EXPORT: '/annotations/export',
+  },
 }

@@ -446,8 +446,9 @@ ScamShield-AI/
 │   ├── tests/                   # Unit, API, regression, KB, RAG, educational & live MongoDB tests
 │   └── requirements.txt
 ├── docs/                        # Architecture, database, API, structure specs & reports
-│   ├── AI-Assistant-Reports/    # Technical, milestone, RAG, assistant & fix reports
-│   └── weekly-reports/          # Weekly project progress reports
+│   ├── ai-assistant/            # AI Assistant, RAG, Gemini, evaluation & fix documentation
+│   └── reports/
+│       └── milestone-11/        # Milestone 11 Email Header Analysis reports (Tasks 11.1–11.8 & final)
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -462,7 +463,8 @@ ScamShield-AI/
 │   ├── package.json
 │   └── vite.config.js
 ├── .gitignore
-└── README.md
+├── README.md
+└── Weekly_Review_Report.md
 ```
 
 ---
@@ -473,7 +475,10 @@ ScamShield-AI/
 - [docs/database-design.md](docs/database-design.md) — MongoDB collections and index design
 - [docs/api-design.md](docs/api-design.md) — API endpoint specifications
 - [docs/project-structure.md](docs/project-structure.md) — Folder structure and module responsibilities
-- [docs/AI-Assistant-Reports/EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md](docs/AI-Assistant-Reports/EDUCATIONAL_RESPONSE_COMPOSER_IMPROVEMENT_REPORT.md) — Generalized educational RAG composer report & verification metrics
+- [docs/ai-assistant/ai-assistant-educational-response-composer.md](docs/ai-assistant/ai-assistant-educational-response-composer.md) — Generalized educational RAG composer report & verification metrics
+- [docs/reports/milestone-11/final-completion-report.md](docs/reports/milestone-11/final-completion-report.md) — Milestone 11 Advanced Email Header Analysis final completion report
+- [docs/documentation_organization_report.md](docs/documentation_organization_report.md) — Documentation cleanup, rename mapping, and verification audit
+- [Weekly_Review_Report.md](Weekly_Review_Report.md) — Project weekly review progress report (Reviews 1–4)
 - [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md) · [backend/datasets/README.md](backend/datasets/README.md)
 - [backend/datasets/processed/quality/data_quality_report.md](backend/datasets/processed/quality/data_quality_report.md)
 - [backend/datasets/processed/normalization_report.md](backend/datasets/processed/normalization_report.md)

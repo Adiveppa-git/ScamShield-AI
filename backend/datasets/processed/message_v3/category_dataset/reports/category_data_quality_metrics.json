@@ -1,0 +1,102 @@
+{
+  "pipeline_version": "task_12_2_v1",
+  "taxonomy_version": "scam_category_taxonomy_v1",
+  "sources_processed": {
+    "uci_sms_train": 3611,
+    "uci_sms_val": 775,
+    "mendeley_smishing_2022": 5971,
+    "india_spam_sms_junioralive": 2267
+  },
+  "source_file_sha256": {
+    "uci_sms_train": "47FFC85EFAFECB9D2DE91C3B3B1537CCEE36AF97417B42FED397EFAC42FCCC46",
+    "uci_sms_val": "88563EBA2D344925A3E218E49C9B6C6D58EC2800F741FDDB4BDD3916F56A8143",
+    "mendeley_smishing_2022": "9BBF3188FDAD81495D8E82825648B9B63B53FC86841A3D26C02629990B233CC3",
+    "india_spam_sms_junioralive": "E6A28126D1C4EC9D805A10CD89F2DE2BB63650532102E9F35AB05C909C3A79F3"
+  },
+  "total_raw_records": 12624,
+  "mojibake_repaired_rows": 155,
+  "usability_flags": {
+    "ok": 12525,
+    "truncated_too_short": 53,
+    "punctuation_only": 39,
+    "whatsapp_artifact": 6,
+    "empty_or_null": 1
+  },
+  "sealed_eval_overlaps_excluded": {
+    "uci_test": 883
+  },
+  "eligible_before_exact_dedup": 11642,
+  "exact_duplicates_removed": 4495,
+  "deduplicated_records": 7147,
+  "unique_group_keys": 6909,
+  "template_variant_groups": 137,
+  "near_dup_pairs_jaccard_ge_080": 107,
+  "cross_source_exact_dup_groups": 4110,
+  "binary_label_conflict_groups": 0,
+  "pii_masked_token_counts": {
+    "phone": 1066,
+    "url": 1119,
+    "email": 30,
+    "account_or_id": 108,
+    "personal_name": 66,
+    "handle": 25,
+    "card": 15,
+    "otp": 1
+  },
+  "residual_pii_after_scrubbing": {},
+  "language_distribution_cleaned": {
+    "en": 12500,
+    "unusable": 99,
+    "en_in_mixed": 24,
+    "numeric_or_symbol": 1
+  },
+  "language_distribution_dedup": {
+    "en": 7128,
+    "numeric_or_symbol": 1,
+    "en_in_mixed": 18
+  },
+  "dedup_source_distribution": {
+    "uci_sms_train": 175,
+    "uci_sms_val": 42,
+    "mendeley_smishing_2022": 4945,
+    "india_spam_sms_junioralive": 1985
+  },
+  "dedup_legacy_binary_polarity": {
+    "legit": 5609,
+    "non_legit": 1538
+  },
+  "real_count": 7147,
+  "synthetic_count": 0,
+  "queue_status_counts": {
+    "pending": 7147
+  },
+  "phase5c_reviewer_a_provenance_preserved": 8,
+  "verified_category_labelled_rows": {
+    "OTP_VERIFICATION": 0,
+    "PAYMENT_UPI": 0,
+    "LOTTERY_PRIZE": 0,
+    "JOB_RECRUITMENT": 0,
+    "BANKING_FINANCIAL": 0,
+    "IMPERSONATION": 0,
+    "ACCOUNT_SUSPENSION": 0,
+    "OTHER_SCAM": 0,
+    "PROMOTIONAL_SPAM": 0,
+    "LEGITIMATE": 0
+  },
+  "final_training_dataset_created": false,
+  "final_training_dataset_reason": "Zero human-verified 10-class category annotations exist under scam_category_taxonomy_v1.",
+  "outputs": {
+    "cleaned_messages_csv": {
+      "bytes": 3553205,
+      "sha256": "DB78AAE490AF2EC4E9681C3754A07C06AD70CB3D59420EE882C1A38523C0AF07"
+    },
+    "deduplicated_messages_csv": {
+      "bytes": 2461145,
+      "sha256": "CF57B04048B68697068AB61B2DAD237E67FDAB40ACB8F277D645D6CBB750C657"
+    },
+    "category_annotation_queue_csv": {
+      "bytes": 1592575,
+      "sha256": "AD1BA3676040272AE7629CF3E9026635EDD95AC5E2DA785BB35C67C5473AE192"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import {
+  ClipboardCheck,
   History,
   LayoutDashboard,
   Link2,
@@ -31,6 +32,7 @@ const PRIMARY_NAV = [
   { to: ROUTES.DETECT_MESSAGE, label: 'Message Analysis', icon: MessageSquareWarning },
   { to: ROUTES.DETECT_URL, label: 'URL Analysis', icon: Link2 },
   { to: ROUTES.HISTORY, label: 'History Ledger', icon: History },
+  { to: ROUTES.ANNOTATIONS, label: 'Annotations', icon: ClipboardCheck },
   { to: ROUTES.PROFILE, label: 'Account Profile', icon: User },
 ]
 

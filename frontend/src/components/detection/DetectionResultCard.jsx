@@ -10,6 +10,8 @@ import { RISK_LEVEL_BADGE_VARIANT } from '../../utils/constants'
 import { formatAnalysisDate } from '../../utils/dashboardStats'
 import Badge from '../common/Badge'
 import Card from '../common/Card'
+import EmailHeaderAnalysisPanel from './EmailHeaderAnalysisPanel'
+import ScamCategoryAnalysisPanel from './ScamCategoryAnalysisPanel'
 
 const PREDICTION_META = {
   legitimate: {
@@ -251,6 +253,16 @@ export default function DetectionResultCard({ result }) {
           </Card>
         </div>
       </div>
+
+      {/* Optional Multi-Class Scam Category Analysis (Task 12.8 — additive, never alters binary verdict) */}
+      {result.detection_type === 'message' && result.category_analysis && (
+        <ScamCategoryAnalysisPanel categoryAnalysis={result.category_analysis} />
+      )}
+
+      {/* Optional Advanced Email Header Analysis (Task 11.9 — additive, never alters ML verdict) */}
+      {result.detection_type === 'email' && result.header_analysis && (
+        <EmailHeaderAnalysisPanel headerAnalysis={result.header_analysis} />
+      )}
 
       {/* Model Limitation Footer */}
       {result.limitations_note && (

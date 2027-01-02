@@ -28,11 +28,16 @@ from app.schemas.detection import (
     MessageDetectionRequest,
     URLDetectionRequest,
 )
+from app.services.category_analysis_service import analyze_message_category
 from app.services.detection_service import (
     DetectionError,
     detect_email,
     detect_message,
     detect_url,
+)
+from app.services.email_header_service import (
+    EmailHeaderParseError,
+    parse_sender_headers,
 )
 from app.services.history_service import (
     HistoryDatabaseError,
@@ -87,7 +92,13 @@ async def analyze_email(
     models: LoadedModels = Depends(get_loaded_models),
     database: AsyncDatabase[dict[str, Any]] = Depends(get_database),
 ) -> DetectionResponse:
-    """Classify submitted email content, score risk, and persist user-scoped history."""
+    """Classify submitted email content, score risk, and persist user-scoped history.
+
+    When optional `raw_headers` is supplied, offline header analysis runs separately
+    and is returned under the additive `header_analysis` field WITHOUT altering the
+    Email V1 ML prediction/confidence/risk_score and WITHOUT storing raw headers or
+    parsed personal information in MongoDB.
+    """
     try:
         result = await asyncio.to_thread(detect_email, payload.subject, payload.body, models)
     except DetectionError as exc:
@@ -96,10 +107,28 @@ async def analyze_email(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Email analysis could not be completed.",
         ) from None
+
+    header_analysis: dict[str, Any] | None = None
+    if payload.raw_headers is not None:
+        try:
+            parsed_headers = await asyncio.to_thread(parse_sender_headers, payload.raw_headers)
+            header_analysis = parsed_headers.to_dict()
+            header_analysis["analysis_available"] = True
+        except (EmailHeaderParseError, Exception) as exc:
+            # Log error class name only — NEVER log raw headers or personal info!
+            logger.warning("Email header analysis failed (%s).", type(exc).__name__)
+            header_analysis = {
+                "analysis_available": False,
+                "error": "Email header analysis could not be completed for the supplied headers.",
+            }
+
     summary = build_email_summary(payload.subject, payload.body)
-    return await _persist_result(
+    persisted = await _persist_result(
         database, user_id=current_user.id, result=result, input_summary=summary
     )
+    if header_analysis is not None:
+        return persisted.model_copy(update={"header_analysis": header_analysis})
+    return persisted
 
 
 @router.post(
@@ -129,9 +158,24 @@ async def analyze_message(
             detail="Message analysis could not be completed.",
         ) from None
     summary = build_message_summary(payload.text, payload.channel)
-    return await _persist_result(
+    persisted = await _persist_result(
         database, user_id=current_user.id, result=result, input_summary=summary
     )
+    try:
+        category_analysis = await asyncio.to_thread(analyze_message_category, payload.text)
+    except Exception as exc:
+        logger.warning("Category analysis wrapper failed (%s).", type(exc).__name__)
+        category_analysis = {
+            "status": "CATEGORY_ANALYSIS_ERROR",
+            "predicted_category": None,
+            "confidence": None,
+            "category_probabilities": None,
+            "taxonomy_version": None,
+            "model_version": None,
+            "requires_review": True,
+            "reason": "Category analysis could not be completed.",
+        }
+    return persisted.model_copy(update={"category_analysis": category_analysis})
 
 
 @router.post(

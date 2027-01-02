@@ -23,6 +23,10 @@ logger = logging.getLogger("scamshield_ai.database")
 
 USERS_COLLECTION = "users"
 ANALYSIS_HISTORY_COLLECTION = "analysis_history"
+ANNOTATION_REVIEWERS_COLLECTION = "annotation_reviewers"
+ANNOTATION_TASKS_COLLECTION = "annotation_tasks"
+ANNOTATION_SUBMISSIONS_COLLECTION = "annotation_submissions"
+ANNOTATION_AUDIT_COLLECTION = "annotation_audit_log"
 
 USER_INDEXES: list[IndexModel] = [
     IndexModel([("email", ASCENDING)], unique=True, name="uq_users_email"),
@@ -47,6 +51,33 @@ ANALYSIS_HISTORY_INDEXES: list[IndexModel] = [
 COLLECTION_INDEX_MAP: dict[str, list[IndexModel]] = {
     USERS_COLLECTION: USER_INDEXES,
     ANALYSIS_HISTORY_COLLECTION: ANALYSIS_HISTORY_INDEXES,
+    ANNOTATION_REVIEWERS_COLLECTION: [
+        IndexModel([("user_id", ASCENDING)], unique=True, name="uq_ann_reviewers_user_id"),
+        IndexModel([("role", ASCENDING)], name="idx_ann_reviewers_role"),
+    ],
+    ANNOTATION_TASKS_COLLECTION: [
+        IndexModel([("record_id", ASCENDING)], unique=True, name="uq_ann_tasks_record_id"),
+        IndexModel([("batch_id", ASCENDING)], name="idx_ann_tasks_batch_id"),
+        IndexModel([("status", ASCENDING)], name="idx_ann_tasks_status"),
+        IndexModel([("source_order", ASCENDING)], name="idx_ann_tasks_source_order"),
+        IndexModel([("shuffled_order", ASCENDING)], name="idx_ann_tasks_shuffled_order"),
+    ],
+    ANNOTATION_SUBMISSIONS_COLLECTION: [
+        IndexModel(
+            [("record_id", ASCENDING), ("reviewer_role", ASCENDING)],
+            unique=True,
+            name="uq_ann_sub_record_role",
+        ),
+        IndexModel(
+            [("record_id", ASCENDING), ("reviewer_user_id", ASCENDING)],
+            unique=True,
+            name="uq_ann_sub_record_user",
+        ),
+        IndexModel([("reviewer_user_id", ASCENDING)], name="idx_ann_sub_user_id"),
+    ],
+    ANNOTATION_AUDIT_COLLECTION: [
+        IndexModel([("record_id", ASCENDING), ("timestamp_utc", DESCENDING)], name="idx_ann_audit_rec_ts"),
+    ],
 }
 
 

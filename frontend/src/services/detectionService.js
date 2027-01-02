@@ -2,8 +2,12 @@ import { apiClient } from './apiClient'
 import { ENDPOINTS } from './apiConfig'
 
 export const detectionService = {
-  async detectEmail({ subject = '', body = '' }) {
-    const { data } = await apiClient.post(ENDPOINTS.DETECT.EMAIL, { subject, body })
+  async detectEmail({ subject = '', body = '', rawHeaders = null }) {
+    const payload = { subject, body }
+    if (typeof rawHeaders === 'string' && rawHeaders.trim().length > 0) {
+      payload.raw_headers = rawHeaders.trim()
+    }
+    const { data } = await apiClient.post(ENDPOINTS.DETECT.EMAIL, payload)
     return data
   },
 

@@ -10,6 +10,7 @@ import LoginPage from './pages/Login/LoginPage'
 import MessageDetectionPage from './pages/MessageDetection/MessageDetectionPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ProfilePage from './pages/Profile/ProfilePage'
+import AnnotationDashboardPage from './pages/Annotations/AnnotationDashboardPage'
 import RegisterPage from './pages/Register/RegisterPage'
 import ResultsPage from './pages/Results/ResultsPage'
 import URLDetectionPage from './pages/URLDetection/URLDetectionPage'
@@ -37,6 +38,7 @@ function App() {
               <Route path={ROUTES.RESULTS} element={<ResultsPage />} />
               <Route path={ROUTES.HISTORY} element={<HistoryPage />} />
               <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+              <Route path={ROUTES.ANNOTATIONS} element={<AnnotationDashboardPage />} />
             </Route>
           </Route>
 

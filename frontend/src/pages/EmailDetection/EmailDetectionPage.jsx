@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom'
 import Badge from '../../components/common/Badge'
 import Button from '../../components/common/Button'
 import Input from '../../components/common/Input'
+import EmailHeaderInput from '../../components/detection/EmailHeaderInput'
 import { detectionService } from '../../services/detectionService'
 import { EMAIL_LIMITS, validateEmailForm } from '../../utils/detectionValidation'
 import { isValidObjectId } from '../../utils/historyHelpers'
@@ -24,6 +25,9 @@ export default function EmailDetectionPage() {
   const submittingRef = useRef(false)
 
   const [form, setForm] = useState({ subject: '', body: '' })
+  const [rawHeaders, setRawHeaders] = useState('')
+  const [headerError, setHeaderError] = useState('')
+  const [headerResetToken, setHeaderResetToken] = useState(0)
   const [errors, setErrors] = useState({})
   const [serverError, setServerError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -38,6 +42,9 @@ export default function EmailDetectionPage() {
   const handleClear = () => {
     if (submittingRef.current) return
     setForm({ subject: '', body: '' })
+    setRawHeaders('')
+    setHeaderError('')
+    setHeaderResetToken((prev) => prev + 1)
     setErrors({})
     setServerError('')
   }
@@ -46,9 +53,15 @@ export default function EmailDetectionPage() {
     event.preventDefault()
     if (submittingRef.current) return
 
-    const nextErrors = validateEmailForm(form)
+    const nextErrors = validateEmailForm({ ...form, rawHeaders })
+    if (headerError) {
+      nextErrors.rawHeaders = headerError
+    }
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
+      if (nextErrors.rawHeaders) {
+        setHeaderError(nextErrors.rawHeaders)
+      }
       return
     }
 
@@ -60,6 +73,7 @@ export default function EmailDetectionPage() {
       const result = await detectionService.detectEmail({
         subject: form.subject,
         body: form.body,
+        rawHeaders: rawHeaders.trim() || null,
       })
       const analysisId = typeof result?.analysis_id === 'string' ? result.analysis_id.trim() : ''
       if (!isValidObjectId(analysisId)) {
@@ -179,11 +193,27 @@ export default function EmailDetectionPage() {
                   submitting an email for analysis.
                 </p>
               </div>
+
+              <EmailHeaderInput
+                value={rawHeaders}
+                onChange={(next) => {
+                  setRawHeaders(next)
+                  setErrors((prev) => ({ ...prev, rawHeaders: '' }))
+                  setServerError('')
+                }}
+                error={headerError || errors.rawHeaders || ''}
+                onErrorChange={(err) => {
+                  setHeaderError(err)
+                  setErrors((prev) => ({ ...prev, rawHeaders: err }))
+                }}
+                disabled={isSubmitting}
+                resetToken={headerResetToken}
+              />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-navy-700 bg-navy-900/50 px-5 py-3.5">
               <span className="font-mono text-[11px] text-slate-400">
-                Sender address excluded by model design
+                Headers optional · ML model uses subject &amp; body
               </span>
               <div className="flex flex-wrap items-center gap-2.5">
                 <Button
@@ -194,9 +224,12 @@ export default function EmailDetectionPage() {
                     isSubmitting ||
                     (!form.subject &&
                       !form.body &&
+                      !rawHeaders &&
+                      !headerError &&
                       !errors.form &&
                       !errors.subject &&
                       !errors.body &&
+                      !errors.rawHeaders &&
                       !serverError)
                   }
                 >

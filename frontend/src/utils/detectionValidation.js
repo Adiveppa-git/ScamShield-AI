@@ -1,6 +1,7 @@
 export const EMAIL_LIMITS = {
   SUBJECT_MAX: 500,
   BODY_MAX: 50000,
+  HEADERS_MAX: 25000,
 }
 
 export const MESSAGE_LIMITS = {
@@ -24,10 +25,11 @@ function hasWhitespaceOrControlChars(value) {
   return false
 }
 
-export function validateEmailForm({ subject = '', body = '' }) {
+export function validateEmailForm({ subject = '', body = '', rawHeaders = '' }) {
   const errors = {}
   const subj = String(subject)
   const text = String(body)
+  const headers = rawHeaders == null ? '' : String(rawHeaders)
 
   if (subj.includes('\0')) {
     errors.subject = 'Subject contains invalid characters.'
@@ -39,6 +41,14 @@ export function validateEmailForm({ subject = '', body = '' }) {
     errors.body = 'Email body contains invalid characters.'
   } else if (text.length > EMAIL_LIMITS.BODY_MAX) {
     errors.body = `Email body must not exceed ${EMAIL_LIMITS.BODY_MAX} characters.`
+  }
+
+  if (headers) {
+    if (headers.includes('\0')) {
+      errors.rawHeaders = 'Email headers contain invalid null characters.'
+    } else if (headers.trim().length > EMAIL_LIMITS.HEADERS_MAX) {
+      errors.rawHeaders = `Email headers must not exceed ${EMAIL_LIMITS.HEADERS_MAX.toLocaleString()} characters.`
+    }
   }
 
   if (!subj.trim() && !text.trim()) {
